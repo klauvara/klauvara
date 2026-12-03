@@ -110,6 +110,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 /* ---------- piezas comunes ---------- */
 .block { padding: clamp(72px, 9vw, 120px) 0 0; }
 .block:last-of-type { padding-bottom: clamp(72px, 9vw, 120px); }
+.kicker--light { color: #FFF4E6 !important; }
 .kicker { display: block; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--tan-deep); margin-bottom: 16px; }
 .h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -.035em; font-weight: 600; text-align: center; max-width: 18em; margin: 0 auto; }
 .h3 { font-size: clamp(26px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; }
@@ -518,9 +519,9 @@ body.modal-open { overflow: hidden; }
       <a href="/" class="mark" aria-label="Klauvara, inicio">k.</a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
       <nav id="nav" class="nav">
-        <a href="#ayuda">Trabaja conmigo</a>
         <a href="#sobre-mi">Sobre mí</a>
-        <a href="#videos">Vídeos</a>
+        <a href="#historia">La guía</a>
+        <a href="#emprendedores">Fundadores #1</a>
         <a href="#contacto" class="nav__cta">Hablemos</a>
       </nav>
     </div>
@@ -534,145 +535,17 @@ body.modal-open { overflow: hidden; }
       <div class="wrap hero__grid">
         <div class="hero__text">
           <p class="hero__hi">Hola, soy Claudia</p>
-          <h1 class="hero__title">Antes, nadie me veía.<br>Hoy ayudo a negocios a<br><span class="hl"><em>dejar de ser invisibles.</em></span></h1>
-          <p class="hero__lead">Cuento por qué algunas cosas nos atrapan y otras no, y cómo hacer que lo tuyo se vea. Vídeos nuevos cada semana.</p>
+          <h1 class="hero__title">Lo que muchos pensamos<br>y casi nadie dice<br><span class="hl"><em>en voz alta.</em></span></h1>
+          <p class="hero__lead">En un mundo donde todos los negocios parecen iguales, yo busco el porqué de las cosas. Y ahora quiero ayudarte a que lo tuyo se vea.</p>
           <div class="hero__actions">
-            <a class="btn btn--light" href="https://www.youtube.com/@klauvara" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>Ver en YouTube</a>
-            <a class="btn btn--line" href="#ayuda">Trabaja conmigo</a>
+            <a class="btn btn--light" href="#sobre-mi">Conóceme</a>
+            <a class="btn btn--line" href="#emprendedores">Fundadores #1</a>
           </div>
         </div>
         <figure class="hero__media" aria-hidden="true">
           <span class="hero__circle"></span>
           <img class="hero__photo" src="claudia-recorte.webp" alt="" fetchpriority="high" decoding="async" width="800" height="1000">
         </figure>
-      </div>
-    </section>
-
-    <!-- CREDIBILIDAD -->
-    <div class="proof" aria-label="Resultados">
-      <ul class="wrap proof__list">
-        <li><b data-to="1000000" data-pre="+">+1M</b><span>visualizaciones en YouTube</span></li>
-        <li><b data-to="6500">6.500</b><span>suscriptores en menos de un año</span></li>
-        <li><b data-to="14000000">14M</b><span>visualizaciones en TikTok</span></li>
-        <li><b><img src="logo-higgsfield.webp" alt="" width="160" height="160">Higgsfield AI</b><span>ha trabajado conmigo</span></li>
-      </ul>
-    </div>
-
-    <!-- LA GUÍA -->
-    <section class="block" id="historia">
-      <div class="wrap">
-        <div class="card card--night news reveal">
-          <figure class="news__art" aria-hidden="true">
-            <span class="news__circle"></span>
-            <img class="news__page news__page--2" src="bloqueada-4.webp" alt="" loading="lazy" decoding="async" width="480" height="600">
-            <img class="news__page news__page--1" src="bloqueada-2.webp" alt="" loading="lazy" decoding="async" width="480" height="600">
-            <img class="news__cover" src="secreto-1.webp" alt="" loading="lazy" decoding="async" width="540" height="675">
-            <span class="news__lock"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg> 18 páginas</span>
-          </figure>
-          <div>
-            <h2 class="news__title">Lo que no cuento<br><em>en los vídeos.</em></h2>
-            <ul class="news__list">
-              <li>Los canales que tuve y cuánto gané de verdad.</li>
-              <li>Los errores que me costaron más tiempo.</li>
-              <li>Lo que haría distinto si empezara hoy.</li>
-            </ul>
-            <p class="news__text">Déjame tu nombre y tu email y se desbloquea al momento.</p>
-            <form class="form news__form" id="form-guia" novalidate>
-              <div class="news__row">
-                <input type="text" name="nombre" placeholder="Tu nombre" autocomplete="given-name" required maxlength="60" aria-label="Tu nombre">
-                <input type="email" name="email" placeholder="Tu email" autocomplete="email" required maxlength="120" aria-label="Tu email">
-                <button class="btn btn--light" type="submit">Desbloquear la guía</button>
-              </div>
-              <input class="hp" type="text" name="k_trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-              <label class="check">
-                <input type="checkbox" name="acepto" required>
-                <span>Acepto la <a href="privacidad.html">política de privacidad</a>. Solo te escribiré cuando haya algo importante: plazas, guías nuevas… Puedes darte de baja cuando quieras.</span>
-              </label>
-              <p class="form__msg" role="alert"></p>
-              <p class="form__legal">Responsable: Claudia Fernández. Finalidad: darte acceso a la guía y avisarte de novedades importantes de Klauvara. Tu nombre y email se guardan en mi Google Sheet y no se ceden a nadie. Acceso, rectificación o borrado: hola@klauvara.com. <a href="privacidad.html">Más información</a>.</p>
-            </form>
-            <div class="news__done" hidden>
-              <a class="btn btn--light" href="guia-klauvara-10b25e52.pdf" download="klauvara-lo-que-no-cuento.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg> Descargar la guía</a>
-              <p class="news__note">Ya es tuya<span class="js-nombre"></span>. Puedes descargarla cuando quieras desde aquí.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- LO QUE CUENTO -->
-    <section class="block" id="temas">
-      <div class="wrap">
-        <div class="center-head reveal">
-          <span class="kicker">Lo que cuento en el canal</span>
-          <h2 class="h2">Por qué <em>nos atrapan.</em></h2>
-        </div>
-        <ul class="areas">
-          <li class="area reveal"><span class="area__icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 8h16v11H4zM9 8V6a3 3 0 0 1 6 0v2M4 13h16"/></svg></span><h3>Tu negocio</h3><p>Por qué unos funcionan y otros no, con casos reales.</p></li>
-          <li class="area reveal"><span class="area__icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0"/></svg></span><h3>Tus compras</h3><p>Cómo te convencen las marcas, y cómo verlo venir.</p></li>
-          <li class="area reveal"><span class="area__icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.9 2.5 2-1 2-2.5 2c-1.1 0-2-.5-2.5-1.5M12 6.5v1.5M12 16v1.5"/></svg></span><h3>Tu dinero</h3><p>Lo que pagas de verdad en lujo, modas y suscripciones.</p></li>
-          <li class="area reveal"><span class="area__icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><h3>Tu visibilidad</h3><p>Cómo construir algo propio en internet y que te vean.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- CÓMO TE PUEDO AYUDAR -->
-    <section class="block" id="ayuda">
-      <div class="wrap">
-        <div class="center-head reveal">
-          <span class="kicker">Trabaja conmigo</span>
-          <h2 class="h2">¿Cómo te puedo <em>ayudar?</em></h2>
-        </div>
-        <div class="offers">
-
-          <article class="card step reveal" id="gratis">
-            <div>
-              <span class="kicker">01 · Gratis</span>
-              <h3 class="step__title">Empieza <em>por aquí.</em></h3>
-              <p class="p">Cada semana analizo en YouTube por qué algunas cosas nos atrapan.</p>
-            </div>
-            <a class="btn btn--dark" href="https://www.youtube.com/@klauvara" target="_blank" rel="noopener">Ver el canal ↗</a>
-          </article>
-
-          <article class="card offer hot reveal" id="emprendedores">
-            <div>
-              <span class="kicker">02 · Fundadores #1 <span class="soon"><i></i>Próximamente</span></span>
-              <h3 class="h3">Haces algo bueno<br><em>y nadie lo ve.</em></h3>
-              <p class="p">Próximamente abro <b>Fundadores #1</b>: acompañaré a unas pocas personas a convertir YouTube en el escaparate de su negocio.</p>
-              <div class="actions">
-                <a class="btn btn--dark" href="https://forms.gle/wpjkUhy8nPCwjAKq7" target="_blank" rel="noopener">Cuéntame tu caso ↗</a>
-                <span class="note">2 minutos · sin compromiso</span>
-              </div>
-              <p class="first">Quien me cuente su caso se enterará <em>antes que nadie.</em></p>
-            </div>
-            <ul class="ticks">
-              <li><b>Encontrar de qué hablar</b> para que te elijan a ti y no a otro.</li>
-              <li><b>Perder el miedo</b> a ponerte delante de la cámara.</li>
-              <li><b>Que tu canal trabaje para tu negocio</b>, y no al revés.</li>
-            </ul>
-          </article>
-
-          <article class="card card--night offer reveal" id="marcas">
-            <div>
-              <span class="kicker">03 · Para marcas</span>
-              <h3 class="h3">¿Eres una marca?<br><em>Hablemos.</em></h3>
-              <p class="p">Integro tu marca en mis vídeos, con el mismo cuidado que el resto del contenido.</p>
-              <div class="trust"><img src="logo-higgsfield.webp" alt="" loading="lazy" width="160" height="160"><span>Ya han trabajado conmigo: <strong>Higgsfield AI</strong></span></div>
-              <div class="actions">
-                <a class="btn btn--light" href="mailto:hola@klauvara.com?subject=Media%20kit%20Klauvara&body=Hola%20Claudia%2C%0A%0AMe%20gustar%C3%ADa%20recibir%20tu%20media%20kit.%0A%0AMarca%3A%20%0AProducto%3A%20%0A">Pedir media kit</a>
-                <a class="link-arrow" href="mailto:hola@klauvara.com?subject=Colaboraci%C3%B3n%20con%20Klauvara">o cuéntame tu idea</a>
-              </div>
-              <p class="mailnote">Escríbeme a <strong>hola@klauvara.com</strong> <button class="copy copy--sm" type="button" data-copy="hola@klauvara.com">Copiar</button></p>
-            </div>
-            <ul class="stats">
-              <li><b>25–44 años</b><span>62 % de la audiencia</span></li>
-              <li><b>España, México, Argentina y Colombia</b><span>Países</span></li>
-              <li><b>53 % · 47 %</b><span>Mujeres · hombres</span></li>
-              <li><b>Vídeo largo</b><span>Nuevo cada semana</span></li>
-            </ul>
-          </article>
-
-        </div>
       </div>
     </section>
 
@@ -779,7 +652,7 @@ body.modal-open { overflow: hidden; }
         <div class="card bridge reveal">
           <h2 class="h3">Si haces algo bueno y nadie lo ve,<br><em>sé cómo es. Porque fui yo.</em></h2>
           <p class="bridge__p">Y no tiene por qué seguir siendo así.</p>
-          <div class="actions"><a class="btn btn--light" href="#ayuda">Quiero que se vea</a></div>
+          <div class="actions"><a class="btn btn--light" href="#emprendedores">Quiero que se vea</a></div>
         </div>
       </div>
     </section>
@@ -787,7 +660,7 @@ body.modal-open { overflow: hidden; }
     <!-- VÍDEOS -->
     <section class="block" id="videos">
       <div class="wrap">
-        <div class="center-head reveal"><span class="kicker">Vídeos nuevos cada semana</span><h2 class="h2">Lo último <em>del canal.</em></h2></div>
+        <div class="center-head reveal"><span class="kicker">Vídeos nuevos cada semana</span><h2 class="h2">Así hablo <em>en el canal.</em></h2></div>
         <div class="rail">
 <!-- VIDEOS:INICIO -->
           <a class="video video--feat reveal" href="https://www.youtube.com/watch?v=bUGoTvXVazU" target="_blank" rel="noopener">
@@ -808,33 +681,89 @@ body.modal-open { overflow: hidden; }
       </div>
     </section>
 
-    <!-- HERRAMIENTA -->
-    <section class="block" id="herramientas">
+    <!-- LA GUÍA -->
+    <section class="block" id="historia">
       <div class="wrap">
-        <a class="tool__card reveal" href="https://1of10.com/?via=klauvara" target="_blank" rel="sponsored noopener">
-          <img src="logo-1of10.webp" alt="Logo de 1of10" loading="lazy" width="160" height="160">
-          <span>
-            <span class="tool__name">Lo que uso · 1of10</span>
-            <span class="tool__desc">La herramienta que uso para ver qué ideas y formatos están captando atención en YouTube antes de grabar.</span>
-            <span class="tool__note">Enlace de afiliado: si te suscribes, me llevo una pequeña comisión sin coste extra para ti.</span>
-          </span>
-          <span class="tool__go" aria-hidden="true">↗</span>
-        </a>
+        <div class="card card--night news reveal">
+          <figure class="news__art" aria-hidden="true">
+            <span class="news__circle"></span>
+            <img class="news__page news__page--2" src="bloqueada-4.webp" alt="" loading="lazy" decoding="async" width="480" height="600">
+            <img class="news__page news__page--1" src="bloqueada-2.webp" alt="" loading="lazy" decoding="async" width="480" height="600">
+            <img class="news__cover" src="secreto-1.webp" alt="" loading="lazy" decoding="async" width="540" height="675">
+            <span class="news__lock"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg> 18 páginas</span>
+          </figure>
+          <div>
+            <h2 class="news__title">Lo que no cuento<br><em>en los vídeos.</em></h2>
+            <ul class="news__list">
+              <li>Los canales que tuve y cuánto gané de verdad.</li>
+              <li>Los errores que me costaron más tiempo.</li>
+              <li>Lo que haría distinto si empezara hoy.</li>
+            </ul>
+            <p class="news__text">Déjame tu nombre y tu email y se desbloquea al momento.</p>
+            <form class="form news__form" id="form-guia" novalidate>
+              <div class="news__row">
+                <input type="text" name="nombre" placeholder="Tu nombre" autocomplete="given-name" required maxlength="60" aria-label="Tu nombre">
+                <input type="email" name="email" placeholder="Tu email" autocomplete="email" required maxlength="120" aria-label="Tu email">
+                <button class="btn btn--light" type="submit">Desbloquear la guía</button>
+              </div>
+              <input class="hp" type="text" name="k_trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <label class="check">
+                <input type="checkbox" name="acepto" required>
+                <span>Acepto la <a href="privacidad.html">política de privacidad</a>. Solo te escribiré cuando haya algo importante: plazas, guías nuevas… Puedes darte de baja cuando quieras.</span>
+              </label>
+              <p class="form__msg" role="alert"></p>
+              <p class="form__legal">Responsable: Claudia Fernández. Finalidad: darte acceso a la guía y avisarte de novedades importantes de Klauvara. Tu nombre y email se guardan en mi Google Sheet y no se ceden a nadie. Acceso, rectificación o borrado: hola@klauvara.com. <a href="privacidad.html">Más información</a>.</p>
+            </form>
+            <div class="news__done" hidden>
+              <a class="btn btn--light" href="guia-klauvara-10b25e52.pdf" download="klauvara-lo-que-no-cuento.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg> Descargar la guía</a>
+              <p class="news__note">Ya es tuya<span class="js-nombre"></span>. Puedes descargarla cuando quieras desde aquí.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- CIERRE -->
+    <!-- FUNDADORES #1 -->
+    <section class="block" id="ayuda">
+      <div class="wrap">
+        <div class="center-head reveal">
+          <span class="kicker">Fundadores #1</span>
+          <h2 class="h2">Haz que lo tuyo <em>se vea.</em></h2>
+        </div>
+        <div class="offers">
+          <article class="card offer hot reveal" id="emprendedores">
+            <div>
+              <span class="kicker">Lista de espera <span class="soon"><i></i>Próximamente</span></span>
+              <h3 class="h3">Haces algo bueno<br><em>y nadie lo ve.</em></h3>
+              <p class="p">Próximamente abro <b>Fundadores #1</b>: acompañaré a unas pocas personas a convertir YouTube en el escaparate de su negocio. Si te interesa, rellena el cuestionario y entras en la lista de espera.</p>
+              <div class="actions">
+                <a class="btn btn--dark" href="https://forms.gle/wpjkUhy8nPCwjAKq7" target="_blank" rel="noopener">Apuntarme a la lista ↗</a>
+                <span class="note">2 minutos · sin compromiso</span>
+              </div>
+              <p class="first">Quien me cuente su caso se enterará <em>antes que nadie.</em></p>
+            </div>
+            <ul class="ticks">
+              <li><b>Encontrar de qué hablar</b> para que te elijan a ti y no a otro.</li>
+              <li><b>Perder el miedo</b> a ponerte delante de la cámara.</li>
+              <li><b>Que tu canal trabaje para tu negocio</b>, y no al revés.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HABLEMOS -->
     <section class="block" id="contacto">
       <div class="wrap">
         <div class="card final reveal">
-          <span class="soon soon--light"><i></i>Fundadores #1 · Próximamente</span>
-          <h2 class="h2">¿Haces algo bueno<br><em>y nadie lo ve?</em></h2>
-          <p class="final__p">Cuéntame tu caso. Próximamente abro Fundadores #1.</p>
+          <span class="kicker kicker--light">Hablemos</span>
+          <h2 class="h2">¿Una colaboración, una marca<br><em>o una oportunidad?</em></h2>
+          <p class="final__p">Proyectos, marcas, entrevistas o simplemente saludar. Te leo.</p>
           <div class="actions">
-            <a class="btn btn--light" href="https://forms.gle/wpjkUhy8nPCwjAKq7" target="_blank" rel="noopener">Cuéntame tu caso ↗</a>
-            <a class="copy" href="#historia">Descargar la guía</a>
+            <a class="btn btn--light" href="mailto:hola@klauvara.com?subject=Hola%20Claudia">Escríbeme</a>
+            <a class="copy" href="mailto:hola@klauvara.com?subject=Media%20kit%20Klauvara&amp;body=Hola%20Claudia%2C%0A%0AMe%20gustar%C3%ADa%20recibir%20tu%20media%20kit.%0A%0AMarca%3A%20%0AProducto%3A%20%0A">Pedir media kit</a>
           </div>
-          <p class="final__mail">¿Otra cosa? Escríbeme a <strong>hola@klauvara.com</strong> <button class="copy copy--sm" type="button" data-copy="hola@klauvara.com">Copiar</button></p>
+          <p class="final__mail">hola@klauvara.com <button class="copy copy--sm" type="button" data-copy="hola@klauvara.com">Copiar</button></p>
         </div>
       </div>
     </section>
