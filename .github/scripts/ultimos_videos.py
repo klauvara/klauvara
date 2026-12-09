@@ -4,6 +4,8 @@ Pone en index.html los 3 últimos vídeos largos del canal de YouTube.
 Lee el feed público del canal, descarta los Shorts, guarda las miniaturas
 en .webp dentro de la propia web (así no se carga nada de Google) y
 reescribe el bloque entre <!-- VIDEOS:INICIO --> y <!-- VIDEOS:FIN -->.
+También lee los suscriptores del canal y actualiza la barra "Road to 100K"
+(el bloque entre <!-- SUBS:INICIO --> y <!-- SUBS:FIN -->).
 
     python .github/scripts/ultimos_videos.py .
 
@@ -72,6 +74,39 @@ def miniatura(video_id):
         img.resize((1280, 720), Image.LANCZOS).save(ruta, 'WEBP', quality=80, method=6)
     return nombre
 
+
+def bloque_road(n):
+    pct = min(100, n / 1000)  # sobre 100.000
+    num = f'{n:,}'.replace(',', '.')
+    return (f'<p class="road__top"><span>Road to 100K</span><b>{num} <small>/ 100.000 suscriptores</small></b></p>'
+            f'<span class="road__bar" role="img" aria-label="{num} de 100.000 suscriptores"><i style="--v: {pct:.1f}%"></i></span>')
+
+
+def actualizar_suscriptores():
+    # YouTube redondea a 3 cifras ("6,55 mil"): es suficiente para la barra
+    try:
+        h = descargar(f'https://www.youtube.com/channel/{CANAL}?hl=es&gl=ES', intentos=3).decode('utf-8', 'replace')
+    except Exception as e:
+        print(f'No he podido leer los suscriptores ({e}); dejo los que hay.')
+        return
+    m = re.search(r'"accessibilityLabel":"([\d.,]+)\s*(mil|millones|millón)?\s*suscriptores"', h)
+    if not m:
+        print('No encuentro los suscriptores en la página del canal; dejo los que hay.')
+        return
+    n = round(float(m.group(1).replace('.', '').replace(',', '.')) * {'mil': 1000, 'millones': 10**6, 'millón': 10**6}.get(m.group(2), 1))
+    if not 100 <= n <= 10**7:
+        print(f'Cifra rara de suscriptores ({n}); no la pongo.')
+        return
+    p = open(pagina, encoding='utf-8').read()
+    nuevo = re.sub(r'(<!-- SUBS:INICIO -->).*?(<!-- SUBS:FIN -->)', lambda x: x.group(1) + bloque_road(n) + x.group(2), p, count=1, flags=re.S)
+    if nuevo != p:
+        open(pagina, 'w', encoding='utf-8', newline='').write(nuevo)
+        print('Suscriptores actualizados:', n)
+    else:
+        print('Los suscriptores ya estaban al día.')
+
+
+actualizar_suscriptores()
 
 try:
     feed = ET.fromstring(descargar(f'https://www.youtube.com/feeds/videos.xml?channel_id={CANAL}', intentos=6))

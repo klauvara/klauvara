@@ -72,7 +72,7 @@
   --crema: #EDE6DA;
   --suave: rgba(237, 230, 218, .68);
   --tenue: rgba(237, 230, 218, .45);
-  --burdeos: #6B1E2A;
+  --burdeos: #7C5E46;
   --oro: #A88B5A;
   --linea: rgba(168, 139, 90, .35);
   --serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
@@ -162,8 +162,8 @@ section { padding: clamp(88px, 14vw, 150px) 0; }
 
 /* Fundadores #1 */
 .fund { text-align: center; }
-.pronto { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 7px 14px; border: 1px solid rgba(107, 30, 42, .9); background: rgba(107, 30, 42, .22); font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; color: #E8C9CE; }
-.pronto i { width: 6px; height: 6px; border-radius: 50%; background: #C0485A; animation: latido 2.4s ease-in-out infinite; }
+.pronto { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 7px 14px; border: 1px solid rgba(173, 134, 99, .8); background: rgba(173, 134, 99, .16); font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; color: #EAD7BF; }
+.pronto i { width: 6px; height: 6px; border-radius: 50%; background: #D9B98A; animation: latido 2.4s ease-in-out infinite; }
 @keyframes latido { 50% { opacity: .3; } }
 .fund__txt { margin: 24px auto 0; max-width: 30em; color: var(--suave); }
 .aviso { margin: 36px auto 0; max-width: 460px; display: grid; gap: 14px; text-align: left; }
@@ -227,7 +227,7 @@ section { padding: clamp(88px, 14vw, 150px) 0; }
    TEMA CLARO EDITORIAL (dic. 2026): papel crema, texto casi negro,
    burdeos bien visible y solo el cuadro y Fundadores en oscuro
    ========================================================= */
-:root { --papel: #F3EEE6; --tinta: #1A1614; --gris: #4A3F38; --burdeos-claro: #8A2A39; }
+:root { --papel: #F3EEE6; --tinta: #1A1614; --gris: #4A3F38; --burdeos-claro: #AD8663; }
 html, body { background: var(--papel); }
 body { color: var(--tinta); }
 ::selection { background: var(--burdeos); color: var(--papel); }
@@ -235,7 +235,7 @@ body { color: var(--tinta); }
 .label { color: var(--burdeos); font-weight: 600; }
 .label b { color: var(--gris); }
 .sep { color: var(--burdeos); }
-.sep::before, .sep::after { background: rgba(107, 30, 42, .3); }
+.sep::before, .sep::after { background: rgba(124, 94, 70, .3); }
 .sep span { border-color: var(--burdeos); }
 section { padding: clamp(48px, 7vw, 76px) 0; }
 .cabeza { margin-bottom: 32px; }
@@ -260,15 +260,22 @@ section { padding: clamp(48px, 7vw, 76px) 0; }
 .roles { color: var(--gris); font-weight: 500; }
 .roles i { color: var(--burdeos); }
 .lema { color: var(--tinta); }
-.dato { color: var(--gris); border-color: rgba(107, 30, 42, .3); font-weight: 500; }
+.dato { color: var(--gris); border-color: rgba(124, 94, 70, .3); font-weight: 500; }
 .dato b { color: var(--burdeos); font-weight: 700; }
 .inicio .boton { margin-top: 30px; }
+.road { max-width: 380px; margin: 34px auto 0; }
+.road__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--burdeos); }
+.road__top b { font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--tinta); font-variant-numeric: lining-nums tabular-nums; }
+.road__top small { font-family: var(--sans); font-size: 11px; letter-spacing: .02em; color: var(--gris); }
+.road__bar { display: block; margin-top: 10px; height: 4px; background: rgba(26, 22, 20, .1); overflow: hidden; }
+.road__bar i { display: block; height: 100%; width: max(var(--v), 6px); background: var(--burdeos-claro); transform-origin: 0 50%; animation: llenar 1.8s .6s var(--suave-anim) both; }
+@keyframes llenar { from { transform: scaleX(0); } }
 
 /* sobre mí */
 .texto p { color: var(--gris); }
 .texto strong { color: var(--tinta); font-weight: 600; }
 .texto p:first-child::first-letter { color: var(--burdeos); }
-.cita { margin: 40px 0 0; padding: 26px 0 0; border-top: 1px solid rgba(107, 30, 42, .3); text-align: center; }
+.cita { margin: 40px 0 0; padding: 26px 0 0; border-top: 1px solid rgba(124, 94, 70, .3); text-align: center; }
 .cita p { font-family: var(--serif); font-style: italic; font-size: clamp(30px, 7vw, 48px); line-height: 1.15; color: var(--tinta); text-wrap: balance; }
 .cita em { color: var(--burdeos); }
 
@@ -307,7 +314,7 @@ section { padding: clamp(48px, 7vw, 76px) 0; }
 .oscuro .aviso input[type=email] { color: #EDE6DA; border-color: rgba(237, 230, 218, .4); }
 .oscuro .aviso input[type=email]::placeholder { color: rgba(237, 230, 218, .65); }
 .oscuro .boton { background: var(--burdeos-claro); border-color: var(--burdeos-claro); color: #FFF8EE; }
-.oscuro .boton:hover { background: #A33446; border-color: #A33446; }
+.oscuro .boton:hover { background: #BD9672; border-color: #BD9672; }
 .oscuro .check { color: rgba(237, 230, 218, .82); }
 .oscuro .legal { color: rgba(237, 230, 218, .6); }
 .oscuro .hecho { border-color: rgba(237, 230, 218, .3); }
@@ -320,6 +327,7 @@ section { padding: clamp(48px, 7vw, 76px) 0; }
   .retrato { align-self: stretch; }
   .retrato img { height: 100%; max-height: calc(100svh - 64px); aspect-ratio: auto; }
   .inicio__txt { padding: 40px clamp(32px, 6vw, 88px); }
+  .road { margin-left: 0; }
   .aviso__fila .boton { border-left: 1px solid var(--burdeos-claro); }
 }
 </style>
@@ -350,7 +358,7 @@ section { padding: clamp(48px, 7vw, 76px) 0; }
         <h1 class="rev">Claudia <em>Fernández.</em></h1>
         <p class="roles rev">Divulgadora<i>•</i>Creadora<i>•</i>Estratega de YouTube</p>
         <p class="lema rev"><em>por qué algunas cosas nos atrapan y otras no.</em></p>
-        <p class="dato rev"><b>+1M</b> de visualizaciones en YouTube</p>
+        <div class="road rev"><!-- SUBS:INICIO --><p class="road__top"><span>Road to 100K</span><b>6.550 <small>/ 100.000 suscriptores</small></b></p><span class="road__bar" role="img" aria-label="6.550 de 100.000 suscriptores"><i style="--v: 6.5%"></i></span><!-- SUBS:FIN --></div>
         <p class="rev"><a class="boton boton--lleno" href="#sobre-mi">Conóceme</a></p>
       </div>
     </section>
@@ -362,14 +370,14 @@ section { padding: clamp(48px, 7vw, 76px) 0; }
       <div class="col">
         <div class="cabeza rev">
           <span class="label"><b>I</b>Sobre mí</span>
-          <h2>De querer ser youtuber <em>a atreverme a serlo.</em></h2>
+          <h2>Detrás de Klauvara <em>está Claudia.</em></h2>
         </div>
         <div class="texto rev">
-          <p>De pequeña quería ser youtuber. El pequeño detalle es que era tan tímida que hablar delante de alguien me parecía un deporte de riesgo.</p>
-          <p>Así que hice lo lógico: abrir canales sin enseñar la cara. Uno pasó de <strong>20.000 suscriptores</strong>. Funcionaba, pero nadie sabía quién había detrás. A veces, ni yo.</p>
-          <p>Hasta que me atreví a salir en cámara con Klauvara. Ahora hago vídeo ensayos sobre por qué algunas cosas nos atrapan y otras no: marcas, negocios, consumo y la mente que hay detrás.</p>
+          <p>De pequeña era muy creativa: siempre inventando historias y soñando a lo grande. Me encantaban YouTube y los youtubers de la época.</p>
+          <p>En el instituto era la típica que se sentaba al fondo y pasaba desapercibida. Tenía ansiedad: temblaba en las presentaciones y me costaba hablar con desconocidos.</p>
+          <p>Quería emprender, así que creé canales sin rostro editando desde el móvil. No despegaban. Hasta que mis padres me regalaron mi primer ordenador y, con mucha constancia, llegó el aviso: canal monetizado. Uno de mis canales pasó de <strong>20.000 suscriptores</strong>.</p>
+          <p>Sabía hacer que todo se viera. Todo menos yo. Así que me compré una cámara, abrí Klauvara y hablé a cámara, con miedo. Ahora crecemos la comunidad poco a poco, con vídeos nuevos cada semana.</p>
         </div>
-        <blockquote class="cita rev"><p>Sigo siendo tímida. <em>Solo que ahora con micro.</em></p></blockquote>
       </div>
     </section>
 
@@ -387,7 +395,7 @@ section { padding: clamp(48px, 7vw, 76px) 0; }
       <div class="col col--ancha">
         <div class="cabeza rev">
           <span class="label"><b>II</b>El canal</span>
-          <h2>Vídeo ensayos sobre <em>lo que nos atrapa.</em></h2>
+          <h2>Así hablo <em>en el canal.</em></h2>
         </div>
         <div class="videos">
 <!-- VIDEOS:INICIO -->
@@ -415,7 +423,7 @@ section { padding: clamp(48px, 7vw, 76px) 0; }
         <span class="label rev"><b>III</b>Fundadores #1</span>
         <h2 class="cabeza__t rev" style="margin-top: 18px; font-size: clamp(36px, 8vw, 58px); line-height: 1.08;">Fundadores <em>#1.</em></h2>
         <p class="rev"><span class="pronto"><i></i>Próximamente</span></p>
-        <p class="fund__txt rev">Para negocios que quieren crecer usando YouTube como escaparate. Pocas plazas, mucho trabajo y ningún atajo mágico.</p>
+        <p class="fund__txt rev">Próximamente acompañaré a unas pocas personas a convertir YouTube en el escaparate de su negocio. Apúntate y te aviso antes que a nadie.</p>
         <form class="aviso rev" id="form-fund" novalidate>
           <div class="aviso__fila">
             <input type="email" name="email" placeholder="Tu email" autocomplete="email" required maxlength="120" aria-label="Tu email">
@@ -426,7 +434,7 @@ section { padding: clamp(48px, 7vw, 76px) 0; }
           <p class="msg" role="alert"></p>
           <p class="legal">Responsable: Claudia Fernández. Finalidad: avisarte cuando abra Fundadores #1. Tu email se guarda en mi Google Sheet y no se cede a nadie. Acceso, rectificación o borrado: hola@klauvara.com.</p>
         </form>
-        <p class="hecho" hidden>Hecho. Serás de las primeras en saberlo.</p>
+        <p class="hecho" hidden>Estás dentro. Te aviso la primera cuando abra.</p>
       </div>
     </section>
 
@@ -435,9 +443,9 @@ section { padding: clamp(48px, 7vw, 76px) 0; }
       <div class="col">
         <div class="cabeza rev">
           <span class="label"><b>IV</b>Marcas</span>
-          <h2>¿Eres una <em>marca?</em></h2>
+          <h2>¿Eres una marca? <em>Hablemos.</em></h2>
         </div>
-        <p class="rev">Si encajas con lo que cuento, te integro en un vídeo con el mismo cuidado que el resto.<br>Sin anuncios que griten.</p>
+        <p class="rev">Integro tu marca en mis vídeos, con el mismo cuidado que el resto del contenido.</p>
         <a class="boton rev" href="mailto:hola@klauvara.com?subject=Media%20kit%20Klauvara&amp;body=Hola%20Claudia%2C%0A%0AMe%20gustar%C3%ADa%20recibir%20tu%20media%20kit.%0A%0AMarca%3A%20%0AProducto%3A%20%0A">Pedir media kit</a>
       </div>
     </section>
