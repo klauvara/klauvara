@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <script>if (window.top !== window.self) { try { window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = 'none'; } }</script>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qB01JqjT+mB6JKcHXYG+68RppGRiMydDMi58H8fkYqk=' 'sha256-lRHWIwURLt/Iopj6pGeopk1tyAElfM2x17wJwIAltb0=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://klauvara.goatcounter.com; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://klauvara.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qB01JqjT+mB6JKcHXYG+68RppGRiMydDMi58H8fkYqk=' 'sha256-Wk9uQUPqhSKeX2zSa7XOnh3du2rMF6/+Q/SL/GMZAxw=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://klauvara.goatcounter.com; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://klauvara.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Claudia Fernández (Klauvara) · Negocios, marcas e internet en YouTube</title>
@@ -156,11 +156,20 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .hl em { font-weight: 400; }
 .hero__lead { margin-top: 26px; font-size: clamp(17px, 1.3vw, 19px); color: #D9CDC1; max-width: 32em; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.road { margin-top: 34px; max-width: 420px; }
+.road__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--tan-light); }
+.road__top b { font-size: 15px; letter-spacing: -.01em; text-transform: none; color: var(--paper); font-variant-numeric: tabular-nums; }
+.road__top small { font-size: 12px; font-weight: 500; color: #B5A799; }
+.road__bar { display: block; margin-top: 10px; height: 6px; border-radius: 999px; background: rgba(251, 248, 244, .12); overflow: hidden; }
+.road__bar i { display: block; height: 100%; width: max(var(--v), 10px); border-radius: inherit; background: linear-gradient(90deg, var(--tan-deep), var(--tan), #E2C4A5); box-shadow: 0 0 14px rgba(226, 196, 165, .6); transform-origin: 0 50%; }
+.js .road__bar i { animation: llenar 1.6s 1s var(--ease) both; }
+@keyframes llenar { from { transform: scaleX(0); } }
+.js .road { animation: rise .9s .5s var(--ease) both; }
 /* retrato dentro del círculo: el borde curvo recorta los hombros, con un aro fino alrededor */
 .hero__media { position: relative; margin: 0; justify-self: center; align-self: center; width: min(100%, 480px); aspect-ratio: 1; }
 .hero__media::after { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 1px solid rgba(199, 168, 138, .4); pointer-events: none; }
 .hero__circle { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #C9A787 0%, var(--tan) 48%, var(--tan-deep) 100%); box-shadow: 0 40px 120px -30px rgba(173, 134, 99, .55); }
-.hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; clip-path: circle(50% at 50% 50%); }
+.hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 50%; filter: contrast(1.04); }
 
 /* ---------- barra de credibilidad ---------- */
 .proof { background: var(--night); color: var(--paper); border-top: 1px solid rgba(251, 248, 244, .1); }
@@ -259,6 +268,20 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .step__title { font-size: clamp(26px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; }
 .offer .p b { color: var(--ink); font-weight: 600; }
 .exp { margin-top: 18px; }
+/* lista de espera (sobre fondo claro) */
+.wait { margin-top: 22px; gap: 10px; max-width: 560px; }
+.wait__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.wait__row .btn { grid-column: 1 / -1; width: 100%; }
+.wait input[type=text], .wait input[type=email] { background: var(--paper); border: 1px solid rgba(124, 94, 70, .25); color: var(--ink); }
+.wait input::placeholder { color: #9C8C7E; }
+.wait .check { color: var(--ink-soft); }
+.wait .form__legal { font-size: 11px; color: #8F8276; }
+.wait .form__msg { color: #B3261E; }
+.wait[hidden], .wait__done[hidden] { display: none; }
+.wait__done { margin-top: 22px; }
+.wait__ok { display: flex; align-items: center; gap: 12px; background: var(--paper); border-radius: 18px; padding: 16px 18px; font-weight: 600; color: var(--ink); }
+.wait__tick { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--tan); color: var(--paper); font-size: 15px; }
+.wait__form { margin-top: 16px; }
 .trust { display: flex; align-items: center; gap: 12px; margin-top: 22px; font-size: 13px; color: #CFC2B5; }
 .trust img { width: 36px; height: 36px; border-radius: 10px; }
 .trust strong { color: var(--paper); }
@@ -457,6 +480,7 @@ body.modal-open { overflow: hidden; }
   .hero__text { padding: 48px 0 0; text-align: center; margin: 0 auto; }
   .hero__lead { margin-left: auto; margin-right: auto; }
   .hero__actions { justify-content: center; }
+  .road { margin-left: auto; margin-right: auto; }
   .hero__media { width: min(78%, 340px); margin: 24px auto 64px; }
   .offer, .news { grid-template-columns: 1fr; }
   .news { text-align: center; }
@@ -502,17 +526,121 @@ body.modal-open { overflow: hidden; }
   .tool__card { padding: 20px; }
   .tool__go { display: none; }
   .areas { grid-template-columns: 1fr; gap: 12px; }
-  .news__row { grid-template-columns: 1fr; }
+  .news__row, .wait__row { grid-template-columns: 1fr; }
   .news__row .btn { width: 100%; }
   .area { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; padding: 20px; }
   .area__icon { grid-row: span 2; }
   .area h3 { margin-top: 2px; }
   .area p { margin-top: 4px; }
 }
+
+/* =========================================================
+   TEMA CINEMATOGRÁFICO (dic. 2026): todo en oscuro, haces de luz,
+   menú flotante, puntos laterales y fotos que se colorean al avanzar
+   ========================================================= */
+:root { --sand: #211913; --ink-soft: #C9BCAF; --line: rgba(251, 248, 244, .1); }
+html { scroll-padding-top: 96px; background: var(--night); }
+body { background: var(--night); color: var(--paper); }
+::selection { background: var(--tan); color: var(--paper); }
+body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .05; mix-blend-mode: overlay; }
+/* franjas negras de cine que se abren al entrar */
+.cine::before, .cine::after { content: ""; position: fixed; left: 0; right: 0; height: 50vh; z-index: 200; background: #000; pointer-events: none; transform: scaleY(0); animation: telon 1.6s .1s cubic-bezier(.75, 0, .2, 1) both; }
+.cine::before { top: 0; transform-origin: 50% 0; }
+.cine::after { bottom: 0; transform-origin: 50% 100%; }
+@keyframes telon { 0%, 25% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+
+/* menú flotante */
+.top { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); width: min(1160px, calc(100% - 28px)); border-radius: 18px; background: rgba(23, 17, 14, .55); color: var(--paper); border: 1px solid rgba(251, 248, 244, .08); box-shadow: 0 20px 40px -24px rgba(0, 0, 0, .8); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }
+.top.is-solid { background: rgba(23, 17, 14, .82); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .9), 0 0 0 1px rgba(251, 248, 244, .06); }
+.top__in { height: 60px; }
+.mark, .menu-btn { color: var(--paper); }
+.nav a { color: #D9CDC1; }
+.nav a:hover { color: var(--paper); }
+.nav .nav__cta { background: var(--paper); color: var(--ink); }
+.nav .nav__cta:hover { background: var(--tan-light); color: var(--ink); }
+.progress { left: 18px; width: calc(100% - 36px); bottom: 0; }
+
+/* puntos laterales */
+.dots { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); z-index: 40; display: grid; gap: 16px; }
+.dots a { position: relative; display: block; width: 8px; height: 8px; border-radius: 50%; background: rgba(251, 248, 244, .25); transition: background .3s, transform .3s var(--ease), box-shadow .3s; }
+.dots a.on { background: var(--paper); transform: scale(1.35); box-shadow: 0 0 0 4px rgba(251, 248, 244, .1); }
+.dots a span { position: absolute; right: 18px; top: 50%; transform: translate(6px, -50%); white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--paper); background: rgba(23, 17, 14, .85); padding: 4px 10px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s var(--ease); }
+.dots a:hover span { opacity: 1; transform: translate(0, -50%); }
+
+/* portada: foco y haces de luz */
+.hero { background: radial-gradient(55% 70% at 72% 45%, rgba(255, 244, 230, .08), transparent 70%), radial-gradient(120% 90% at 50% 120%, rgba(124, 94, 70, .28), transparent 60%), #120D0A; }
+.hero::before { inset: -10% -20%; background: linear-gradient(105deg, transparent 0 30%, rgba(255, 244, 230, .06) 34%, transparent 40%), linear-gradient(97deg, transparent 0 47%, rgba(255, 244, 230, .05) 51%, transparent 56%), linear-gradient(112deg, transparent 0 62%, rgba(226, 196, 165, .08) 66%, transparent 72%); filter: blur(8px); -webkit-mask: linear-gradient(#000, transparent 85%); mask: linear-gradient(#000, transparent 85%); animation: haz 14s ease-in-out infinite alternate; }
+@keyframes haz { to { transform: translateX(4%) skewX(-3deg); } }
+.hero__grid { min-height: 100svh; padding-top: 76px; }
+.hero__title { font-size: clamp(34px, 3.2vw, 50px); }
+.hero__text { max-width: 680px; }
+.hero__circle { background: radial-gradient(circle at 50% 35%, #2A211B, #120D0A 70%); box-shadow: 0 0 160px -10px rgba(255, 244, 230, .16), 0 50px 120px -40px rgba(0, 0, 0, .9); }
+.hero__media::after { border-color: rgba(251, 248, 244, .14); }
+
+/* secciones y tarjetas oscuras */
+.block { padding-top: clamp(96px, 11vw, 150px); }
+.kicker { color: var(--tan-light); }
+.p, .note { color: #C9BCAF; }
+.card { background: linear-gradient(180deg, #221A15, #19130F); border: 1px solid rgba(251, 248, 244, .07); box-shadow: 0 40px 80px -50px rgba(0, 0, 0, .9); }
+.card--night { background: linear-gradient(180deg, #1D1612, #130E0B); }
+.ticks li { color: #C9BCAF; }
+.ticks b, .offer .p b { color: var(--paper); }
+.first em { color: var(--tan-light); }
+.btn--dark { background: var(--tan); color: var(--paper); box-shadow: 0 14px 34px -14px rgba(173, 134, 99, .7); }
+.btn--dark:hover { background: #BD9672; }
+.btn--dark::after { background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent); }
+.soon { background: rgba(251, 248, 244, .1); }
+.video h3 { color: var(--paper); }
+
+/* historia: tarjetas oscuras, fotos en color */
+.story::before { background: rgba(251, 248, 244, .1); }
+.story__card { background: linear-gradient(180deg, #221A15, #19130F); border: 1px solid rgba(251, 248, 244, .07); }
+.story__card:hover { border-color: rgba(199, 168, 138, .28); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .9); }
+.story__img { background: #120D0A; }
+.story__dot { background: var(--night); border-color: rgba(251, 248, 244, .18); color: #B5A799; }
+.story__when, .story__step--now .story__when { color: var(--tan-light); }
+.story__body p { color: #C9BCAF; }
+.story__step--now .story__card { background: linear-gradient(180deg, #2B2019, #19130F); border-color: rgba(173, 134, 99, .4); }
+.story__chips li { background: rgba(251, 248, 244, .08); color: #C9BCAF; }
+.story__chips b { color: var(--paper); }
+.story__more { color: var(--tan-light); border-color: rgba(199, 168, 138, .35); }
+
+/* puente y "Hablemos": foco cálido en vez de bloque beige */
+.bridge, .final { background: radial-gradient(80% 120% at 50% 0%, rgba(173, 134, 99, .32), transparent 60%), linear-gradient(180deg, #241B15, #17110E); border: 1px solid rgba(199, 168, 138, .22); }
+.bridge .h3 em, .final .h2 em { color: var(--tan-light); }
+.bridge__p, .final__p, .final__mail { color: #D9CDC1; }
+.kicker--light { color: var(--tan-light) !important; }
+
+/* lista de espera sobre oscuro */
+.wait input[type=text], .wait input[type=email] { background: rgba(251, 248, 244, .06); border: 1px solid rgba(251, 248, 244, .16); color: var(--paper); }
+.wait input::placeholder { color: #A99B8F; }
+.wait .check { color: #B5A799; }
+.wait .form__msg { color: #FF8A7C; }
+.wait__ok { background: rgba(251, 248, 244, .07); color: var(--paper); }
+
+/* pie y pop-up (el pop-up sigue claro) */
+.foot { background: #0F0B09; border-top: 1px solid rgba(251, 248, 244, .06); }
+.modal__text, .modal__close, .modal__tip { color: #62544A; }
+
+@media (max-width: 980px) {
+  .dots { display: none; }
+  .hero__grid { min-height: 0; padding-top: 0; }
+  .hero__text { padding-top: 116px; }
+}
+@media (max-width: 760px) {
+  .top { top: 10px; width: calc(100% - 20px); border-radius: 16px; }
+  .nav { top: 66px; background: #1E1612; color: var(--paper); border-radius: 16px; border: 1px solid rgba(251, 248, 244, .08); }
+  .nav a { color: var(--paper); }
+  .nav .nav__cta { background: var(--paper) !important; color: var(--ink) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cine { display: none; }
+}
 </style>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="cine" aria-hidden="true"></div>
 
   <header class="top">
     <div class="wrap top__in">
@@ -527,11 +655,19 @@ body.modal-open { overflow: hidden; }
     </div>
     <span class="progress" aria-hidden="true"></span>
   </header>
+  <nav class="dots" aria-label="Secciones">
+    <a href="#inicio" class="on"><span>Inicio</span></a>
+    <a href="#sobre-mi"><span>Sobre mí</span></a>
+    <a href="#videos"><span>Vídeos</span></a>
+    <a href="#historia"><span>La guía</span></a>
+    <a href="#ayuda"><span>Fundadores #1</span></a>
+    <a href="#contacto"><span>Hablemos</span></a>
+  </nav>
 
   <main id="contenido">
 
     <!-- PORTADA -->
-    <section class="hero">
+    <section class="hero" id="inicio">
       <div class="wrap hero__grid">
         <div class="hero__text">
           <p class="hero__hi">Hola, soy Claudia</p>
@@ -541,10 +677,14 @@ body.modal-open { overflow: hidden; }
             <a class="btn btn--light" href="#sobre-mi">Conóceme</a>
             <a class="btn btn--line" href="#emprendedores">Fundadores #1</a>
           </div>
+          <div class="road" aria-label="Road to 100K: 6.500 de 100.000 suscriptores en YouTube">
+            <div class="road__top"><span>Road to 100K</span><b>6.500 <small>/ 100.000 suscriptores</small></b></div>
+            <span class="road__bar" aria-hidden="true"><i style="--v: 6.5%"></i></span>
+          </div>
         </div>
         <figure class="hero__media" aria-hidden="true">
           <span class="hero__circle"></span>
-          <img class="hero__photo" src="claudia-recorte.webp" alt="" fetchpriority="high" decoding="async" width="800" height="1000">
+          <img class="hero__photo" src="claudia-bn.webp" alt="" fetchpriority="high" decoding="async" width="1000" height="1000">
         </figure>
       </div>
     </section>
@@ -735,12 +875,25 @@ body.modal-open { overflow: hidden; }
             <div>
               <span class="kicker">Lista de espera <span class="soon"><i></i>Próximamente</span></span>
               <h3 class="h3">Haces algo bueno<br><em>y nadie lo ve.</em></h3>
-              <p class="p">Próximamente abro <b>Fundadores #1</b>: acompañaré a unas pocas personas a convertir YouTube en el escaparate de su negocio. Si te interesa, rellena el cuestionario y entras en la lista de espera.</p>
-              <div class="actions">
-                <a class="btn btn--dark" href="https://forms.gle/wpjkUhy8nPCwjAKq7" target="_blank" rel="noopener">Apuntarme a la lista ↗</a>
-                <span class="note">2 minutos · sin compromiso</span>
+              <p class="p">Próximamente abro <b>Fundadores #1</b>: acompañaré a unas pocas personas a convertir YouTube en el escaparate de su negocio. Apúntate y te aviso <em>antes que a nadie.</em></p>
+              <form class="form wait" id="form-fund" novalidate>
+                <div class="wait__row">
+                  <input type="text" name="nombre" placeholder="Tu nombre" autocomplete="given-name" required maxlength="60" aria-label="Tu nombre">
+                  <input type="email" name="email" placeholder="Tu email" autocomplete="email" required maxlength="120" aria-label="Tu email">
+                  <button class="btn btn--dark" type="submit">Avísame cuando abra</button>
+                </div>
+                <input class="hp" type="text" name="k_trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <label class="check">
+                  <input type="checkbox" name="acepto" required>
+                  <span>Acepto la <a href="privacidad.html">política de privacidad</a> y que me escribas cuando abra Fundadores #1.</span>
+                </label>
+                <p class="form__msg" role="alert"></p>
+                <p class="form__legal">Responsable: Claudia Fernández. Finalidad: avisarte cuando abra Fundadores #1. Tu nombre y email se guardan en mi Google Sheet y no se ceden a nadie. Acceso, rectificación o borrado: hola@klauvara.com.</p>
+              </form>
+              <div class="wait__done" hidden>
+                <p class="wait__ok"><span class="wait__tick" aria-hidden="true">✓</span> Estás dentro<span class="js-fnombre"></span>. Te aviso la primera cuando abra.</p>
               </div>
-              <p class="first">Quien me cuente su caso se enterará <em>antes que nadie.</em></p>
+              <a class="story__more wait__form" href="https://forms.gle/wpjkUhy8nPCwjAKq7" target="_blank" rel="noopener">¿Quieres adelantarte? Cuéntame tu caso en 2 minutos ↗</a>
             </div>
             <ul class="ticks">
               <li><b>Encontrar de qué hablar</b> para que te elijan a ti y no a otro.</li>
@@ -1050,6 +1203,57 @@ if (form) {
     desbloquear();
     abrirModal();
   });
+}
+
+// Lista de espera de Fundadores #1
+const fund = document.getElementById('form-fund');
+if (fund) {
+  const fmsg = fund.querySelector('.form__msg');
+  const fcheck = fund.querySelector('.check');
+  const fbtn = fund.querySelector('button[type=submit]');
+  const ftexto = fbtn.textContent;
+  const fok = document.querySelector('.wait__done');
+  const dentro = n => { fund.hidden = true; fok.hidden = false; fok.querySelector('.js-fnombre').textContent = n ? `, ${n}` : ''; };
+  try { if (localStorage.getItem('klv-fund') === '1') dentro(localStorage.getItem('klv-fund-nombre') || ''); } catch (err) {}
+  fcheck.querySelector('input').addEventListener('change', () => { fcheck.classList.remove('check--error'); fmsg.textContent = ''; });
+  fund.addEventListener('submit', async e => {
+    e.preventDefault();
+    fmsg.textContent = '';
+    const d = new FormData(fund);
+    const nombre = (d.get('nombre') || '').trim();
+    const email = (d.get('email') || '').trim();
+    if (!nombre) { fmsg.textContent = 'Dime tu nombre.'; fund.nombre.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fmsg.textContent = 'Revisa el email, parece que no está bien.'; fund.email.focus(); return; }
+    if (!d.get('acepto')) { fmsg.textContent = 'Tienes que aceptar la casilla para poder apuntarte.'; fcheck.classList.add('check--error'); return; }
+    if (d.get('k_trap')) return;
+    fbtn.disabled = true;
+    fbtn.textContent = 'Apuntándote…';
+    const pasado = Date.now() - cargada;
+    if (pasado < 2500) await espera(2500 - pasado);
+    const o = new URLSearchParams(location.search).get('o');
+    const body = new URLSearchParams({ nombre, email, acepto: 'si', origen: o ? `fundadores-${o}` : 'fundadores' });
+    try { await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body }); } catch (err) {}
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'fundadores-lista', title: 'Lista de espera de Fundadores #1', event: true });
+    const pila = nombre.split(/\s+/)[0].slice(0, 30);
+    const bonito = pila.charAt(0).toLocaleUpperCase('es') + pila.slice(1);
+    try { localStorage.setItem('klv-fund', '1'); localStorage.setItem('klv-fund-nombre', bonito); } catch (err) {}
+    fbtn.disabled = false;
+    fbtn.textContent = ftexto;
+    dentro(bonito);
+  });
+}
+
+// Puntos laterales: marcan la sección en la que estás
+const puntosNav = document.querySelectorAll('.dots a');
+if (puntosNav.length && 'IntersectionObserver' in window) {
+  const secciones = new Map();
+  puntosNav.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) secciones.set(s, a); });
+  const vigia = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    puntosNav.forEach(a => a.classList.remove('on'));
+    secciones.get(e.target).classList.add('on');
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  secciones.forEach((a, s) => vigia.observe(s));
 }
 
 if (modal) {
