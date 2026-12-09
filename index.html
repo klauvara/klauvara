@@ -11,7 +11,7 @@
   <link rel="canonical" href="https://klauvara.com/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Claudia Fernández">
-  <meta name="theme-color" content="#14110F">
+  <meta name="theme-color" content="#F3EEE6">
   <meta property="og:site_name" content="Klauvara">
   <meta property="og:locale" content="es_ES">
   <meta property="og:type" content="website">
@@ -222,6 +222,106 @@ section { padding: clamp(88px, 14vw, 150px) 0; }
   .videos .video h3 { font-size: 19px; }
   .col--ancha { max-width: 1060px; }
 }
+
+/* =========================================================
+   TEMA CLARO EDITORIAL (dic. 2026): papel crema, texto casi negro,
+   burdeos bien visible y solo el cuadro y Fundadores en oscuro
+   ========================================================= */
+:root { --papel: #F3EEE6; --tinta: #1A1614; --gris: #4A3F38; --burdeos-claro: #8A2A39; }
+html, body { background: var(--papel); }
+body { color: var(--tinta); }
+::selection { background: var(--burdeos); color: var(--papel); }
+:focus-visible { outline-color: var(--burdeos); }
+.label { color: var(--burdeos); font-weight: 600; }
+.label b { color: var(--gris); }
+.sep { color: var(--burdeos); }
+.sep::before, .sep::after { background: rgba(107, 30, 42, .3); }
+.sep span { border-color: var(--burdeos); }
+section { padding: clamp(48px, 7vw, 76px) 0; }
+.cabeza { margin-bottom: 32px; }
+.cabeza h2 em { color: var(--burdeos); }
+
+/* menú sobre papel */
+.top.solid { background: rgba(243, 238, 230, .94); border-color: rgba(26, 22, 20, .1); }
+.marca { color: var(--tinta); }
+.menu-btn { color: var(--tinta); border-color: rgba(26, 22, 20, .25); }
+.nav a { color: var(--gris); font-weight: 500; }
+.nav a:hover, .nav a.on { color: var(--burdeos); }
+.nav.abierto { background: rgba(243, 238, 230, .98); border-color: rgba(26, 22, 20, .12); }
+
+/* inicio: foto grande, sin marco */
+.inicio { padding: 64px 0 clamp(48px, 7vw, 76px); text-align: center; }
+.retrato { width: 100%; max-width: none; margin: 0; }
+.retrato::after { display: none; }
+.retrato img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; }
+.inicio__txt { padding: 34px var(--margen) 0; }
+.inicio h1 { margin-top: 0; color: var(--tinta); }
+.inicio h1 em { color: var(--burdeos); }
+.roles { color: var(--gris); font-weight: 500; }
+.roles i { color: var(--burdeos); }
+.lema { color: var(--tinta); }
+.dato { color: var(--gris); border-color: rgba(107, 30, 42, .3); font-weight: 500; }
+.dato b { color: var(--burdeos); font-weight: 700; }
+.inicio .boton { margin-top: 30px; }
+
+/* sobre mí */
+.texto p { color: var(--gris); }
+.texto strong { color: var(--tinta); font-weight: 600; }
+.texto p:first-child::first-letter { color: var(--burdeos); }
+.cita { margin: 40px 0 0; padding: 26px 0 0; border-top: 1px solid rgba(107, 30, 42, .3); text-align: center; }
+.cita p { font-family: var(--serif); font-style: italic; font-size: clamp(30px, 7vw, 48px); line-height: 1.15; color: var(--tinta); text-wrap: balance; }
+.cita em { color: var(--burdeos); }
+
+/* botones en burdeos */
+.boton { color: var(--burdeos); border-color: var(--burdeos); font-weight: 600; }
+.boton:hover { background: var(--burdeos); color: var(--papel); }
+.boton--lleno { background: var(--burdeos); color: var(--papel); }
+.boton--lleno:hover { background: var(--burdeos-claro); border-color: var(--burdeos-claro); }
+
+/* el canal */
+.video h3 { color: var(--tinta); }
+.video:hover h3 { color: var(--burdeos); text-decoration-color: var(--burdeos); }
+.video__img { border-color: rgba(26, 22, 20, .12); }
+.video__img img { filter: none; }
+
+/* marcas y contacto */
+.marcas p { color: var(--gris); }
+.correo { color: var(--tinta); border-color: var(--burdeos); }
+.correo:hover { color: var(--burdeos); }
+.redes a { color: var(--gris); font-weight: 500; }
+.redes a:hover { color: var(--burdeos); }
+
+/* pie */
+.pie { border-color: rgba(26, 22, 20, .12); color: var(--gris); }
+.pie a:hover { color: var(--burdeos); }
+
+/* secciones oscuras: el cuadro y Fundadores #1 */
+.oscuro { background: #14110F; color: #EDE6DA; }
+.cuadro.oscuro { padding: 40px 0 30px; }
+.cuadro figcaption { color: rgba(237, 230, 218, .72); }
+.fund.oscuro { padding: clamp(56px, 8vw, 90px) 0; }
+.oscuro .label { color: #D9B98A; }
+.oscuro .label b { color: rgba(237, 230, 218, .7); }
+.oscuro h2 em { color: #D9B98A; }
+.fund__txt { color: rgba(237, 230, 218, .9); }
+.oscuro .aviso input[type=email] { color: #EDE6DA; border-color: rgba(237, 230, 218, .4); }
+.oscuro .aviso input[type=email]::placeholder { color: rgba(237, 230, 218, .65); }
+.oscuro .boton { background: var(--burdeos-claro); border-color: var(--burdeos-claro); color: #FFF8EE; }
+.oscuro .boton:hover { background: #A33446; border-color: #A33446; }
+.oscuro .check { color: rgba(237, 230, 218, .82); }
+.oscuro .legal { color: rgba(237, 230, 218, .6); }
+.oscuro .hecho { border-color: rgba(237, 230, 218, .3); }
+
+.toast { background: var(--tinta); color: var(--papel); }
+
+@media (min-width: 760px) {
+  .inicio { padding: 64px 0 0; text-align: left; }
+  .inicio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: calc(100svh - 64px); }
+  .retrato { align-self: stretch; }
+  .retrato img { height: 100%; max-height: calc(100svh - 64px); aspect-ratio: auto; }
+  .inicio__txt { padding: 40px clamp(32px, 6vw, 88px); }
+  .aviso__fila .boton { border-left: 1px solid var(--burdeos-claro); }
+}
 </style>
 </head>
 <body>
@@ -245,12 +345,13 @@ section { padding: clamp(88px, 14vw, 150px) 0; }
 
     <!-- INICIO -->
     <section class="inicio" id="inicio">
-      <div class="col">
-        <figure class="retrato rev"><img src="claudia-bn.webp" alt="Retrato en blanco y negro de Claudia Fernández" fetchpriority="high" decoding="async" width="1000" height="1000"></figure>
+      <figure class="retrato"><img src="claudia-bn.webp" alt="Retrato en blanco y negro de Claudia Fernández" fetchpriority="high" decoding="async" width="1000" height="1000"></figure>
+      <div class="inicio__txt">
         <h1 class="rev">Claudia <em>Fernández.</em></h1>
         <p class="roles rev">Divulgadora<i>•</i>Creadora<i>•</i>Estratega de YouTube</p>
         <p class="lema rev"><em>por qué algunas cosas nos atrapan y otras no.</em></p>
         <p class="dato rev"><b>+1M</b> de visualizaciones en YouTube</p>
+        <p class="rev"><a class="boton boton--lleno" href="#sobre-mi">Conóceme</a></p>
       </div>
     </section>
 
@@ -266,13 +367,14 @@ section { padding: clamp(88px, 14vw, 150px) 0; }
         <div class="texto rev">
           <p>De pequeña quería ser youtuber. El pequeño detalle es que era tan tímida que hablar delante de alguien me parecía un deporte de riesgo.</p>
           <p>Así que hice lo lógico: abrir canales sin enseñar la cara. Uno pasó de <strong>20.000 suscriptores</strong>. Funcionaba, pero nadie sabía quién había detrás. A veces, ni yo.</p>
-          <p>Hasta que me atreví a salir en cámara con Klauvara. Ahora hago vídeo ensayos sobre por qué algunas cosas nos atrapan y otras no: marcas, negocios, consumo y la mente que hay detrás. Sigo siendo tímida. Solo que ahora con micro.</p>
+          <p>Hasta que me atreví a salir en cámara con Klauvara. Ahora hago vídeo ensayos sobre por qué algunas cosas nos atrapan y otras no: marcas, negocios, consumo y la mente que hay detrás.</p>
         </div>
+        <blockquote class="cita rev"><p>Sigo siendo tímida. <em>Solo que ahora con micro.</em></p></blockquote>
       </div>
     </section>
 
     <!-- HAZ COSAS DIFÍCILES -->
-    <figure class="cuadro rev">
+    <figure class="cuadro oscuro rev">
       <picture>
         <source media="(max-width: 759px)" srcset="daniel-movil.webp" width="1000" height="706">
         <img src="daniel.webp" alt="«haz cosas difíciles.» sobre el cuadro Daniel in the Lions’ Den, de Briton Rivière: Daniel, de espaldas y con las manos atadas, frente a los leones" loading="lazy" decoding="async" width="1920" height="1080">
@@ -307,10 +409,8 @@ section { padding: clamp(88px, 14vw, 150px) 0; }
       </div>
     </section>
 
-    <div class="sep" aria-hidden="true"><span></span></div>
-
     <!-- FUNDADORES #1 -->
-    <section class="fund" id="fundadores">
+    <section class="fund oscuro" id="fundadores">
       <div class="col">
         <span class="label rev"><b>III</b>Fundadores #1</span>
         <h2 class="cabeza__t rev" style="margin-top: 18px; font-size: clamp(36px, 8vw, 58px); line-height: 1.08;">Fundadores <em>#1.</em></h2>
@@ -329,8 +429,6 @@ section { padding: clamp(88px, 14vw, 150px) 0; }
         <p class="hecho" hidden>Hecho. Serás de las primeras en saberlo.</p>
       </div>
     </section>
-
-    <div class="sep" aria-hidden="true"><span></span></div>
 
     <!-- MARCAS -->
     <section class="marcas" id="marcas">
