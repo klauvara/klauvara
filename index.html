@@ -1,35 +1,35 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="js">
 <head>
   <meta charset="UTF-8">
   <script>if (window.top !== window.self) { try { window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = 'none'; } }</script>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qB01JqjT+mB6JKcHXYG+68RppGRiMydDMi58H8fkYqk=' 'sha256-r0EXR+FpfwuEujXyQ686fahyPH2eJmj+ioAK9t+OtQo=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://klauvara.goatcounter.com; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://klauvara.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self'; script-src 'self' 'sha256-qB01JqjT+mB6JKcHXYG+68RppGRiMydDMi58H8fkYqk=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://klauvara.goatcounter.com; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://klauvara.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Claudia Fernández · Klauvara</title>
-  <meta name="description" content="Soy Claudia Fernández (Klauvara). Hago vídeo ensayos en YouTube sobre por qué algunas cosas nos atrapan y otras no: marcas, negocios, consumo y la mente que hay detrás.">
+  <title>El cuaderno de Klauvara · Claudia Fernández</title>
+  <meta name="description" content="Enciende la vela y abre mi cuaderno. Soy Claudia Fernández (Klauvara): vídeo-ensayos sobre por qué algunas cosas nos atrapan y otras no. Lo que muchos pensamos y casi nadie dice en voz alta.">
   <link rel="canonical" href="https://klauvara.com/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Claudia Fernández">
-  <meta name="theme-color" content="#F3EEE6">
+  <meta name="theme-color" content="#0B0A09">
   <meta property="og:site_name" content="Klauvara">
   <meta property="og:locale" content="es_ES">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://klauvara.com/">
-  <meta property="og:title" content="Claudia Fernández · Klauvara">
-  <meta property="og:description" content="Vídeo ensayos sobre por qué algunas cosas nos atrapan y otras no.">
+  <meta property="og:title" content="El cuaderno de Klauvara">
+  <meta property="og:description" content="Enciende la vela. Lo que muchos pensamos y casi nadie dice en voz alta.">
   <meta property="og:image" content="https://klauvara.com/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Claudia Fernández, Klauvara">
+  <meta property="og:image:alt" content="El cuaderno de Klauvara">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Claudia Fernández · Klauvara">
-  <meta name="twitter:description" content="Vídeo ensayos sobre por qué algunas cosas nos atrapan y otras no.">
+  <meta name="twitter:title" content="El cuaderno de Klauvara">
+  <meta name="twitter:description" content="Enciende la vela. Lo que muchos pensamos y casi nadie dice en voz alta.">
   <meta name="twitter:image" content="https://klauvara.com/og-image.jpg">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preload" as="image" href="claudia-bn.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="claudia-bn.webp">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -67,337 +67,327 @@
 @font-face{font-family:"Playfair Display";src:url(fonts/playfair.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Playfair Display";src:url(fonts/playfair-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
 :root {
-  --bg: #14110F;
-  --bg-2: #1A1613;
-  --crema: #EDE6DA;
-  --suave: rgba(237, 230, 218, .68);
-  --tenue: rgba(237, 230, 218, .45);
-  --burdeos: #7C5E46;
-  --oro: #A88B5A;
-  --linea: rgba(168, 139, 90, .35);
-  --serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --ancho: 720px;
-  --margen: clamp(20px, 6vw, 40px);
-  --suave-anim: cubic-bezier(.2, .7, .2, 1);
+  --negro: #0B0A09;
+  --hoja: #11100E;
+  --tiza: #F1ECE4;
+  --gris: #ABA49A;
+  --tenue: rgba(241, 236, 228, .55);
+  --linea: rgba(241, 236, 228, .14);
+  --oro: #CDB07A;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --suave: cubic-bezier(.2, .7, .2, 1);
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; background: var(--bg); -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--crema); font-family: var(--sans); font-size: 16.5px; line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+html { background: var(--negro); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--negro); color: var(--tiza); font-family: var(--sans); font-size: 16.5px; line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body.cerrado { overflow: hidden; height: 100svh; }
 img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
 a { color: inherit; }
-h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; text-wrap: balance; }
 em { font-family: var(--serif); font-style: italic; }
-p { text-wrap: pretty; }
-::selection { background: var(--burdeos); color: var(--crema); }
-:focus-visible { outline: 1px solid var(--oro); outline-offset: 4px; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--crema); color: var(--bg); padding: 8px 14px; z-index: 100; }
-.skip:focus { left: 8px; }
-.col { max-width: var(--ancho); margin: 0 auto; padding: 0 var(--margen); }
+::selection { background: var(--tiza); color: var(--negro); }
+:focus-visible { outline: 1px dashed var(--tiza); outline-offset: 5px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.saltar-a { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--tiza); color: var(--negro); padding: 8px 14px; }
+.saltar-a:focus { left: 8px; }
+/* grano de papel sobre toda la página */
+body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; background-image: var(--grano); opacity: .07; mix-blend-mode: overlay; }
 
-/* etiquetas en versalitas espaciadas */
-.label { display: block; font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--oro); }
-.label b { font-weight: 500; color: var(--tenue); margin-right: .9em; }
+/* ================= 0 · LA VELA ================= */
+.entrada { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #050404; transition: opacity 1.2s var(--suave), visibility 1.2s; }
+.entrada::before { content: ""; position: absolute; inset: 0; background: radial-gradient(38% 34% at 50% 50%, rgba(255, 196, 130, .22), rgba(255, 170, 100, .06) 50%, transparent 75%); opacity: 0; transform: scale(.5); transition: opacity 2.4s var(--suave), transform 2.4s var(--suave); }
+.encendida .entrada::before { opacity: 1; transform: scale(1.6); }
+.dentro .entrada { opacity: 0; visibility: hidden; }
+#chispas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 51; pointer-events: none; }
+.escena { position: relative; display: grid; justify-items: center; gap: 40px; text-align: center; transition: opacity 1s, transform 1.4s var(--suave); }
+.tapa-visible .escena { opacity: 0; transform: scale(.92); }
+.vela { position: relative; width: 110px; height: 220px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vela__cuerpo { position: absolute; left: 30px; bottom: 0; width: 50px; height: 140px; border-radius: 4px 4px 8px 8px; background: linear-gradient(90deg, #BDB4A6, #F2ECE2 42%, #D9D0C2 70%, #A69C8E); }
+.vela__cuerpo::before { content: ""; position: absolute; top: -5px; left: 0; right: 0; height: 11px; border-radius: 50%; background: radial-gradient(ellipse at 50% 45%, #FFFDF8, #D7CDBE); }
+.vela__mecha { position: absolute; left: 54px; bottom: 140px; width: 2.5px; height: 14px; border-radius: 2px; background: #1B1612; }
+.vela__llama { position: absolute; left: 41px; bottom: 150px; width: 28px; height: 58px; border-radius: 50% 50% 45% 45% / 64% 64% 36% 36%; background: radial-gradient(ellipse at 50% 80%, #FFFFFF 0 12%, #FFF1CF 26%, #FFC97A 52%, rgba(255, 150, 70, 0) 72%); transform-origin: 50% 92%; transform: scale(0); opacity: 0; }
+.vela__llama::after { content: ""; position: absolute; left: 10px; bottom: 6px; width: 8px; height: 15px; border-radius: 50%; background: rgba(90, 120, 255, .4); filter: blur(2px); }
+.encendida .vela__llama { opacity: 1; animation: prender 1s var(--suave) forwards, parpadeo 2.4s 1s ease-in-out infinite; }
+@keyframes prender { 0% { transform: scale(0); } 55% { transform: scale(1.15, 1.2); } 100% { transform: scale(1); } }
+@keyframes parpadeo { 0%, 100% { transform: scale(1) skewX(0); } 30% { transform: scale(.95, 1.05) skewX(2deg); } 60% { transform: scale(1.04, .96) skewX(-2deg); } }
+.vela::after { content: ""; position: absolute; left: 50%; bottom: 120px; width: 300px; height: 300px; margin-left: -150px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 205, 140, .3), transparent 62%); opacity: 0; transition: opacity 1.6s; pointer-events: none; }
+.encendida .vela::after { opacity: 1; }
+.vela:focus-visible { outline-offset: 14px; border-radius: 14px; }
+.invita { font-family: var(--serif); font-style: italic; font-size: 30px; color: var(--tiza); transition: opacity .8s; }
+.invita small { display: block; margin-top: 10px; font-family: var(--sans); font-style: normal; font-size: 10.5px; letter-spacing: .36em; text-transform: uppercase; color: var(--tenue); animation: latir 2.6s ease-in-out infinite; }
+@keyframes latir { 50% { opacity: .35; } }
+.encendida .invita { opacity: 0; }
+.saltar { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); background: none; border: 0; padding: 8px; color: var(--tenue); font: inherit; font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; cursor: pointer; }
+.saltar:hover { color: var(--tiza); }
 
-/* menú fijo */
-.top { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .4s, border-color .4s; border-bottom: 1px solid transparent; }
-.top.solid { background: rgba(20, 17, 15, .9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: var(--linea); }
-.top__in { display: flex; align-items: center; justify-content: space-between; height: 64px; max-width: 1100px; margin: 0 auto; padding: 0 var(--margen); }
-.marca { font-family: var(--serif); font-size: 21px; font-style: italic; text-decoration: none; letter-spacing: .01em; }
-.menu-btn { font: inherit; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--crema); background: none; border: 1px solid var(--linea); padding: 9px 14px; cursor: pointer; }
-.nav { display: none; }
-.nav a { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; text-decoration: none; color: var(--suave); transition: color .3s; }
-.nav a:hover, .nav a.on { color: var(--crema); }
-.nav.abierto { display: flex; position: fixed; inset: 64px 0 auto; flex-direction: column; gap: 22px; padding: 30px var(--margen) 36px; background: rgba(20, 17, 15, .97); border-bottom: 1px solid var(--linea); }
+/* la tapa: cuaderno negro con goma y la "k." grabada */
+.tapa { position: fixed; inset: 0; z-index: 52; perspective: 2200px; pointer-events: none; opacity: 0; transition: opacity 1s var(--suave); }
+.tapa-visible .tapa { opacity: 1; }
+.dentro .tapa { opacity: 0; transition: opacity .8s; }
+.tapa__piel { position: absolute; inset: 0; transform-origin: 0 50%; display: grid; place-items: center; background: radial-gradient(70% 60% at 50% 40%, rgba(255, 210, 160, .1), transparent 70%), var(--grano), linear-gradient(135deg, #1A1816, #0D0C0B); background-blend-mode: normal, overlay, normal; box-shadow: inset 0 0 120px rgba(0, 0, 0, .9); }
+.tapa__piel::after { content: ""; position: absolute; top: 0; bottom: 0; right: 12%; width: 16px; background: linear-gradient(90deg, #070606, #26231F 50%, #070606); box-shadow: 0 0 12px rgba(0, 0, 0, .8); }
+.tapa__k { font-family: var(--serif); font-size: clamp(110px, 26vw, 200px); line-height: 1; background: linear-gradient(110deg, #8C734A 20%, #F3DEB0 45%, #B89660 60%, #8C734A 80%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 1px 0 rgba(255, 255, 255, .05); animation: brillo 3s ease-in-out infinite; }
+.tapa__piel p { margin: 0; padding: 0 24px; text-align: center; }
+.tapa__k { display: block; }
+.tapa__nombre { display: block; margin-top: 10px; text-align: center; font-size: clamp(9.5px, 2.6vw, 11px); letter-spacing: clamp(.22em, 1vw, .5em); text-transform: uppercase; color: rgba(205, 176, 122, .8); }
+@keyframes brillo { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
+.tapa-abierta .tapa__piel { transition: transform 1.6s cubic-bezier(.7, 0, .25, 1); transform: rotateY(-120deg); }
 
-/* separador: línea dorada con un rombo */
-.sep { display: flex; align-items: center; gap: 14px; max-width: 220px; margin: 0 auto; color: var(--oro); }
-.sep::before, .sep::after { content: ""; flex: 1; height: 1px; background: var(--linea); }
-.sep span { width: 5px; height: 5px; transform: rotate(45deg); border: 1px solid var(--oro); }
+/* ================= EL CUADERNO ================= */
+.cuaderno { position: relative; background: var(--hoja); background-image: radial-gradient(rgba(241, 236, 228, .07) 1px, transparent 1.2px); background-size: 24px 24px; }
+/* la goma del cuaderno y el marcapáginas */
+.cuaderno::before { content: ""; position: fixed; top: 0; bottom: 0; right: 22px; z-index: 5; width: 10px; background: linear-gradient(90deg, #050404, #1E1B18 50%, #050404); box-shadow: 0 0 10px rgba(0, 0, 0, .7); pointer-events: none; }
+.cinta-marca { position: absolute; top: 0; left: 34px; z-index: 4; width: 14px; height: 120px; background: linear-gradient(90deg, #6E5A3A, #CDB07A, #6E5A3A); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); opacity: .85; }
+.pagina { position: relative; max-width: 720px; margin: 0 auto; padding: clamp(84px, 14vw, 140px) 26px clamp(40px, 8vw, 80px); }
+.pagina + .pagina { border-top: 1px solid var(--linea); }
+.num { display: flex; align-items: baseline; gap: 14px; margin-bottom: 34px; }
+.num b { font-size: 12px; font-weight: 600; letter-spacing: .16em; color: var(--oro); }
+.num span { font-family: var(--serif); font-style: italic; font-size: clamp(26px, 6vw, 34px); line-height: 1; color: var(--tiza); }
+.grande { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 10.5vw, 80px); line-height: 1.03; letter-spacing: -.02em; }
+.grande em { color: var(--tiza); }
+.texto { color: #D9D2C7; font-size: clamp(16.5px, 2.2vw, 18.5px); }
+.texto p + p { margin-top: 1em; }
+.nota { font-family: var(--serif); font-style: italic; color: var(--gris); }
 
-section { padding: clamp(88px, 14vw, 150px) 0; }
-.cabeza { text-align: center; margin-bottom: 44px; }
-.cabeza h2 { margin-top: 18px; font-size: clamp(32px, 7vw, 50px); line-height: 1.12; }
-.cabeza h2 em { color: #F3EADC; }
+/* tinta: el texto aparece como si se escribiera */
+.js .tinta { clip-path: inset(0 100% 0 0); opacity: .2; transition: clip-path 1.4s var(--suave), opacity 1.4s var(--suave); }
+.js .tinta.visto { clip-path: inset(0 0 0 0); opacity: 1; }
+.js .tinta + .tinta.visto { transition-delay: .15s; }
+/* tachados que se corrigen solos */
+.tachar { white-space: nowrap; }
+.tachar s { position: relative; text-decoration: none; color: var(--tenue); }
+.tachar s::after { content: ""; position: absolute; left: -4%; right: -4%; top: 55%; height: 2px; background: var(--tiza); border-radius: 2px; transform: scaleX(0) rotate(-5deg); transform-origin: 0 50%; transition: transform .7s .3s var(--suave); }
+.tachar ins { display: inline-block; text-decoration: none; font-family: var(--serif); font-style: italic; opacity: 0; transform: translateY(8px) rotate(-3deg); transition: opacity .7s 1s, transform .7s 1s var(--suave); }
+.tachar.visto s::after { transform: scaleX(1) rotate(-5deg); }
+.tachar.visto ins { opacity: 1; transform: none; }
+/* dibujos que se trazan solos */
+.dibujo path { stroke-dasharray: var(--l, 2000); stroke-dashoffset: var(--l, 2000); }
+.dibujo.visto path { transition: stroke-dashoffset 3.4s var(--suave); stroke-dashoffset: 0; }
 
-/* inicio */
-.inicio { padding-top: 112px; text-align: center; }
-.retrato { position: relative; width: min(78vw, 380px); margin: 0 auto; }
-.retrato::after { content: ""; position: absolute; inset: -10px; border: 1px solid var(--linea); pointer-events: none; }
-.retrato img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 28%; filter: contrast(1.03); }
-.inicio h1 { margin-top: 48px; font-size: clamp(44px, 11vw, 84px); line-height: 1; }
-.roles { margin-top: 20px; font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--suave); }
-.roles i { font-style: normal; color: var(--oro); margin: 0 .5em; }
-.lema { margin-top: 30px; font-size: clamp(21px, 4.6vw, 27px); line-height: 1.35; color: #F3EADC; }
-.dato { display: inline-block; margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--linea); font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--suave); }
-.dato b { color: var(--oro); font-weight: 500; }
+/* [01] polaroid */
+.yo { display: grid; gap: 44px; }
+.polaroid { position: relative; width: min(80%, 320px); margin: 0 auto; padding: 12px 12px 58px; background: #F4F0EA; color: #1A1715; transform: rotate(-3deg); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .9); transition: transform .8s var(--suave); }
+.polaroid:hover { transform: rotate(-1deg) scale(1.02); }
+.polaroid img { aspect-ratio: 1; object-fit: cover; object-position: 50% 28%; }
+.polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 22px; }
+.celo { position: absolute; width: 92px; height: 26px; background: rgba(241, 236, 228, .3); backdrop-filter: blur(1px); box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+.celo--a { top: -12px; left: -20px; transform: rotate(-34deg); }
+.celo--b { top: -10px; right: -22px; transform: rotate(30deg); }
+.yo .nota { text-align: center; font-size: 22px; line-height: 1.3; max-width: 22em; margin: 0 auto; }
 
-/* sobre mí */
-.texto p { color: var(--suave); font-size: clamp(16.5px, 2.2vw, 18px); }
-.texto p + p { margin-top: 1.25em; }
-.texto p:first-child::first-letter { float: left; font-family: var(--serif); font-size: 4.1em; line-height: .82; padding: .08em .1em 0 0; color: var(--oro); }
-.texto strong { color: var(--crema); font-weight: 500; }
+/* [02] por qué */
+.espiral { display: block; width: min(56vw, 220px); margin: 40px 0 0 auto; color: var(--tiza); }
+.espiral path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
+.porque { position: relative; margin-top: -30px; font-size: 26px; color: var(--gris); transform: rotate(-6deg); display: inline-block; }
+.lema { margin-top: 50px; font-family: var(--serif); font-size: clamp(28px, 7vw, 44px); line-height: 1.2; }
 
-/* cuadro de Daniel: imagen a todo el ancho que se funde con el fondo */
-.cuadro { margin: 0; text-align: center; }
-.cuadro img { width: 100%; -webkit-mask: linear-gradient(transparent, #000 10%, #000 88%, transparent); mask: linear-gradient(transparent, #000 10%, #000 88%, transparent); }
-.cuadro figcaption { margin-top: 14px; padding: 0 var(--margen); font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--tenue); }
+/* [03] operación 100k */
+.millon { font-family: var(--serif); font-size: clamp(58px, 17vw, 170px); white-space: nowrap; line-height: .95; letter-spacing: -.03em; font-variant-numeric: lining-nums; }
+.millon + p { margin-top: 10px; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: var(--gris); }
+.bitacora { position: relative; margin-top: 56px; padding-left: 30px; --p: 0; }
+.bitacora::before, .bitacora::after { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; }
+.bitacora::before { background: var(--linea); }
+.bitacora::after { background: var(--tiza); transform-origin: 50% 0; transform: scaleY(var(--p)); box-shadow: 0 0 10px rgba(255, 230, 190, .6); }
+.bitacora li { position: relative; padding: 0 0 34px; opacity: .3; transition: opacity .8s var(--suave); }
+.bitacora li.pasado { opacity: 1; }
+.bitacora li::before { content: ""; position: absolute; left: -30px; top: 7px; width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--tiza); background: var(--hoja); transition: background .6s, box-shadow .6s; }
+.bitacora li.pasado::before { background: var(--tiza); box-shadow: 0 0 12px rgba(255, 230, 190, .8); }
+.bitacora time { display: block; font-size: 11px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--oro); }
+.bitacora h3 { margin-top: 6px; font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 5vw, 28px); line-height: 1.2; }
+.bitacora p { margin-top: 4px; color: #C9C2B7; }
+.ultimo-titulo { margin-top: 10px; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--gris); }
+#ultimo .video { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center; margin-top: 12px; text-decoration: none; }
+#ultimo .video__img img { border-radius: 2px; }
+#ultimo h3 { margin: 0; font-size: 17px; font-family: var(--serif); }
 
-/* el canal */
-.videos { display: grid; gap: 40px; }
-.video { display: block; text-decoration: none; }
-.video__img { position: relative; display: block; overflow: hidden; border: 1px solid var(--linea); }
-.video__img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 1.2s var(--suave-anim), filter .6s; filter: saturate(.85); }
-.video:hover .video__img img { transform: scale(1.03); filter: none; }
+/* [04] fichas de vídeo pegadas */
+.estrella { display: block; position: relative; text-decoration: none; padding: 14px 14px 22px; background: #F4F0EA; color: #1A1715; transform: rotate(-1.5deg); box-shadow: 0 34px 70px -24px rgba(0, 0, 0, .95); transition: transform .7s var(--suave); }
+.estrella:hover { transform: rotate(0) translateY(-4px); }
+.estrella img { aspect-ratio: 16 / 9; object-fit: cover; }
+.estrella .sello { position: absolute; top: -16px; right: 18px; transform: rotate(6deg); padding: 6px 12px; border: 1px solid #1A1715; background: #F4F0EA; font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+.estrella h3 { margin-top: 14px; font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 5vw, 30px); line-height: 1.2; }
+.estrella p { margin-top: 6px; font-size: 13px; color: #5A524A; }
+.fichas { display: grid; gap: 34px; margin-top: 60px; }
+.ficha { position: relative; display: block; text-decoration: none; padding: 10px 10px 16px; background: #1B1917; border: 1px solid var(--linea); transform: rotate(var(--giro, 0)) translateY(24px); opacity: 0; transition: opacity 1s var(--suave), transform 1s var(--suave), border-color .4s; }
+.ficha.visto { opacity: 1; transform: rotate(var(--giro, 0)); }
+.ficha:hover { border-color: rgba(241, 236, 228, .4); }
+.ficha::before { content: ""; position: absolute; top: -11px; left: 50%; width: 80px; height: 22px; margin-left: -40px; background: rgba(241, 236, 228, .22); transform: rotate(-3deg); }
+.ficha .video__img { display: block; overflow: hidden; }
+.ficha .video__img img { aspect-ratio: 16 / 9; object-fit: cover; filter: grayscale(.35) contrast(1.05); transition: filter .6s, transform 1s var(--suave); }
+.ficha:hover .video__img img { filter: none; transform: scale(1.04); }
+.ficha h3 { margin-top: 12px; font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1.3; }
 .play { display: none; }
-.video h3 { margin-top: 16px; font-size: clamp(20px, 4.4vw, 24px); line-height: 1.3; }
-.video:hover h3 { color: #F3EADC; text-decoration: underline; text-decoration-color: var(--oro); text-underline-offset: 6px; text-decoration-thickness: 1px; }
-.centro { text-align: center; margin-top: 52px; }
+.mas { display: inline-block; margin-top: 50px; }
 
-/* botones: borde fino, sin relleno */
-.boton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 30px; font: inherit; font-size: 11px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--crema); text-decoration: none; background: transparent; border: 1px solid var(--oro); cursor: pointer; transition: background .35s, color .35s, border-color .35s; }
-.boton:hover { background: var(--oro); color: var(--bg); }
-.boton:disabled { opacity: .6; cursor: default; }
+/* botones: tiza, borde fino */
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 30px; border: 1px solid var(--tiza); color: var(--tiza); background: transparent; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; text-decoration: none; cursor: pointer; position: relative; overflow: hidden; isolation: isolate; transition: color .5s var(--suave); }
+.boton::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tiza); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--suave); }
+.boton:hover { color: var(--negro); }
+.boton:hover::before { transform: scaleX(1); }
 
-/* Fundadores #1 */
+/* [05] mi universo: moodboard */
+.mood { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pieza { position: relative; opacity: 0; transform: translateY(30px) rotate(var(--g, 0deg)); transition: opacity 1s var(--suave), transform 1s var(--suave), box-shadow .4s; touch-action: auto; }
+.pieza.visto { opacity: 1; transform: rotate(var(--g, 0deg)); }
+.pieza.cogida { z-index: 10; box-shadow: 0 40px 70px -20px rgba(0, 0, 0, .95); transition: box-shadow .3s; cursor: grabbing; }
+.pieza--cuadro { grid-column: 1 / -1; padding: 10px; background: #1B1917; border: 1px solid var(--linea); }
+.pieza--cuadro figcaption { margin-top: 10px; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--gris); }
+.pieza--frase { display: grid; place-items: center; min-height: 150px; padding: 22px 18px; text-align: center; border: 1px solid var(--linea); font-family: var(--serif); font-style: italic; font-size: clamp(18px, 4.4vw, 22px); line-height: 1.3; background: #14120F; }
+.pieza--clara { background: #F4F0EA; color: #1A1715; border-color: transparent; }
+.pieza--emoji { display: grid; place-items: center; min-height: 150px; font-size: 54px; border: 1px dashed var(--linea); border-radius: 50%; aspect-ratio: 1; }
+@media (hover: hover) and (pointer: fine) { .pieza { cursor: grab; } }
+.mood-pista { margin-top: 20px; text-align: center; font-size: 13px; }
+
+/* [06] fundadores #1 */
 .fund { text-align: center; }
-.pronto { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 7px 14px; border: 1px solid rgba(173, 134, 99, .8); background: rgba(173, 134, 99, .16); font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; color: #EAD7BF; }
-.pronto i { width: 6px; height: 6px; border-radius: 50%; background: #D9B98A; animation: latido 2.4s ease-in-out infinite; }
-@keyframes latido { 50% { opacity: .3; } }
-.fund__txt { margin: 24px auto 0; max-width: 30em; color: var(--suave); }
-.aviso { margin: 36px auto 0; max-width: 460px; display: grid; gap: 14px; text-align: left; }
-.aviso__fila { display: grid; gap: 12px; }
-.aviso input[type=email] { width: 100%; min-height: 50px; padding: 0 18px; font: inherit; font-size: 16px; color: var(--crema); background: transparent; border: 1px solid var(--linea); border-radius: 0; }
-.aviso input[type=email]::placeholder { color: var(--tenue); }
-.aviso input[type=email]:focus { outline: none; border-color: var(--oro); }
-.check { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; line-height: 1.5; color: var(--tenue); }
-.check input { flex: none; margin-top: 2px; width: 16px; height: 16px; accent-color: var(--oro); }
-.check a, .legal a { color: inherit; }
-.check--error { color: #E8A0A9; }
-.msg { min-height: 1px; font-size: 13.5px; color: #E8A0A9; }
-.legal { font-size: 11px; line-height: 1.55; color: rgba(237, 230, 218, .35); }
-.hp { position: absolute; left: -9999px; }
-.aviso[hidden], .hecho[hidden] { display: none; }
-.hecho { margin: 36px auto 0; max-width: 460px; padding: 22px; border: 1px solid var(--linea); font-family: var(--serif); font-size: 21px; font-style: italic; }
+.laurel { display: block; width: min(70vw, 260px); margin: 0 auto; color: var(--oro); filter: drop-shadow(0 0 14px rgba(205, 176, 122, .35)); }
+.laurel path { stroke-width: 1.4; }
+.fund .grande { margin-top: 10px; }
+.fund .grande em { background: linear-gradient(110deg, #8C734A 20%, #F3DEB0 45%, #B89660 60%, #8C734A 80%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: brillo 4s ease-in-out infinite; }
+.pronto { display: inline-block; margin-top: 22px; padding: 6px 14px; border: 1px solid rgba(205, 176, 122, .6); font-size: 10.5px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--oro); }
+.fund .texto { margin: 26px auto 0; max-width: 30em; }
+.fund .boton { margin-top: 36px; }
 
-/* marcas */
-.marcas { text-align: center; }
-.marcas p { margin: 0 auto; max-width: 30em; color: var(--suave); }
-.marcas .boton { margin-top: 36px; }
+/* [07] encuéntrame */
+.sellos { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.sello-red { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 20px; border: 1px dashed rgba(241, 236, 228, .45); text-decoration: none; transform: rotate(var(--g, 0deg)); transition: transform .5s var(--suave), background .4s, color .4s; }
+.sello-red b { font-size: 10.5px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--gris); }
+.sello-red span { font-family: var(--serif); font-style: italic; font-size: 20px; }
+.sello-red:hover { transform: rotate(0) scale(1.06); background: var(--tiza); color: var(--negro); }
+.sello-red:hover b { color: #4A443E; }
+.cierre { margin-top: 80px; text-align: center; }
+.firma { font-family: var(--serif); font-size: 96px; line-height: 1; background: none; border: 0; padding: 0; cursor: pointer; background: linear-gradient(110deg, #8C734A 20%, #F3DEB0 45%, #B89660 60%, #8C734A 80%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: brillo 5s ease-in-out infinite; }
+.cierre .lema { margin-top: 16px; }
 
-/* contacto */
-.contacto { text-align: center; }
-.correo { display: inline-block; margin-top: 22px; font-family: var(--serif); font-size: clamp(28px, 8vw, 52px); font-style: italic; text-decoration: none; border-bottom: 1px solid var(--linea); padding-bottom: 6px; transition: border-color .3s, color .3s; }
-.correo:hover { color: #F3EADC; border-color: var(--oro); }
-.redes { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 34px; margin-top: 40px; padding: 0; list-style: none; }
-.redes a { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; text-decoration: none; color: var(--suave); transition: color .3s; }
-.redes a:hover { color: var(--oro); }
-
-/* pie */
-.pie { padding: 40px 0 46px; border-top: 1px solid var(--linea); text-align: center; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--tenue); }
-.pie nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 26px; }
+.pie { padding: 40px 26px 60px; text-align: center; border-top: 1px solid var(--linea); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gris); background: var(--hoja); }
+.pie nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 24px; }
 .pie a { text-decoration: none; }
-.pie a:hover { color: var(--crema); }
-.pie p { margin-top: 18px; letter-spacing: .14em; }
+.pie a:hover { color: var(--tiza); }
+.pie p { margin-top: 16px; letter-spacing: .12em; }
 
-.toast { position: fixed; left: 50%; bottom: 24px; z-index: 60; transform: translate(-50%, 16px); max-width: calc(100% - 32px); background: var(--crema); color: var(--bg); padding: 12px 18px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: .3s; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* indicador de página y botón de sonido */
+.indice { position: fixed; left: 12px; bottom: 14px; z-index: 40; padding: 7px 12px; border-radius: 999px; background: rgba(11, 10, 9, .75); backdrop-filter: blur(6px); font-size: 11px; font-weight: 600; letter-spacing: .2em; color: var(--gris); pointer-events: none; }
+.musica-btn { position: fixed; right: 44px; bottom: 14px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--linea); border-radius: 999px; background: rgba(11, 10, 9, .75); backdrop-filter: blur(6px); color: var(--tiza); font: inherit; font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; cursor: pointer; }
+.musica-btn i { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; }
+.musica-btn i::before, .musica-btn i::after { content: ""; width: 2px; height: 100%; background: currentColor; animation: ecualizador 1s ease-in-out infinite; }
+.musica-btn i::after { animation-delay: .4s; }
+.musica-btn[aria-pressed="false"] i::before, .musica-btn[aria-pressed="false"] i::after { animation: none; height: 30%; }
+@keyframes ecualizador { 50% { height: 30%; } }
+.cerrado .indice, .cerrado .musica-btn, .indice:empty { display: none; }
+.aviso { position: fixed; left: 50%; bottom: 64px; z-index: 70; max-width: calc(100% - 32px); transform: translate(-50%, 12px); padding: 12px 18px; background: var(--tiza); color: var(--negro); font-size: 13.5px; opacity: 0; pointer-events: none; transition: .35s var(--suave); }
+.aviso.ver { opacity: 1; transform: translate(-50%, 0); }
 
-/* aparecer suavemente al hacer scroll */
-.js .rev { opacity: 0; transform: translateY(18px); transition: opacity 1.1s var(--suave-anim), transform 1.1s var(--suave-anim); }
-.js .rev.in { opacity: 1; transform: none; }
+/* huevo de pascua */
+.sorpresa { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 30px; background: rgba(5, 4, 4, .92); text-align: center; opacity: 0; transition: opacity .6s; cursor: pointer; }
+.sorpresa.ver { opacity: 1; }
+.sorpresa[hidden], .musica-btn[hidden] { display: none; }
+.sorpresa p { font-family: var(--serif); font-style: italic; font-size: clamp(30px, 8vw, 56px); line-height: 1.2; }
+.sorpresa small { display: block; margin-top: 18px; font-family: var(--sans); font-style: normal; font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--gris); }
+
+/* cursor de luz */
+.luz { position: fixed; top: 0; left: 0; z-index: 90; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255, 240, 215, .95), rgba(255, 220, 170, .25) 45%, transparent 70%); mix-blend-mode: screen; display: none; transition: width .3s, height .3s, margin .3s; }
+.luz.grande { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+@media (hover: hover) and (pointer: fine) { .luz { display: block; } }
+
+@media (min-width: 820px) {
+  .yo { grid-template-columns: 300px minmax(0, 1fr); align-items: center; gap: 56px; }
+  .yo .polaroid { width: 100%; }
+  .yo .nota { grid-column: 1 / -1; }
+  .fichas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .mood { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pieza--cuadro { grid-column: span 2; grid-row: span 2; }
+  .pagina { max-width: 860px; padding-left: 40px; padding-right: 40px; }
+  .indice { left: 24px; bottom: 22px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .rev { opacity: 1; transform: none; }
-}
-
-@media (min-width: 760px) {
-  .menu-btn { display: none; }
-  .nav { display: flex; gap: 30px; }
-  .aviso__fila { grid-template-columns: minmax(0, 1fr) auto; gap: 0; }
-  .aviso__fila .boton { border-left: 0; }
-  .videos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-  .videos .video h3 { font-size: 19px; }
-  .col--ancha { max-width: 1060px; }
-}
-
-/* =========================================================
-   TEMA CLARO EDITORIAL (dic. 2026): papel crema, texto casi negro,
-   burdeos bien visible y solo el cuadro y Fundadores en oscuro
-   ========================================================= */
-:root { --papel: #F3EEE6; --tinta: #1A1614; --gris: #4A3F38; --burdeos-claro: #AD8663; }
-html, body { background: var(--papel); }
-body { color: var(--tinta); }
-::selection { background: var(--burdeos); color: var(--papel); }
-:focus-visible { outline-color: var(--burdeos); }
-.label { color: var(--burdeos); font-weight: 600; }
-.label b { color: var(--gris); }
-.sep { color: var(--burdeos); }
-.sep::before, .sep::after { background: rgba(124, 94, 70, .3); }
-.sep span { border-color: var(--burdeos); }
-section { padding: clamp(48px, 7vw, 76px) 0; }
-.cabeza { margin-bottom: 32px; }
-.cabeza h2 em { color: var(--burdeos); }
-
-/* menú sobre papel */
-.top.solid { background: rgba(243, 238, 230, .94); border-color: rgba(26, 22, 20, .1); }
-.marca { color: var(--tinta); }
-.menu-btn { color: var(--tinta); border-color: rgba(26, 22, 20, .25); }
-.nav a { color: var(--gris); font-weight: 500; }
-.nav a:hover, .nav a.on { color: var(--burdeos); }
-.nav.abierto { background: rgba(243, 238, 230, .98); border-color: rgba(26, 22, 20, .12); }
-
-/* inicio: foto grande, sin marco */
-.inicio { padding: 64px 0 clamp(48px, 7vw, 76px); text-align: center; }
-.retrato { width: 100%; max-width: none; margin: 0; }
-.retrato::after { display: none; }
-.retrato img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; }
-.inicio__txt { padding: 34px var(--margen) 0; }
-.inicio h1 { margin-top: 0; color: var(--tinta); }
-.inicio h1 em { color: var(--burdeos); }
-.roles { color: var(--gris); font-weight: 500; }
-.roles i { color: var(--burdeos); }
-.lema { color: var(--tinta); }
-.dato { color: var(--gris); border-color: rgba(124, 94, 70, .3); font-weight: 500; }
-.dato b { color: var(--burdeos); font-weight: 700; }
-.inicio .boton { margin-top: 30px; }
-.road { max-width: 380px; margin: 34px auto 0; }
-.road__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--burdeos); }
-.road__top b { font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--tinta); font-variant-numeric: lining-nums tabular-nums; }
-.road__top small { font-family: var(--sans); font-size: 11px; letter-spacing: .02em; color: var(--gris); }
-.road__bar { display: block; margin-top: 10px; height: 4px; background: rgba(26, 22, 20, .1); overflow: hidden; }
-.road__bar i { display: block; height: 100%; width: max(var(--v), 6px); background: var(--burdeos-claro); transform-origin: 0 50%; animation: llenar 1.8s .6s var(--suave-anim) both; }
-@keyframes llenar { from { transform: scaleX(0); } }
-
-/* sobre mí */
-.texto p { color: var(--gris); }
-.texto strong { color: var(--tinta); font-weight: 600; }
-.texto p:first-child::first-letter { color: var(--burdeos); }
-.cita { margin: 40px 0 0; padding: 26px 0 0; border-top: 1px solid rgba(124, 94, 70, .3); text-align: center; }
-.cita p { font-family: var(--serif); font-style: italic; font-size: clamp(30px, 7vw, 48px); line-height: 1.15; color: var(--tinta); text-wrap: balance; }
-.cita em { color: var(--burdeos); }
-
-/* botones en burdeos */
-.boton { color: var(--burdeos); border-color: var(--burdeos); font-weight: 600; }
-.boton:hover { background: var(--burdeos); color: var(--papel); }
-.boton--lleno { background: var(--burdeos); color: var(--papel); }
-.boton--lleno:hover { background: var(--burdeos-claro); border-color: var(--burdeos-claro); }
-
-/* el canal */
-.video h3 { color: var(--tinta); }
-.video:hover h3 { color: var(--burdeos); text-decoration-color: var(--burdeos); }
-.video__img { border-color: rgba(26, 22, 20, .12); }
-.video__img img { filter: none; }
-
-/* marcas y contacto */
-.marcas p { color: var(--gris); }
-.correo { color: var(--tinta); border-color: var(--burdeos); }
-.correo:hover { color: var(--burdeos); }
-.redes a { color: var(--gris); font-weight: 500; }
-.redes a:hover { color: var(--burdeos); }
-
-/* pie */
-.pie { border-color: rgba(26, 22, 20, .12); color: var(--gris); }
-.pie a:hover { color: var(--burdeos); }
-
-/* secciones oscuras: el cuadro y Fundadores #1 */
-.oscuro { background: #14110F; color: #EDE6DA; }
-.cuadro.oscuro { padding: 40px 0 30px; }
-.cuadro figcaption { color: rgba(237, 230, 218, .72); }
-.fund.oscuro { padding: clamp(56px, 8vw, 90px) 0; }
-.oscuro .label { color: #D9B98A; }
-.oscuro .label b { color: rgba(237, 230, 218, .7); }
-.oscuro h2 em { color: #D9B98A; }
-.fund__txt { color: rgba(237, 230, 218, .9); }
-.oscuro .aviso input[type=email] { color: #EDE6DA; border-color: rgba(237, 230, 218, .4); }
-.oscuro .aviso input[type=email]::placeholder { color: rgba(237, 230, 218, .65); }
-.oscuro .boton { background: var(--burdeos-claro); border-color: var(--burdeos-claro); color: #FFF8EE; }
-.oscuro .boton:hover { background: #BD9672; border-color: #BD9672; }
-.oscuro .check { color: rgba(237, 230, 218, .82); }
-.oscuro .legal { color: rgba(237, 230, 218, .6); }
-.oscuro .hecho { border-color: rgba(237, 230, 218, .3); }
-
-.toast { background: var(--tinta); color: var(--papel); }
-
-@media (min-width: 760px) {
-  .inicio { padding: 64px 0 0; text-align: left; }
-  .inicio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: calc(100svh - 64px); }
-  .retrato { align-self: stretch; }
-  .retrato img { height: 100%; max-height: calc(100svh - 64px); aspect-ratio: auto; }
-  .inicio__txt { padding: 40px clamp(32px, 6vw, 88px); }
-  .road { margin-left: 0; }
-  .aviso__fila .boton { border-left: 1px solid var(--burdeos-claro); }
+  .js .tinta { clip-path: none; opacity: 1; }
+  .tachar s::after { transform: scaleX(1) rotate(-5deg); }
+  .tachar ins, .ficha, .pieza { opacity: 1; transform: none; }
+  .dibujo path { stroke-dashoffset: 0; }
+  .bitacora li { opacity: 1; }
 }
 </style>
+<noscript><style>.entrada, .tapa { display: none; } body.cerrado { overflow: auto; height: auto; } .tinta { clip-path: none; opacity: 1; }</style></noscript>
 </head>
-<body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
+<body class="cerrado">
+  <a class="saltar-a" href="#cuaderno">Saltar al contenido</a>
 
-  <header class="top">
-    <div class="top__in">
-      <a class="marca" href="#inicio" aria-label="Klauvara, inicio">Klauvara</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
-      <nav id="nav" class="nav" aria-label="Secciones">
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#canal">El canal</a>
-        <a href="#fundadores">Fundadores</a>
-        <a href="#marcas">Marcas</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
+  <!-- 0 · ENCIENDE LA VELA -->
+  <div class="entrada" id="entrada">
+    <div class="escena">
+      <button class="vela" id="vela" type="button" aria-label="Encender la vela y abrir el cuaderno">
+        <span class="vela__llama"></span><span class="vela__mecha"></span><span class="vela__cuerpo"></span>
+      </button>
+      <p class="invita">enciende la vela<small>toca la vela</small></p>
     </div>
-  </header>
+    <button class="saltar" id="saltar" type="button">entrar sin ceremonia</button>
+  </div>
+  <canvas id="chispas" aria-hidden="true"></canvas>
+  <div class="tapa" aria-hidden="true"><div class="tapa__piel"><p><span class="tapa__k">k.</span><span class="tapa__nombre">el cuaderno de klauvara</span></p></div></div>
 
-  <main id="contenido">
+  <main class="cuaderno" id="cuaderno">
+    <span class="cinta-marca" aria-hidden="true"></span>
+    <h1 class="sr">El cuaderno de Klauvara, de Claudia Fernández</h1>
 
-    <!-- INICIO -->
-    <section class="inicio" id="inicio">
-      <figure class="retrato"><img src="claudia-bn.webp" alt="Retrato en blanco y negro de Claudia Fernández" fetchpriority="high" decoding="async" width="1000" height="1000"></figure>
-      <div class="inicio__txt">
-        <h1 class="rev">Claudia <em>Fernández.</em></h1>
-        <p class="roles rev">Divulgadora<i>•</i>Creadora<i>•</i>Estratega de YouTube</p>
-        <p class="lema rev"><em>por qué algunas cosas nos atrapan y otras no.</em></p>
-        <div class="road rev"><!-- SUBS:INICIO --><p class="road__top"><span>Road to 100K</span><b>6.550 <small>/ 100.000 suscriptores</small></b></p><span class="road__bar" role="img" aria-label="6.550 de 100.000 suscriptores"><i style="--v: 6.5%"></i></span><!-- SUBS:FIN --></div>
-        <p class="rev"><a class="boton boton--lleno" href="#sobre-mi">Conóceme</a></p>
+    <!-- [01] -->
+    <section class="pagina" id="quien-soy" data-n="01" aria-labelledby="t01">
+      <p class="num"><b>[01]</b><span id="t01">quién soy</span></p>
+      <div class="yo">
+        <figure class="polaroid">
+          <span class="celo celo--a" aria-hidden="true"></span><span class="celo celo--b" aria-hidden="true"></span>
+          <img src="claudia-bn.webp" alt="Claudia Fernández, retrato en blanco y negro" width="1000" height="1000">
+          <figcaption>claudia</figcaption>
+        </figure>
+        <div class="texto">
+          <p class="tinta">De pequeña subía vídeos. En el instituto lo dejé por <span class="tachar"><s>vergüenza</s> <ins>miedo</ins></span> a que se rieran de mí.</p>
+          <p class="tinta">Volví, pero escondida: seis canales sin cara, editados desde el móvil. Ninguno despegó.</p>
+          <p class="tinta">El séptimo sí. Funcionó. Pero no era yo.</p>
+          <p class="tinta">En 2026 <em>di la cara.</em> Y nació Klauvara.</p>
+        </div>
+        <p class="nota tinta">“Parece que todo me da igual, pero me interesa todo.”</p>
       </div>
     </section>
 
-    <div class="sep" aria-hidden="true"><span></span></div>
-
-    <!-- SOBRE MÍ -->
-    <section id="sobre-mi">
-      <div class="col">
-        <div class="cabeza rev">
-          <span class="label"><b>I</b>Sobre mí</span>
-          <h2>Detrás de Klauvara <em>está Claudia.</em></h2>
-        </div>
-        <div class="texto rev">
-          <p>De pequeña era muy creativa: siempre inventando historias y soñando a lo grande. Me encantaban YouTube y los youtubers de la época.</p>
-          <p>En el instituto era la típica que se sentaba al fondo y pasaba desapercibida. Tenía ansiedad: temblaba en las presentaciones y me costaba hablar con desconocidos.</p>
-          <p>Quería emprender, así que creé canales sin rostro editando desde el móvil. No despegaban. Hasta que mis padres me regalaron mi primer ordenador y, con mucha constancia, llegó el aviso: canal monetizado. Uno de mis canales pasó de <strong>20.000 suscriptores</strong>.</p>
-          <p>Sabía hacer que todo se viera. Todo menos yo. Así que me compré una cámara, abrí Klauvara y hablé a cámara, con miedo. Ahora crecemos la comunidad poco a poco, con vídeos nuevos cada semana.</p>
-        </div>
-      </div>
+    <!-- [02] -->
+    <section class="pagina" id="por-que" data-n="02" aria-labelledby="t02">
+      <p class="num"><b>[02]</b><span id="t02">por qué existe esto</span></p>
+      <h2 class="grande tinta">Lo que muchos pensamos y casi nadie dice <em>en voz alta.</em></h2>
+      <p class="texto tinta" style="margin-top: 28px; max-width: 32em;">Hago vídeo-ensayos sobre por qué algunas cosas nos atrapan y otras no: marcas, internet, negocios y la mente que hay detrás.</p>
+      <svg class="dibujo espiral" viewBox="0 0 200 200" aria-hidden="true"><path id="espiral-trazo" d="M100 100"/></svg>
+      <p class="nota porque" aria-hidden="true">¿por qué?</p>
+      <p class="lema tachar">haz cosas <s>fáciles</s> <ins>difíciles.</ins></p>
     </section>
 
-    <!-- HAZ COSAS DIFÍCILES -->
-    <figure class="cuadro oscuro rev">
-      <picture>
-        <source media="(max-width: 759px)" srcset="daniel-movil.webp" width="1000" height="706">
-        <img src="daniel.webp" alt="«haz cosas difíciles.» sobre el cuadro Daniel in the Lions’ Den, de Briton Rivière: Daniel, de espaldas y con las manos atadas, frente a los leones" loading="lazy" decoding="async" width="1920" height="1080">
-      </picture>
-      <figcaption>Briton Rivière · Daniel in the Lions’ Den, 1872</figcaption>
-    </figure>
+    <!-- [03] -->
+    <section class="pagina" id="operacion" data-n="03" aria-labelledby="t03">
+      <p class="num"><b>[03]</b><span id="t03">operación 100k</span></p>
+      <p class="millon" data-cuenta="1000000">+1M</p>
+      <p>visualizaciones en el primer año de Klauvara</p>
+      <ol class="bitacora">
+        <li><time>Instituto</time><h3>Dejo YouTube.</h3><p>Por miedo a que se rieran.</p></li>
+        <li><time>2024</time><h3>Seis canales sin cara.</h3><p>Ninguno despega.</p></li>
+        <li><time>Londres</time><h3>Un TikTok por probar.</h3><p>10.000 seguidores en un mes y vídeos de hasta 3,8 millones de visualizaciones.</p></li>
+        <li><time>18 años</time><h3>El séptimo canal.</h3><p>Mi primer portátil y, un mes después, canal monetizado. 20.000 suscriptores, sin enseñar la cara.</p></li>
+        <li><time>2026</time><h3>Doy la cara: Klauvara.</h3><p>Más de un millón de visualizaciones en el primer año.</p></li>
+        <li><time>Hoy</time><h3>Operación 100k.</h3><p>Vídeos nuevos cada semana.</p><p class="ultimo-titulo">Último episodio</p><div id="ultimo"></div></li>
+      </ol>
+    </section>
 
-    <!-- EL CANAL -->
-    <section id="canal">
-      <div class="col col--ancha">
-        <div class="cabeza rev">
-          <span class="label"><b>II</b>El canal</span>
-          <h2>Así hablo <em>en el canal.</em></h2>
-        </div>
-        <div class="videos">
+    <!-- [04] -->
+    <section class="pagina" id="videos" data-n="04" aria-labelledby="t04">
+      <p class="num"><b>[04]</b><span id="t04">lo que no te cuentan</span></p>
+      <a class="estrella ficha" href="https://www.youtube.com/watch?v=me-VSRYuJYA" target="_blank" rel="noopener">
+        <span class="sello">El primero</span>
+        <img src="video-estrella.webp" alt="Miniatura: te lavan el cerebro" loading="lazy" decoding="async" width="1280" height="720">
+        <h3>Por qué todas las marcas parecen una secta hoy en día</h3>
+        <p>Mi primer vídeo dando la cara.</p>
+      </a>
+      <div class="fichas" id="fichas">
 <!-- VIDEOS:INICIO -->
           <a class="video video--feat reveal" href="https://www.youtube.com/watch?v=qCn-kOn2y7o" target="_blank" rel="noopener">
             <span class="video__img"><img src="yt-qCn-kOn2y7o.webp" alt="Miniatura del vídeo: Convertí mi logo en 3D con 3 IA&#x27;s: esta fue la mejor" decoding="async" width="1280" height="720"><span class="play" aria-hidden="true"></span></span>
@@ -412,156 +402,68 @@ section { padding: clamp(48px, 7vw, 76px) 0; }
             <h3>Nunca serás dueño de nada (pero pagarás para siempre)</h3>
           </a>
 <!-- VIDEOS:FIN -->
-        </div>
-        <p class="centro rev"><a class="boton" href="https://www.youtube.com/@klauvara" target="_blank" rel="noopener">Ver en YouTube</a></p>
       </div>
+      <a class="boton mas" href="https://www.youtube.com/@klauvara" target="_blank" rel="noopener">Todos en YouTube ↗</a>
     </section>
 
-    <!-- FUNDADORES #1 -->
-    <section class="fund oscuro" id="fundadores">
-      <div class="col">
-        <span class="label rev"><b>III</b>Fundadores #1</span>
-        <h2 class="cabeza__t rev" style="margin-top: 18px; font-size: clamp(36px, 8vw, 58px); line-height: 1.08;">Fundadores <em>#1.</em></h2>
-        <p class="rev"><span class="pronto"><i></i>Próximamente</span></p>
-        <p class="fund__txt rev">Próximamente acompañaré a unas pocas personas a convertir YouTube en el escaparate de su negocio. Rellena el cuestionario y te aviso antes que a nadie.</p>
-<p class="rev" style="margin-top: 34px;"><a class="boton" href="https://forms.gle/wpjkUhy8nPCwjAKq7" target="_blank" rel="noopener">Cuéntame tu caso ↗</a></p>
+    <!-- [05] -->
+    <section class="pagina" id="universo" data-n="05" aria-labelledby="t05">
+      <p class="num"><b>[05]</b><span id="t05">mi universo</span></p>
+      <div class="mood">
+        <figure class="pieza pieza--cuadro" style="--g: -1deg"><img src="daniel-movil.webp" alt="Daniel en el foso de los leones, de Briton Rivière, con la frase «haz cosas difíciles.»" loading="lazy" decoding="async" width="1000" height="706"><figcaption>Briton Rivière · Daniel in the Lions’ Den</figcaption></figure>
+        <p class="pieza pieza--frase pieza--clara" style="--g: 2deg">“Me identifico con los que piensan demasiado y no lo dicen en voz alta.”</p>
+        <p class="pieza pieza--emoji" style="--g: -4deg" role="img" aria-label="vela">🕯️</p>
+        <p class="pieza pieza--emoji" style="--g: 5deg" role="img" aria-label="laurel">🌿</p>
+        <p class="pieza pieza--frase" style="--g: -2deg">“Contenido que erice la piel.”</p>
+        <p class="pieza pieza--emoji" style="--g: 3deg" role="img" aria-label="manzana mordida">🍎</p>
+        <p class="pieza pieza--frase pieza--clara" style="--g: -3deg">PD: haz cosas difíciles.</p>
       </div>
+      <p class="nota mood-pista" aria-hidden="true">(con el ratón, puedes mover las piezas)</p>
     </section>
 
-    <!-- MARCAS -->
-    <section class="marcas" id="marcas">
-      <div class="col">
-        <div class="cabeza rev">
-          <span class="label"><b>IV</b>Marcas</span>
-          <h2>¿Eres una marca? <em>Hablemos.</em></h2>
-        </div>
-        <p class="rev">Integro tu marca en mis vídeos, con el mismo cuidado que el resto del contenido.</p>
-        <a class="boton rev" href="mailto:hola@klauvara.com?subject=Media%20kit%20Klauvara&amp;body=Hola%20Claudia%2C%0A%0AMe%20gustar%C3%ADa%20recibir%20tu%20media%20kit.%0A%0AMarca%3A%20%0AProducto%3A%20%0A">Pedir media kit</a>
-      </div>
+    <!-- [06] -->
+    <section class="pagina fund" id="fundadores" data-n="06" aria-labelledby="t06">
+      <p class="num" style="justify-content: center;"><b>[06]</b><span id="t06">fundadores #1</span></p>
+      <svg class="dibujo laurel" viewBox="0 0 240 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+<path d="M120 140 C 70 132, 38 100, 34 42"/><path d="M120 140 C 170 132, 202 100, 206 42"/>
+<path d="M40 60 c -14 -4, -20 -16, -18 -26 c 12 2, 20 12, 18 26"/><path d="M46 82 c -16 0, -26 -10, -27 -22 c 13 0, 24 9, 27 22"/><path d="M58 102 c -15 4, -28 -3, -32 -14 c 13 -3, 26 3, 32 14"/><path d="M76 120 c -13 7, -27 3, -34 -6 c 12 -5, 26 -2, 34 6"/><path d="M42 58 c 10 -8, 12 -20, 6 -30 c -9 7, -12 18, -6 30"/><path d="M52 80 c 13 -6, 18 -18, 14 -29 c -11 6, -16 17, -14 29"/><path d="M66 100 c 14 -3, 22 -14, 21 -26 c -12 3, -20 13, -21 26"/>
+<path d="M200 60 c 14 -4, 20 -16, 18 -26 c -12 2, -20 12, -18 26"/><path d="M194 82 c 16 0, 26 -10, 27 -22 c -13 0, -24 9, -27 22"/><path d="M182 102 c 15 4, 28 -3, 32 -14 c -13 -3, -26 3, -32 14"/><path d="M164 120 c 13 7, 27 3, 34 -6 c -12 -5, -26 -2, -34 6"/><path d="M198 58 c -10 -8, -12 -20, -6 -30 c 9 7, 12 18, 6 30"/><path d="M188 80 c -13 -6, -18 -18, -14 -29 c 11 6, 16 17, 14 29"/><path d="M174 100 c -14 -3, -22 -14, -21 -26 c 12 3, 20 13, 21 26"/>
+</g></svg>
+      <h2 class="grande tinta">Fundadores <em>#1</em></h2>
+      <p class="pronto">Próximamente</p>
+      <p class="texto tinta">Acompañaré a unas pocas personas a convertir YouTube en el escaparate de su negocio. Los primeros en apuntarse, los primeros en saberlo.</p>
+      <a class="boton" href="https://forms.gle/wpjkUhy8nPCwjAKq7" target="_blank" rel="noopener">Entrar en la lista ↗</a>
     </section>
 
-    <div class="sep" aria-hidden="true"><span></span></div>
-
-    <!-- CONTACTO -->
-    <section class="contacto" id="contacto">
-      <div class="col">
-        <span class="label rev"><b>V</b>Contacto</span>
-        <p class="rev"><a class="correo" href="mailto:hola@klauvara.com">hola@klauvara.com</a></p>
-        <ul class="redes rev">
-          <li><a href="https://www.youtube.com/@klauvara" target="_blank" rel="noopener">YouTube</a></li>
-          <li><a href="https://www.instagram.com/klauvara" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.tiktok.com/@klauvara" target="_blank" rel="noopener">TikTok</a></li>
-        </ul>
+    <!-- [07] -->
+    <section class="pagina" id="encuentrame" data-n="07" aria-labelledby="t07">
+      <p class="num" style="justify-content: center;"><b>[07]</b><span id="t07">encuéntrame</span></p>
+      <div class="sellos">
+        <a class="sello-red" style="--g: -3deg" href="https://www.youtube.com/@klauvara" target="_blank" rel="noopener"><b>YouTube</b><span>@klauvara</span></a>
+        <a class="sello-red" style="--g: 2deg" href="https://www.instagram.com/klauvara" target="_blank" rel="noopener"><b>Instagram</b><span>@klauvara</span></a>
+        <a class="sello-red" style="--g: -1deg" href="https://www.tiktok.com/@klauvara" target="_blank" rel="noopener"><b>TikTok</b><span>@klauvara</span></a>
+        <a class="sello-red" style="--g: 3deg" href="https://www.linkedin.com/in/claudia-fern%C3%A1ndez-508153402" target="_blank" rel="noopener"><b>LinkedIn</b><span>Claudia</span></a>
+        <a class="sello-red" style="--g: -2deg" href="mailto:hola@klauvara.com"><b>Email</b><span>hola@klauvara.com</span></a>
+      </div>
+      <div class="cierre">
+        <button class="firma" id="firma" type="button" aria-label="k.">k.</button>
+        <p class="lema tachar">haz cosas <s>fáciles</s> <ins>difíciles.</ins></p>
       </div>
     </section>
   </main>
 
   <footer class="pie">
-    <div class="col">
-      <nav aria-label="Información legal">
-        <a href="aviso-legal.html">Aviso legal</a>
-        <a href="privacidad.html">Privacidad</a>
-        <a href="cookies.html">Cookies</a>
-      </nav>
-      <p>© <span id="year"></span> Claudia Fernández · Klauvara</p>
-    </div>
+    <nav aria-label="Información legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></nav>
+    <p>© <span id="anio"></span> Claudia Fernández · Klauvara</p>
   </footer>
-  <p class="toast" role="status" aria-live="polite"></p>
-  <script>
-// =========================================================
-// KLAUVARA · interacciones (editorial, dic. 2026)
-// =========================================================
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzCTZfRRaJlV7nxEwrXbvGVRRazoh9c5JnbhbXm2FHeEonAOWoL7Sx1vDzSeyhmRzRG/exec';
-document.documentElement.classList.add('js');
-const cargada = Date.now();
-const espera = ms => new Promise(r => setTimeout(r, ms));
 
-// Menú en móvil
-const btn = document.querySelector('.menu-btn');
-const nav = document.getElementById('nav');
-const cerrarMenu = () => { nav.classList.remove('abierto'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menú'; };
-btn.addEventListener('click', () => {
-  const abierto = nav.classList.toggle('abierto');
-  btn.setAttribute('aria-expanded', String(abierto));
-  btn.textContent = abierto ? 'Cerrar' : 'Menú';
-});
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', cerrarMenu));
-
-// Cabecera con fondo al bajar
-const cabecera = document.querySelector('.top');
-const alBajar = () => cabecera.classList.toggle('solid', window.scrollY > 30);
-alBajar();
-window.addEventListener('scroll', alBajar, { passive: true });
-
-// Aparecer suavemente
-const rev = document.querySelectorAll('.rev, .video');
-rev.forEach(el => el.classList.add('rev'));
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  rev.forEach(el => io.observe(el));
-  // sección activa en el menú
-  const enlaces = nav.querySelectorAll('a');
-  const vigia = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    enlaces.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('main section[id]').forEach(s => vigia.observe(s));
-} else {
-  rev.forEach(el => el.classList.add('in'));
-}
-
-// Aviso en pantalla
-const toast = document.querySelector('.toast');
-function avisar(texto, ms) {
-  toast.textContent = texto;
-  toast.classList.add('show');
-  clearTimeout(avisar.t);
-  avisar.t = setTimeout(() => toast.classList.remove('show'), ms || 2600);
-}
-// Enlaces de email: si no hay app de correo, al menos se copia la dirección
-document.querySelectorAll('a[href^="mailto:"]').forEach(a => a.addEventListener('click', async () => {
-  const email = a.getAttribute('href').slice(7).split('?')[0];
-  let copiado = false;
-  try { await navigator.clipboard.writeText(email); copiado = true; } catch (err) {}
-  avisar(copiado ? `Abriendo tu correo… Si no se abre, ya tienes ${email} copiado.` : `Escríbeme a ${email}`, 5000);
-}));
-
-// Lista de espera de Fundadores #1 (va a la Google Sheet con origen "fundadores")
-const fund = document.getElementById('form-fund');
-if (fund) {
-  const msg = fund.querySelector('.msg');
-  const check = fund.querySelector('.check');
-  const boton = fund.querySelector('button[type=submit]');
-  const textoBoton = boton.textContent;
-  const hecho = document.querySelector('.hecho');
-  const dentro = () => { fund.hidden = true; hecho.hidden = false; };
-  try { if (localStorage.getItem('klv-fund') === '1') dentro(); } catch (err) {}
-  check.querySelector('input').addEventListener('change', () => { check.classList.remove('check--error'); msg.textContent = ''; });
-  fund.addEventListener('submit', async e => {
-    e.preventDefault();
-    msg.textContent = '';
-    const d = new FormData(fund);
-    const email = (d.get('email') || '').trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Revisa el email, parece que no está bien.'; fund.email.focus(); return; }
-    if (!d.get('acepto')) { msg.textContent = 'Marca la casilla para poder avisarte.'; check.classList.add('check--error'); return; }
-    if (d.get('k_trap')) return;
-    boton.disabled = true;
-    boton.textContent = 'Un momento…';
-    const pasado = Date.now() - cargada;
-    if (pasado < 2500) await espera(2500 - pasado);
-    const o = new URLSearchParams(location.search).get('o');
-    const body = new URLSearchParams({ nombre: '', email, acepto: 'si', origen: o ? `fundadores-${o}` : 'fundadores' });
-    try { await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body }); } catch (err) {}
-    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'fundadores-lista', title: 'Lista de espera de Fundadores #1', event: true });
-    try { localStorage.setItem('klv-fund', '1'); } catch (err) {}
-    boton.disabled = false;
-    boton.textContent = textoBoton;
-    dentro();
-  });
-}
-
-document.getElementById('year').textContent = new Date().getFullYear();
-</script>
+  <p class="indice" id="pagina-actual" aria-hidden="true"></p>
+  <button class="musica-btn" id="musica-btn" type="button" aria-pressed="false" hidden><i aria-hidden="true"></i><span>silencio</span></button>
+  <audio id="musica" src="musica.mp3" loop preload="none"></audio>
+  <div class="sorpresa" id="sorpresa" hidden><p>Gracias por llegar hasta aquí.<small>toca para volver</small></p></div>
+  <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+  <span class="luz" id="luz" aria-hidden="true"></span>
+  <script src="cuaderno.js" defer></script>
   <script data-goatcounter="https://klauvara.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
