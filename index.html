@@ -311,6 +311,70 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
   .dibujo path { stroke-dashoffset: 0; }
   .bitacora li { opacity: 1; }
 }
+/* ---------- figuras del universo ---------- */
+.pieza--fig { display: grid; place-items: center; min-height: 170px; padding: 14px; border: 1px solid var(--linea); background: radial-gradient(circle at 50% 45%, rgba(255, 220, 170, .08), transparent 65%), #14120F; }
+.pieza--fig img { max-height: 190px; width: auto; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .7)); transition: transform .6s var(--suave), filter .6s; pointer-events: none; }
+.pieza--fig:hover img { transform: scale(1.07) rotate(-3deg); filter: drop-shadow(0 22px 30px rgba(0, 0, 0, .8)) drop-shadow(0 0 18px rgba(255, 220, 170, .25)); }
+.mood { grid-auto-flow: dense; }
+.pieza--ancha { grid-column: span 2; }
+/* ---------- el muro ---------- */
+.ventana { background: #F2EEE7; color: #1A1715; border-radius: 12px; overflow: hidden; box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .95), 0 0 0 1px rgba(255, 255, 255, .06); }
+.js .ventana.tinta { clip-path: none; }
+.ventana__barra { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; padding: 0 14px; background: #E6E0D6; border-bottom: 1px solid rgba(26, 23, 21, .1); font-size: 13px; }
+.ventana__barra b { font-weight: 600; }
+.puntos { position: absolute; left: 14px; display: flex; gap: 7px; }
+.puntos i { width: 11px; height: 11px; border-radius: 50%; background: #CFC6B8; }
+.puntos i:first-child { background: #D9A79B; }
+.ventana__cuenta { color: #7A7068; font-size: 12px; }
+.ventana__cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; border-bottom: 1px solid rgba(26, 23, 21, .08); }
+.ventana__cabeza p { font-size: 15px; color: #3A332D; }
+.boton--claro { min-height: 44px; padding: 0 22px; border-color: #1A1715; color: #1A1715; border-radius: 999px; letter-spacing: .2em; }
+.boton--claro::before { background: #1A1715; }
+.boton--claro:hover { color: #F2EEE7; }
+.muro { columns: 2 150px; column-gap: 16px; padding: 26px 20px 30px; max-height: 620px; overflow-y: auto; background: #F7F4EE; }
+.postit { break-inside: avoid; position: relative; margin: 0 0 18px; padding: 22px 16px 14px; background: #F3E6B8; box-shadow: 0 10px 18px -10px rgba(60, 40, 20, .35); transform: rotate(var(--g, 0deg)); transition: transform .4s var(--suave); }
+.postit:hover { transform: rotate(0) scale(1.03); }
+.postit::before { content: ""; position: absolute; top: -9px; left: 50%; width: 70px; height: 20px; margin-left: -35px; background: rgba(255, 255, 255, .6); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); transform: rotate(-2deg); }
+.postit p { font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.3; color: #1F1A16; overflow-wrap: anywhere; }
+.postit footer { margin-top: 14px; font-size: 12px; font-weight: 600; color: #6B6058; overflow-wrap: anywhere; }
+.postit--oro { background: #E9D39A; }
+.postit--blanco { background: #FFFFFF; }
+.postit .revision { display: inline-block; margin-top: 8px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #8A7B6E; }
+.postit.nueva { animation: pegar .7s var(--suave); }
+@keyframes pegar { from { transform: translateY(-30px) rotate(-12deg) scale(1.1); opacity: 0; } }
+/* ventana del formulario */
+.dialogo { width: min(560px, calc(100% - 24px)); padding: 0; border: 0; background: transparent; color: inherit; }
+.dialogo::backdrop { background: rgba(5, 4, 4, .75); backdrop-filter: blur(4px); }
+.dialogo[open] .ventana { animation: abrirVentana .45s var(--suave); }
+@keyframes abrirVentana { from { transform: translateY(20px) scale(.96); opacity: 0; } }
+.cerrar { position: absolute; right: 8px; top: 4px; width: 32px; height: 32px; border: 0; background: none; font-size: 22px; line-height: 1; color: #6B6058; cursor: pointer; }
+.form-nota { display: grid; gap: 14px; padding: 20px; }
+.campo { display: grid; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #5A524A; }
+.campo input, .campo textarea { width: 100%; padding: 12px 14px; border: 1px solid rgba(26, 23, 21, .2); border-radius: 8px; background: #FFFDF9; font: inherit; font-size: 16px; font-weight: 400; letter-spacing: 0; color: #1A1715; }
+.campo textarea { resize: vertical; font-family: var(--serif); font-style: italic; font-size: 19px; }
+.campo input:focus, .campo textarea:focus { outline: 2px solid #1A1715; outline-offset: 1px; }
+.campo--nota { position: relative; }
+.campo--nota small { position: absolute; right: 10px; bottom: 8px; font-weight: 500; color: #8A7B6E; }
+.fila { display: grid; gap: 14px; }
+.colores { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 0; border: 0; font-size: 13px; color: #3A332D; }
+.colores legend { margin-bottom: 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #5A524A; }
+.colores label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.colores input { accent-color: #1A1715; }
+.colores i { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(26, 23, 21, .2); }
+.c-crema { background: #F3E6B8; } .c-oro { background: #E9D39A; } .c-blanco { background: #FFFFFF; }
+.acepto { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; line-height: 1.5; color: #5A524A; }
+.acepto input { margin-top: 3px; accent-color: #1A1715; }
+.msg { min-height: 1px; font-size: 13.5px; color: #A3302B; }
+.hp { position: absolute; left: -9999px; }
+/* fundadores: laurel ilustrado */
+.laurel-img { width: min(46vw, 190px); margin: 0 auto; filter: drop-shadow(0 0 24px rgba(205, 176, 122, .35)); animation: flotar 6s ease-in-out infinite; }
+@keyframes flotar { 50% { transform: translateY(-8px) rotate(1deg); } }
+/* sellos con logo */
+.sello-red svg { width: 26px; height: 26px; margin-bottom: 4px; }
+.sello-red--ancho { min-width: 220px; }
+@media (min-width: 620px) { .fila { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 820px) { .muro { columns: 3 180px; } .pieza--ancha { grid-column: span 1; } }
+
 </style>
 <noscript><style>.entrada, .tapa { display: none; } body.cerrado { overflow: auto; height: auto; } .tinta { clip-path: none; opacity: 1; }</style></noscript>
 </head>
@@ -410,40 +474,55 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
     <section class="pagina" id="universo" data-n="05" aria-labelledby="t05">
       <p class="num"><b>[05]</b><span id="t05">mi universo</span></p>
       <div class="mood">
-        <figure class="pieza pieza--cuadro" style="--g: -1deg"><img src="daniel-movil.webp" alt="Daniel en el foso de los leones, de Briton Rivière, con la frase «haz cosas difíciles.»" loading="lazy" decoding="async" width="1000" height="706"><figcaption>Briton Rivière · Daniel in the Lions’ Den</figcaption></figure>
-        <p class="pieza pieza--frase pieza--clara" style="--g: 2deg">“Me identifico con los que piensan demasiado y no lo dicen en voz alta.”</p>
-        <p class="pieza pieza--emoji" style="--g: -4deg" role="img" aria-label="vela">🕯️</p>
-        <p class="pieza pieza--emoji" style="--g: 5deg" role="img" aria-label="laurel">🌿</p>
+        <figure class="pieza pieza--fig" style="--g: -4deg"><img src="fig-manzana.webp" alt="Manzana mordida" loading="lazy" decoding="async" width="296" height="335"></figure>
+        <p class="pieza pieza--frase pieza--clara pieza--ancha" style="--g: 2deg">“Me identifico con los que piensan demasiado y no lo dicen en voz alta.”</p>
+        <figure class="pieza pieza--fig" style="--g: 3deg"><img src="fig-vela.webp" alt="Vela encendida" loading="lazy" decoding="async" width="137" height="420"></figure>
+        <figure class="pieza pieza--fig" style="--g: -2deg"><img src="fig-estatua.webp" alt="Busto clásico pensativo" loading="lazy" decoding="async" width="324" height="420"></figure>
         <p class="pieza pieza--frase" style="--g: -2deg">“Contenido que erice la piel.”</p>
-        <p class="pieza pieza--emoji" style="--g: 3deg" role="img" aria-label="manzana mordida">🍎</p>
-        <p class="pieza pieza--frase pieza--clara" style="--g: -3deg">PD: haz cosas difíciles.</p>
+        <figure class="pieza pieza--fig" style="--g: 4deg"><img src="fig-pergamino.webp" alt="Pergamino" loading="lazy" decoding="async" width="268" height="381"></figure>
+        <figure class="pieza pieza--fig" style="--g: -3deg"><img src="fig-laurel.webp" alt="Corona de laurel dorada" loading="lazy" decoding="async" width="329" height="347"></figure>
+        <p class="pieza pieza--frase pieza--clara" style="--g: 3deg">PD: haz cosas difíciles.</p>
+        <figure class="pieza pieza--fig" style="--g: 5deg"><img src="fig-estrella.webp" alt="Estrella de cuatro puntas" loading="lazy" decoding="async" width="308" height="351"></figure>
       </div>
       <p class="nota mood-pista" aria-hidden="true">(con el ratón, puedes mover las piezas)</p>
     </section>
 
     <!-- [06] -->
-    <section class="pagina fund" id="fundadores" data-n="06" aria-labelledby="t06">
-      <p class="num" style="justify-content: center;"><b>[06]</b><span id="t06">fundadores #1</span></p>
-      <svg class="dibujo laurel" viewBox="0 0 240 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-<path d="M120 140 C 70 132, 38 100, 34 42"/><path d="M120 140 C 170 132, 202 100, 206 42"/>
-<path d="M40 60 c -14 -4, -20 -16, -18 -26 c 12 2, 20 12, 18 26"/><path d="M46 82 c -16 0, -26 -10, -27 -22 c 13 0, 24 9, 27 22"/><path d="M58 102 c -15 4, -28 -3, -32 -14 c 13 -3, 26 3, 32 14"/><path d="M76 120 c -13 7, -27 3, -34 -6 c 12 -5, 26 -2, 34 6"/><path d="M42 58 c 10 -8, 12 -20, 6 -30 c -9 7, -12 18, -6 30"/><path d="M52 80 c 13 -6, 18 -18, 14 -29 c -11 6, -16 17, -14 29"/><path d="M66 100 c 14 -3, 22 -14, 21 -26 c -12 3, -20 13, -21 26"/>
-<path d="M200 60 c 14 -4, 20 -16, 18 -26 c -12 2, -20 12, -18 26"/><path d="M194 82 c 16 0, 26 -10, 27 -22 c -13 0, -24 9, -27 22"/><path d="M182 102 c 15 4, 28 -3, 32 -14 c -13 -3, -26 3, -32 14"/><path d="M164 120 c 13 7, 27 3, 34 -6 c -12 -5, -26 -2, -34 6"/><path d="M198 58 c -10 -8, -12 -20, -6 -30 c 9 7, 12 18, 6 30"/><path d="M188 80 c -13 -6, -18 -18, -14 -29 c 11 6, 16 17, 14 29"/><path d="M174 100 c -14 -3, -22 -14, -21 -26 c 12 3, 20 13, 21 26"/>
-</g></svg>
+    <section class="pagina" id="muro" data-n="06" aria-labelledby="t06">
+      <p class="num"><b>[06]</b><span id="t06">deja tu huella</span></p>
+      <div class="ventana tinta">
+        <div class="ventana__barra"><span class="puntos" aria-hidden="true"><i></i><i></i><i></i></span><b>el muro</b><span class="ventana__cuenta" id="muro-cuenta"></span></div>
+        <div class="ventana__cabeza">
+          <p>Si has llegado hasta aquí, pega una nota. <em>Las leo todas.</em></p>
+          <button class="boton boton--claro" type="button" id="abrir-nota">Pega la tuya</button>
+        </div>
+        <div class="muro" id="muro-notas" aria-live="polite">
+          <article class="postit postit--oro" style="--g: -2deg"><p>haz cosas difíciles.</p><footer>Claudia · @klauvara</footer></article>
+          <article class="postit" style="--g: 1.5deg"><p>Lo que muchos pensamos y casi nadie dice en voz alta.</p><footer>Claudia · @klauvara</footer></article>
+          <article class="postit postit--blanco" style="--g: -1deg"><p>Aquí va tu nota. Sí, la tuya.</p><footer>Claudia · @klauvara</footer></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- [07] -->
+    <section class="pagina fund" id="fundadores" data-n="07" aria-labelledby="t07">
+      <p class="num" style="justify-content: center;"><b>[07]</b><span id="t07">fundadores #1</span></p>
+      <img class="laurel-img" src="fig-laurel.webp" alt="" loading="lazy" decoding="async" width="329" height="347">
       <h2 class="grande tinta">Fundadores <em>#1</em></h2>
       <p class="pronto">Próximamente</p>
       <p class="texto tinta">Acompañaré a unas pocas personas a convertir YouTube en el escaparate de su negocio. Los primeros en apuntarse, los primeros en saberlo.</p>
       <a class="boton" href="https://forms.gle/wpjkUhy8nPCwjAKq7" target="_blank" rel="noopener">Entrar en la lista ↗</a>
     </section>
 
-    <!-- [07] -->
-    <section class="pagina" id="encuentrame" data-n="07" aria-labelledby="t07">
-      <p class="num" style="justify-content: center;"><b>[07]</b><span id="t07">encuéntrame</span></p>
+    <!-- [08] -->
+    <section class="pagina" id="encuentrame" data-n="08" aria-labelledby="t08">
+      <p class="num" style="justify-content: center;"><b>[08]</b><span id="t08">encuéntrame</span></p>
       <div class="sellos">
-        <a class="sello-red" style="--g: -3deg" href="https://www.youtube.com/@klauvara" target="_blank" rel="noopener"><b>YouTube</b><span>@klauvara</span></a>
-        <a class="sello-red" style="--g: 2deg" href="https://www.instagram.com/klauvara" target="_blank" rel="noopener"><b>Instagram</b><span>@klauvara</span></a>
-        <a class="sello-red" style="--g: -1deg" href="https://www.tiktok.com/@klauvara" target="_blank" rel="noopener"><b>TikTok</b><span>@klauvara</span></a>
-        <a class="sello-red" style="--g: 3deg" href="https://www.linkedin.com/in/claudia-fern%C3%A1ndez-508153402" target="_blank" rel="noopener"><b>LinkedIn</b><span>Claudia</span></a>
-        <a class="sello-red" style="--g: -2deg" href="mailto:hola@klauvara.com"><b>Email</b><span>hola@klauvara.com</span></a>
+        <a class="sello-red" style="--g: -3deg" href="https://www.youtube.com/@klauvara" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2Z"/></svg><b>YouTube</b><span>@klauvara</span></a>
+        <a class="sello-red" style="--g: 2deg" href="https://www.instagram.com/klauvara" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg><b>Instagram</b><span>@klauvara</span></a>
+        <a class="sello-red" style="--g: -1deg" href="https://www.tiktok.com/@klauvara" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.7 3.6 3.9 3.8v3a7.2 7.2 0 0 1-3.9-1.2v6.4a5.7 5.7 0 1 1-5.7-5.7l.9.1v3.1a2.6 2.6 0 1 0 1.9 2.5V3h2.9Z"/></svg><b>TikTok</b><span>@klauvara</span></a>
+        <a class="sello-red" style="--g: 3deg" href="https://www.linkedin.com/in/claudia-fern%C3%A1ndez-508153402" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 3.4a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3 9h3.2v12H3V9Zm6 0h3v1.7c.5-.9 1.6-2 3.5-2 3.7 0 4.4 2.5 4.4 5.6V21h-3.2v-6.2c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21H9V9Z"/></svg><b>LinkedIn</b><span>Claudia Fernández</span></a>
+        <a class="sello-red sello-red--ancho" style="--g: -2deg" href="mailto:hola@klauvara.com"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></g></svg><b>Email</b><span>hola@klauvara.com</span></a>
       </div>
       <div class="cierre">
         <button class="firma" id="firma" type="button" aria-label="k.">k.</button>
@@ -458,8 +537,28 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
   </footer>
 
   <p class="indice" id="pagina-actual" aria-hidden="true"></p>
-  <button class="musica-btn" id="musica-btn" type="button" aria-pressed="false" hidden><i aria-hidden="true"></i><span>silencio</span></button>
-  <audio id="musica" src="musica.mp3" loop preload="none"></audio>
+  <button class="musica-btn" id="musica-btn" type="button" aria-pressed="false" aria-label="Música de fondo"><i aria-hidden="true"></i><span>música</span></button>
+  <dialog class="dialogo" id="dialogo-nota" aria-labelledby="dialogo-t">
+    <form class="ventana ventana--form" id="form-nota" method="dialog" novalidate>
+      <div class="ventana__barra"><span class="puntos" aria-hidden="true"><i></i><i></i><i></i></span><b id="dialogo-t">pega tu nota</b><button class="cerrar" type="button" id="cerrar-nota" aria-label="Cerrar">×</button></div>
+      <div class="form-nota">
+        <label class="campo campo--nota"><span>Tu nota</span><textarea name="nota" rows="4" maxlength="180" required placeholder="Lo que quieras dejar aquí…"></textarea><small id="quedan">180</small></label>
+        <div class="fila">
+          <label class="campo"><span>Tu nombre</span><input name="nombre" maxlength="40" required autocomplete="given-name"></label>
+          <label class="campo"><span>Tu @ (opcional)</span><input name="usuario" maxlength="31" placeholder="@" autocomplete="off"></label>
+        </div>
+        <fieldset class="colores"><legend>Color</legend>
+          <label><input type="radio" name="color" value="crema" checked><i class="c-crema"></i>crema</label>
+          <label><input type="radio" name="color" value="oro"><i class="c-oro"></i>oro</label>
+          <label><input type="radio" name="color" value="blanco"><i class="c-blanco"></i>blanco</label>
+        </fieldset>
+        <input class="hp" type="text" name="k_trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="acepto"><input type="checkbox" name="acepto" required><span>Entiendo que mi nota (con mi nombre y mi @) será pública en klauvara.com cuando Claudia la revise. Puedo pedir que la borre en hola@klauvara.com. <a href="privacidad.html">Privacidad</a>.</span></label>
+        <p class="msg" role="alert"></p>
+        <button class="boton boton--claro" type="submit">Pegar en el muro</button>
+      </div>
+    </form>
+  </dialog>
   <div class="sorpresa" id="sorpresa" hidden><p>Gracias por llegar hasta aquí.<small>toca para volver</small></p></div>
   <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
   <span class="luz" id="luz" aria-hidden="true"></span>

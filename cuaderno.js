@@ -11,19 +11,70 @@
   const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const $ = s => document.querySelector(s);
   const $$ = s => document.querySelectorAll(s);
+  const aviso = $('#aviso');
 
-  // ---------- música (solo si existe musica.mp3 y tras tocar la vela) ----------
-  const audio = $('#musica');
+  // ---------- música de fondo: piano suave generado aquí mismo ----------
+  // No hay archivo ni derechos de autor: el navegador toca unos acordes lentos
+  // con eco. Nunca empieza sola: solo al tocar la vela o el botón.
   const botonMusica = $('#musica-btn');
-  let hayPista = false;
-  let sonando = false;
-  fetch('musica.mp3', { method: 'HEAD' }).then(r => { hayPista = r.ok; if (hayPista) botonMusica.hidden = false; }).catch(() => {});
+  let ac = null, maestro = null, sonando = false, siguiente = 0, compas = 0, relojMusica = null;
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  // la menor · fa · do · sol, en voces graves y cálidas
+  const ACORDES = [[45, 57, 60, 64, 69], [41, 53, 57, 60, 64], [48, 55, 60, 64, 67], [43, 55, 59, 62, 67]];
+  const MELODIA = [69, 72, 74, 76, 79, 81];
+  function eco() {
+    const largo = ac.sampleRate * 3.2, buf = ac.createBuffer(2, largo, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let k = 0; k < largo; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / largo, 2.6); }
+    const conv = ac.createConvolver(); conv.buffer = buf; return conv;
+  }
+  function tecla(midi, t, dur, vol) {
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), g2 = ac.createGain(), f = ac.createBiquadFilter();
+    o.type = 'triangle'; o2.type = 'sine';
+    o.frequency.value = hz(midi); o2.frequency.value = hz(midi) * 2.001;
+    g2.gain.value = 0.18; f.type = 'lowpass'; f.frequency.value = 1800;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0006, t + dur);
+    o.connect(g); o2.connect(g2).connect(g); g.connect(f).connect(maestro);
+    o.start(t); o2.start(t); o.stop(t + dur + 0.1); o2.stop(t + dur + 0.1);
+  }
+  function programar() {
+    const pulso = 60 / 58; // muy lento
+    while (siguiente < ac.currentTime + 1.5) {
+      const ac0 = ACORDES[compas % ACORDES.length], t = siguiente;
+      tecla(ac0[0], t, pulso * 4.5, 0.11);
+      [1, 2, 3, 4].forEach((n, k) => tecla(ac0[n], t + pulso * (0.5 + k * 0.75), pulso * 3, 0.05));
+      if (Math.random() < 0.7) tecla(MELODIA[Math.floor(Math.random() * MELODIA.length)], t + pulso * (2 + Math.floor(Math.random() * 2)), pulso * 3, 0.035);
+      siguiente += pulso * 4; compas++;
+    }
+  }
   function musica(si) {
-    if (!hayPista) return;
+    if (si && !ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ac = new AC();
+      maestro = ac.createGain(); maestro.gain.value = 0.0001;
+      const seco = ac.createGain(), mojado = ac.createGain(), rev = eco();
+      seco.gain.value = 0.55; mojado.gain.value = 0.6;
+      maestro.connect(seco).connect(ac.destination);
+      maestro.connect(rev).connect(mojado).connect(ac.destination);
+      siguiente = ac.currentTime + 0.2;
+    }
+    if (!ac) return;
     sonando = si;
     botonMusica.setAttribute('aria-pressed', String(si));
-    botonMusica.querySelector('span').textContent = si ? 'sonido' : 'silencio';
-    if (si) { audio.volume = 0.22; audio.play().catch(() => {}); } else audio.pause();
+    const t = ac.currentTime;
+    maestro.gain.cancelScheduledValues(t);
+    maestro.gain.setValueAtTime(Math.max(maestro.gain.value, 0.0001), t);
+    if (si) {
+      ac.resume();
+      if (siguiente < ac.currentTime) siguiente = ac.currentTime + 0.1;
+      programar(); clearInterval(relojMusica); relojMusica = setInterval(programar, 400);
+      maestro.gain.exponentialRampToValueAtTime(0.22, t + 3);
+    } else {
+      maestro.gain.exponentialRampToValueAtTime(0.0001, t + 1);
+      setTimeout(() => { if (!sonando) { clearInterval(relojMusica); ac.suspend(); } }, 1100);
+    }
   }
   botonMusica.addEventListener('click', () => musica(!sonando));
 
@@ -138,7 +189,7 @@
     }
     let actual = '';
     paginas.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * 0.45) actual = s.dataset.n; });
-    if (indice) indice.textContent = actual ? `[${actual}] / 07` : '';
+    if (indice) indice.textContent = actual ? `[${actual}] / ${String(paginas.length).padStart(2, '0')}` : '';
   }
   addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(alBajar); } }, { passive: true });
   alBajar();
@@ -192,7 +243,6 @@
   }
 
   // ---------- email: si no hay app de correo, al menos se copia ----------
-  const aviso = $('#aviso');
   $$('a[href^="mailto:"]').forEach(a => a.addEventListener('click', async () => {
     const email = a.getAttribute('href').slice(7).split('?')[0];
     try { await navigator.clipboard.writeText(email); aviso.textContent = `Abriendo tu correo… y ya tienes ${email} copiado.`; }
@@ -201,6 +251,66 @@
     clearTimeout(aviso.t);
     aviso.t = setTimeout(() => aviso.classList.remove('ver'), 4200);
   }));
+
+  // ---------- el muro: deja tu huella ----------
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzCTZfRRaJlV7nxEwrXbvGVRRazoh9c5JnbhbXm2FHeEonAOWoL7Sx1vDzSeyhmRzRG/exec';
+  const muro = $('#muro-notas');
+  const cuenta = $('#muro-cuenta');
+  const giros = ['-2deg', '1.5deg', '-1deg', '2.5deg', '-2.5deg', '1deg'];
+  function postit(n, propia) {
+    const a = document.createElement('article');
+    a.className = 'postit' + (n.color === 'oro' ? ' postit--oro' : n.color === 'blanco' ? ' postit--blanco' : '');
+    a.style.setProperty('--g', giros[Math.floor(Math.random() * giros.length)]);
+    const p = document.createElement('p'); p.textContent = n.nota;
+    const f = document.createElement('footer'); f.textContent = n.nombre + (n.usuario ? ' · @' + n.usuario : '');
+    a.append(p, f);
+    if (propia) { const r = document.createElement('span'); r.className = 'revision'; r.textContent = 'la ves tú · en revisión'; a.append(r); }
+    return a;
+  }
+  let propias = [];
+  try { propias = JSON.parse(localStorage.getItem('klv-huellas') || '[]'); } catch (e) {}
+  function contar() { if (cuenta) cuenta.textContent = muro.children.length + ' notas'; }
+  propias.forEach(n => muro.prepend(postit(n, true)));
+  contar();
+  fetch(SCRIPT_URL + '?huellas=1').then(r => r.json()).then(d => {
+    (d.huellas || []).slice().reverse().forEach(n => {
+      if (propias.some(x => x.nota === n.nota && x.nombre === n.nombre)) return;
+      muro.insertBefore(postit(n, false), muro.children[propias.length] || null);
+    });
+    contar();
+  }).catch(() => {});
+
+  const dialogo = $('#dialogo-nota');
+  const formNota = $('#form-nota');
+  const quedan = $('#quedan');
+  $('#abrir-nota').addEventListener('click', () => { if (dialogo.showModal) dialogo.showModal(); else dialogo.setAttribute('open', ''); formNota.nota.focus(); });
+  $('#cerrar-nota').addEventListener('click', () => dialogo.close());
+  dialogo.addEventListener('click', e => { if (e.target === dialogo) dialogo.close(); });
+  formNota.nota.addEventListener('input', () => { quedan.textContent = 180 - formNota.nota.value.length; });
+  formNota.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = formNota.querySelector('.msg');
+    const d = new FormData(formNota);
+    const n = { nota: String(d.get('nota') || '').trim(), nombre: String(d.get('nombre') || '').trim(), usuario: String(d.get('usuario') || '').replace(/[^a-z0-9._]/gi, ''), color: d.get('color') || 'crema' };
+    if (n.nota.length < 2) { msg.textContent = 'Escribe tu nota.'; formNota.nota.focus(); return; }
+    if (!n.nombre) { msg.textContent = 'Dime tu nombre.'; formNota.nombre.focus(); return; }
+    if (!d.get('acepto')) { msg.textContent = 'Marca la casilla para poder pegarla.'; return; }
+    msg.textContent = '';
+    if (d.get('k_trap')) { dialogo.close(); return; }
+    const boton = formNota.querySelector('button[type=submit]');
+    boton.disabled = true;
+    try { await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ tipo: 'huella', ...n }) }); } catch (err) {}
+    boton.disabled = false;
+    propias.unshift(n);
+    try { localStorage.setItem('klv-huellas', JSON.stringify(propias.slice(0, 20))); } catch (err) {}
+    const nueva = postit(n, true); nueva.classList.add('nueva'); muro.prepend(nueva); contar();
+    muro.scrollTop = 0;
+    formNota.reset(); quedan.textContent = '180';
+    dialogo.close();
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'muro-nota', title: 'Nota en el muro', event: true });
+    aviso.textContent = '¡Pegada! Saldrá para todos en cuanto la revise.';
+    aviso.classList.add('ver'); clearTimeout(aviso.t); aviso.t = setTimeout(() => aviso.classList.remove('ver'), 4200);
+  });
 
   $('#anio').textContent = new Date().getFullYear();
   html.classList.add('listo');
