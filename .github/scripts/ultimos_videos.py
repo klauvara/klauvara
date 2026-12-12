@@ -1,33 +1,45 @@
 """
-Pone en index.html los 3 últimos vídeos largos del canal de YouTube.
+Mantiene al día el cuaderno de klauvara.com sin que nadie toque nada:
 
-Lee el feed público del canal, descarta los Shorts, guarda las miniaturas
-en .webp dentro de la propia web (así no se carga nada de Google) y
-reescribe el bloque entre <!-- VIDEOS:INICIO --> y <!-- VIDEOS:FIN -->.
-También lee los suscriptores del canal y actualiza la barra "Road to 100K"
-(el bloque entre <!-- SUBS:INICIO --> y <!-- SUBS:FIN -->).
+  1. [03] operación 100k: lee los suscriptores del canal y rehace la barra
+     (bloque <!-- OP100K:INICIO --> ... <!-- OP100K:FIN -->).
+  2. [03] último episodio de la lista "Operación 100k"
+     (bloque <!-- EPISODIO:INICIO --> ... <!-- EPISODIO:FIN -->).
+  3. [04] los vídeos de la lista "Lo Que No Te Cuentan | Klauvara"
+     (bloque <!-- VIDEOS:INICIO --> ... <!-- VIDEOS:FIN -->).
+  4. Guarda lo mismo en data/stats.json.
+
+No necesita clave de la API de YouTube: usa los feeds públicos de las listas
+y la página pública del canal. Las miniaturas se guardan en .webp dentro de
+la web, así la página no carga nada de Google.
 
     python .github/scripts/ultimos_videos.py .
 
 Lo ejecuta GitHub Actions cada 6 horas (.github/workflows/ultimos-videos.yml).
 Si lo ejecutas en tu ordenador, pásale la carpeta web/.
+Si YouTube falla, cada bloque se queda con el último dato bueno.
 """
-import html, io, os, re, sys, time, urllib.error, urllib.request
+import datetime, html, io, json, os, re, sys, time, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 from PIL import Image
 
-CANAL = 'UCF8dxgPlekK9sWiIiDuDWKg'  # @klauvara
-CUANTOS = 3
+CANAL = 'UCF8dxgPlekK9sWiIiDuDWKg'           # @klauvara
+LISTA_100K = 'PLbvkdogCOEXg'                 # Operación 100k
+LISTA_ENSAYOS = 'PLLB7JcTL0_6c'              # Lo Que No Te Cuentan | Klauvara
+MAX_ENSAYOS = 3
+META = 100_000
 NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
 # SOCS=CAI = cookies de YouTube rechazadas: así desde Europa no redirige a la página de consentimiento
 UA = {'User-Agent': 'curl/8.5.0', 'Cookie': 'SOCS=CAI'}
+MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 
 carpeta = sys.argv[1] if len(sys.argv) > 1 else '.'
 pagina = os.path.join(carpeta, 'index.html')
+ruta_stats = os.path.join(carpeta, 'data', 'stats.json')
 
 
 def descargar(url, intentos=1):
-    # el feed de YouTube a veces responde 404 sin motivo: se reintenta antes de rendirse
+    # los feeds de YouTube a veces responden 404 sin motivo: se reintenta antes de rendirse
     for n in range(intentos):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
@@ -38,26 +50,11 @@ def descargar(url, intentos=1):
             time.sleep(5 * (n + 1))
 
 
-class SinRedirigir(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *a, **k):
-        return None
-
-
-def es_short(video_id):
-    # /shorts/ID responde 200 si es un Short y redirige (303) si es un vídeo normal
-    abrir = urllib.request.build_opener(SinRedirigir)
-    try:
-        return abrir.open(urllib.request.Request(f'https://www.youtube.com/shorts/{video_id}', headers=UA), timeout=30).status == 200
-    except urllib.error.HTTPError as e:
-        if e.code in (301, 302, 303) and '/watch' in (e.headers.get('Location') or ''):
-            return False
-        sys.exit(f'No sé si {video_id} es un Short (respuesta {e.code}); no cambio nada.')
-
-
 def miniatura(video_id):
     nombre = f'yt-{video_id}.webp'
     ruta = os.path.join(carpeta, nombre)
     if not os.path.exists(ruta):
+        datos = None
         for calidad in ('maxresdefault', 'sddefault', 'hqdefault'):
             try:
                 datos = descargar(f'https://i.ytimg.com/vi/{video_id}/{calidad}.jpg')
@@ -65,87 +62,132 @@ def miniatura(video_id):
             except urllib.error.HTTPError:
                 continue
         img = Image.open(io.BytesIO(datos)).convert('RGB')
-        # las de menor calidad traen franjas negras: se recorta a 16:9
-        w, h = img.size
+        w, h = img.size  # las de menor calidad traen franjas negras: se recorta a 16:9
         alto = round(w * 9 / 16)
         if alto < h:
             arriba = (h - alto) // 2
             img = img.crop((0, arriba, w, arriba + alto))
-        img.resize((1280, 720), Image.LANCZOS).save(ruta, 'WEBP', quality=80, method=6)
+        img.resize((960, 540), Image.LANCZOS).save(ruta, 'WEBP', quality=80, method=6)
     return nombre
 
 
-def bloque_road(n):
-    pct = min(100, n / 1000)  # sobre 100.000
-    num = f'{n:,}'.replace(',', '.')
-    return (f'<p class="road__top"><span>Road to 100K</span><b>{num} <small>/ 100.000 suscriptores</small></b></p>'
-            f'<span class="road__bar" role="img" aria-label="{num} de 100.000 suscriptores"><i style="--v: {pct:.1f}%"></i></span>')
+def lista(pid):
+    """Vídeos de una lista, en su orden: [(id, título, fecha de publicación)]."""
+    feed = ET.fromstring(descargar(f'https://www.youtube.com/feeds/videos.xml?playlist_id={pid}', intentos=6))
+    return [(e.find('yt:videoId', NS).text, e.find('a:title', NS).text.strip(), e.find('a:published', NS).text)
+            for e in feed.findall('a:entry', NS)]
 
 
-def actualizar_suscriptores():
+def suscriptores():
     # YouTube redondea a 3 cifras ("6,55 mil"): es suficiente para la barra
-    try:
-        h = descargar(f'https://www.youtube.com/channel/{CANAL}?hl=es&gl=ES', intentos=3).decode('utf-8', 'replace')
-    except Exception as e:
-        print(f'No he podido leer los suscriptores ({e}); dejo los que hay.')
-        return
+    h = descargar(f'https://www.youtube.com/channel/{CANAL}?hl=es&gl=ES', intentos=3).decode('utf-8', 'replace')
     m = re.search(r'"accessibilityLabel":"([\d.,]+)\s*(mil|millones|millón)?\s*suscriptores"', h)
     if not m:
-        print('No encuentro los suscriptores en la página del canal; dejo los que hay.')
-        return
+        raise ValueError('no encuentro los suscriptores en la página del canal')
     n = round(float(m.group(1).replace('.', '').replace(',', '.')) * {'mil': 1000, 'millones': 10**6, 'millón': 10**6}.get(m.group(2), 1))
     if not 100 <= n <= 10**7:
-        print(f'Cifra rara de suscriptores ({n}); no la pongo.')
-        return
-    p = open(pagina, encoding='utf-8').read()
-    nuevo = re.sub(r'(<!-- SUBS:INICIO -->).*?(<!-- SUBS:FIN -->)', lambda x: x.group(1) + bloque_road(n) + x.group(2), p, count=1, flags=re.S)
-    if nuevo != p:
-        open(pagina, 'w', encoding='utf-8', newline='').write(nuevo)
-        print('Suscriptores actualizados:', n)
-    else:
-        print('Los suscriptores ya estaban al día.')
+        raise ValueError(f'cifra rara de suscriptores ({n})')
+    return n
 
 
-actualizar_suscriptores()
+def miles(n):
+    return f'{n:,}'.replace(',', '.')
+
+
+def bloque_op100k(n, hoy):
+    pct = min(100.0, n * 100 / META)
+    pct_txt = f'{pct:.1f}'.replace('.', ',')
+    fecha = f'{hoy.day} de {MESES[hoy.month - 1]} de {hoy.year}'
+    return (
+        f'\n          <p class="op__cifra"><b>{miles(n)}</b> <span>/ {miles(META)}</span> <em>{pct_txt} %</em></p>'
+        f'\n          <div class="op__barra" role="img" aria-label="{miles(n)} de {miles(META)} suscriptores ({pct_txt} %)" style="--v: {pct:.2f}%">'
+        f'\n            <span class="op__relleno"></span>'
+        f'\n            <span class="op__marca" style="--m: 10%">10k</span><span class="op__marca" style="--m: 25%">25k</span><span class="op__marca" style="--m: 50%">50k</span>'
+        f'\n          </div>'
+        f'\n          <p class="op__fecha">actualizado el {fecha}</p>\n          ')
+
+
+def bloque_episodio(v):
+    vid, titulo, _ = v
+    t = html.escape(titulo)
+    return (
+        f'\n          <a class="episodio" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">'
+        f'\n            <span class="episodio__img"><img src="{miniatura(vid)}" alt="" loading="lazy" decoding="async" width="960" height="540"></span>'
+        f'\n            <span class="episodio__txt"><small>último episodio</small>{t}</span>'
+        f'\n          </a>\n          ')
+
+
+def bloque_ensayos(videos):
+    giros = ['-2.5deg', '1.8deg', '-1.2deg', '2.6deg', '-1.8deg', '1.2deg']
+    out = []
+    for i, (vid, titulo, _) in enumerate(videos):
+        t = html.escape(titulo)
+        out.append(
+            f'          <a class="foto aparece" style="--g: {giros[i % len(giros)]}" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">\n'
+            f'            <span class="celo" aria-hidden="true"></span>\n'
+            f'            <img src="{miniatura(vid)}" alt="" loading="lazy" decoding="async" width="960" height="540">\n'
+            f'            <span class="foto__titulo">{t}</span>\n'
+            f'          </a>\n')
+    return '\n' + ''.join(out) + '          '
+
+
+def poner(texto, marca, contenido):
+    patron = re.compile(rf'(<!-- {marca}:INICIO -->).*?(<!-- {marca}:FIN -->)', re.S)
+    if not patron.search(texto):
+        print(f'No encuentro el bloque {marca} en index.html.')
+        return texto
+    return patron.sub(lambda m: m.group(1) + contenido + m.group(2), texto, count=1)
+
+
+hoy = datetime.date.today()
+pag = open(pagina, encoding='utf-8').read()
+original = pag
+try:
+    stats = json.load(open(ruta_stats, encoding='utf-8'))
+except Exception:
+    stats = {}
 
 try:
-    feed = ET.fromstring(descargar(f'https://www.youtube.com/feeds/videos.xml?channel_id={CANAL}', intentos=6))
-except urllib.error.HTTPError as e:
-    # YouTube tiene caídas del feed: la web se queda con los vídeos que ya tiene
-    print(f'El feed de YouTube no responde ({e.code}); no cambio nada.')
-    sys.exit(0)
-videos = []
-for entrada in feed.findall('a:entry', NS):
-    video_id = entrada.find('yt:videoId', NS).text
-    if es_short(video_id):
-        continue
-    videos.append((video_id, entrada.find('a:title', NS).text.strip()))
-    if len(videos) == CUANTOS:
-        break
-if len(videos) < CUANTOS:
-    sys.exit('No he encontrado suficientes vídeos en el feed; no cambio nada.')
+    n = suscriptores()
+    pag = poner(pag, 'OP100K', bloque_op100k(n, hoy))
+    stats.update(suscriptores=n, meta=META, actualizado=hoy.isoformat())
+    print('Suscriptores:', n)
+except Exception as e:
+    print(f'No he podido leer los suscriptores ({e}); dejo los que hay.')
 
-bloque = []
-for i, (video_id, titulo) in enumerate(videos):
-    t = html.escape(titulo)
-    clase = 'video video--feat reveal' if i == 0 else 'video reveal'
-    lazy = '' if i == 0 else ' loading="lazy"'
-    bloque.append(
-        f'          <a class="{clase}" href="https://www.youtube.com/watch?v={video_id}" target="_blank" rel="noopener">\n'
-        f'            <span class="video__img"><img src="{miniatura(video_id)}" alt="Miniatura del vídeo: {t}" decoding="async"{lazy} width="1280" height="720"><span class="play" aria-hidden="true"></span></span>\n'
-        f'            <h3>{t}</h3>\n'
-        f'          </a>\n')
+try:
+    eps = lista(LISTA_100K)
+    if eps:
+        ultimo = max(eps, key=lambda v: v[2])
+        pag = poner(pag, 'EPISODIO', bloque_episodio(ultimo))
+        stats['ultimo_episodio'] = {'id': ultimo[0], 'titulo': ultimo[1]}
+        print('Último episodio:', ultimo[0])
+except Exception as e:
+    print(f'No he podido leer la lista Operación 100k ({e}); dejo lo que hay.')
 
-h = open(pagina, encoding='utf-8').read()
-nuevo = re.sub(r'(<!-- VIDEOS:INICIO -->\n).*?(\s*<!-- VIDEOS:FIN -->)', lambda m: m.group(1) + ''.join(bloque).rstrip('\n') + m.group(2), h, count=1, flags=re.S)
-if nuevo == h:
-    print('Los vídeos ya estaban al día.')
+usados = set()
+try:
+    ensayos = lista(LISTA_ENSAYOS)[:MAX_ENSAYOS]
+    if ensayos:
+        pag = poner(pag, 'VIDEOS', bloque_ensayos(ensayos))
+        stats['ensayos'] = [{'id': v, 'titulo': t} for v, t, _ in ensayos]
+        print('Vídeo-ensayos:', ', '.join(v for v, _, _ in ensayos))
+except Exception as e:
+    print(f'No he podido leer la lista Lo Que No Te Cuentan ({e}); dejo lo que hay.')
+
+if pag != original:
+    open(pagina, 'w', encoding='utf-8', newline='').write(pag)
+    print('index.html actualizado.')
 else:
-    open(pagina, 'w', encoding='utf-8', newline='').write(nuevo)
-    print('Vídeos actualizados:', ', '.join(v for v, _ in videos))
+    print('index.html ya estaba al día.')
 
-# borra miniaturas de vídeos que ya no salen
-en_uso = {f'yt-{v}.webp' for v, _ in videos}
+os.makedirs(os.path.dirname(ruta_stats), exist_ok=True)
+nuevo_json = json.dumps(stats, ensure_ascii=False, indent=2) + '\n'
+if not os.path.exists(ruta_stats) or open(ruta_stats, encoding='utf-8').read() != nuevo_json:
+    open(ruta_stats, 'w', encoding='utf-8', newline='').write(nuevo_json)
+
+# borra miniaturas que ya no usa ninguna página
+en_uso = set(re.findall(r'yt-[\w-]+\.webp', pag))
 for f in os.listdir(carpeta):
     if f.startswith('yt-') and f.endswith('.webp') and f not in en_uso:
         os.remove(os.path.join(carpeta, f))
