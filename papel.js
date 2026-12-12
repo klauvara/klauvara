@@ -15,9 +15,12 @@
   // Primero intenta musica.mp3 (pista libre de derechos). Si todavía no
   // existe, toca un piano suave generado en el navegador. Nunca suena sola.
   const boton = $('#musica');
-  const pista = new Audio('musica.mp3');
-  pista.loop = true; pista.volume = 0.25; pista.preload = 'none';
+  const pista = new Audio();
+  pista.loop = true; pista.volume = 0.3;
   let modo = null, sonando = false;
+  // Se mira al cargar si existe musica.mp3, para que al tocar la vela el sonido
+  // arranque en ese mismo toque (si se espera, el móvil lo bloquea).
+  fetch('musica.mp3', { method: 'HEAD' }).then(r => { if (r.ok) { modo = 'pista'; pista.src = 'musica.mp3'; pista.preload = 'auto'; } }).catch(() => {});
 
   let ac = null, maestro = null, siguiente = 0, compas = 0, reloj = null;
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -43,8 +46,8 @@
     const pulso = 60 / 58;
     while (siguiente < ac.currentTime + 1.5) {
       const a = ACORDES[compas % ACORDES.length], t = siguiente;
-      tecla(a[0], t, pulso * 4.5, 0.11);
-      [1, 2, 3, 4].forEach((n, k) => tecla(a[n], t + pulso * (0.5 + k * 0.75), pulso * 3, 0.05));
+      tecla(a[0], t, pulso * 4.5, 0.13);
+      [1, 2, 3, 4].forEach((n, k) => tecla(a[n], t + pulso * (0.5 + k * 0.75), pulso * 3, 0.07));
       if (Math.random() < 0.7) tecla(MELODIA[Math.floor(Math.random() * MELODIA.length)], t + pulso * (2 + Math.floor(Math.random() * 2)), pulso * 3, 0.035);
       siguiente += pulso * 4; compas++;
     }
@@ -60,6 +63,7 @@
       maestro.connect(seco).connect(ac.destination);
       maestro.connect(rev).connect(mojado).connect(ac.destination);
       siguiente = ac.currentTime + 0.2;
+      const mudo = ac.createBuffer(1, 1, 22050), src = ac.createBufferSource(); src.buffer = mudo; src.connect(ac.destination); src.start(0);
     }
     if (!ac) return;
     const t = ac.currentTime;
@@ -69,7 +73,7 @@
       ac.resume();
       if (siguiente < ac.currentTime) siguiente = ac.currentTime + 0.1;
       programar(); clearInterval(reloj); reloj = setInterval(programar, 400);
-      maestro.gain.exponentialRampToValueAtTime(0.2, t + 3);
+      maestro.gain.exponentialRampToValueAtTime(0.42, t + 2);
     } else {
       maestro.gain.exponentialRampToValueAtTime(0.0001, t + 1);
       setTimeout(() => { if (!sonando) { clearInterval(reloj); ac.suspend(); } }, 1100);
@@ -78,9 +82,15 @@
   function musica(si) {
     sonando = si;
     boton.setAttribute('aria-pressed', String(si));
-    if (!si) { if (modo === 'pista') pista.pause(); else if (modo === 'piano') piano(false); return; }
-    if (modo === 'piano') { piano(true); return; }
-    pista.play().then(() => { modo = 'pista'; }).catch(() => { modo = 'piano'; if (sonando) piano(true); });
+    // en iPhone, que suene aunque el interruptor de silencio esté puesto
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    if (modo === 'pista') {
+      if (si) pista.play().catch(() => { modo = 'piano'; if (sonando) piano(true); });
+      else pista.pause();
+      return;
+    }
+    modo = 'piano';
+    piano(si);
   }
   boton.addEventListener('click', () => musica(!sonando));
 
