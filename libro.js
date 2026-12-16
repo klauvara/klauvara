@@ -523,8 +523,8 @@
   [examen, dialogoNota].forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-cerrar]')) { cerrarDialogos(); sonar('clic'); } }));
 
   /* =====================================================
-     EL MURO: las notas van al Apps Script y solo se publican
-     las que Claudia marca con "sí"
+     EL MURO: las notas van al Apps Script y se publican solas
+     (Claudia quita una cambiando "sí" por "no" en la hoja)
      ===================================================== */
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzCTZfRRaJlV7nxEwrXbvGVRRazoh9c5JnbhbXm2FHeEonAOWoL7Sx1vDzSeyhmRzRG/exec';
   const muro = $('#muro-notas'), formNota = $('#form-nota'), hueco = $('#abrir-nota');
@@ -536,7 +536,7 @@
     a.style.setProperty('--g', giro());
     const p = document.createElement('p'); p.textContent = n.nota; a.appendChild(p);
     const f = document.createElement('footer'); f.textContent = n.nombre || 'anónimo';
-    if (propia) { const r = document.createElement('span'); r.className = 'revision'; r.textContent = 'la ves tú · en revisión'; f.appendChild(r); }
+    if (propia) { const r = document.createElement('span'); r.className = 'revision'; r.textContent = 'tu nota'; f.appendChild(r); }
     a.appendChild(f);
     return a;
   }
