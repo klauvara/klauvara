@@ -81,7 +81,7 @@ def lista(pid):
 def suscriptores():
     # YouTube redondea a 3 cifras ("6,55 mil"): es suficiente para la barra
     h = descargar(f'https://www.youtube.com/channel/{CANAL}?hl=es&gl=ES', intentos=3).decode('utf-8', 'replace')
-    m = re.search(r'"accessibilityLabel":"([\d.,]+)\s*(mil|millones|millón)?\s*suscriptores"', h)
+    m = re.search(r'"accessibilityLabel":"([\d.,]+)\s*(mil|millones|millón)?\s*suscriptores\b', h)
     if not m:
         raise ValueError('no encuentro los suscriptores en la página del canal')
     n = round(float(m.group(1).replace('.', '').replace(',', '.')) * {'mil': 1000, 'millones': 10**6, 'millón': 10**6}.get(m.group(2), 1))
