@@ -201,6 +201,12 @@
     if (!abierto || ocupado) return;
     const dest = pos + dir;
     if (dest < 0 || dest >= total()) return;
+    // el juego de la primera página: si la pasas, te pillo
+    if (dir > 0 && visibles(pos).some(h => h && h.classList.contains('pag1'))) {
+      const pillado = guardado('klv-pillado') ? 'Otra vez tú. Ya sabía yo…' : 'Sabía que la pasarías.';
+      guardado('klv-pillado', 'si');
+      setTimeout(() => avisar(pillado), quieto ? 100 : 900);
+    }
     sonar('pagina');
     if (quieto) { pos = dest; pintar(); return; }
     ocupado = true;
