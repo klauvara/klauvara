@@ -94,6 +94,27 @@
   }
   boton.addEventListener('click', () => musica(!sonando));
 
+  // ---------- sonidos de papel (solo si la música está puesta) ----------
+  let sfx = null;
+  function sfxListo() {
+    if (!sfx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; sfx = new AC(); }
+    if (sfx.state === 'suspended') sfx.resume();
+    return sfx;
+  }
+  function ruido(dur, filtro, f1, f2, vol) {
+    const c = sfxListo(); if (!c) return;
+    const t = c.currentTime, n = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let k = 0; k < n; k++) d[k] = (Math.random() * 2 - 1) * (0.6 + 0.4 * Math.random());
+    const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = b; f.type = filtro; f.Q.value = 0.8;
+    f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f).connect(g).connect(c.destination); src.start(t); src.stop(t + dur + 0.02);
+  }
+  const pasarPagina = () => { if (sonando) { ruido(0.42, 'bandpass', 900, 3800, 0.16); setTimeout(() => ruido(0.18, 'highpass', 2500, 1800, 0.06), 260); } };
+  const clic = () => { if (sonando) ruido(0.035, 'highpass', 3200, 2600, 0.12); };
+  document.addEventListener('click', ev => { if (ev.target.closest('a, button, .objeto, label')) clic(); });
+
   // ---------- 0 · la vela ----------
   const entrada = $('#entrada'), vela = $('#vela');
   let abierta = false;
@@ -165,10 +186,23 @@
   function hojaActual() {
     let i = 0;
     hojas.forEach((h, k) => { if (h.getBoundingClientRect().top < innerHeight * 0.45) i = k; });
+    if (hojaActual.i !== undefined && hojaActual.i !== i) pasarPagina();
+    hojaActual.i = i;
     numero.textContent = '[' + String(i + 1).padStart(2, '0') + ']';
     $$('.indice a').forEach((a, k) => a.classList.toggle('actual', k === i));
   }
   addEventListener('scroll', hojaActual, { passive: true });
+
+  // fecha de hoy en la entrada, como la primera línea de un diario
+  const fh = $('#fecha-hoy');
+  if (fh) fh.textContent = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+  // el rotulador amarillo se pasa cuando la frase entra en pantalla
+  const marcas = [...$$('mark.subraya')];
+  if ('IntersectionObserver' in window) {
+    const om = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('pintado'); om.unobserve(e.target); } }), { threshold: 0.6, rootMargin: '0px 0px -10% 0px' });
+    marcas.forEach(m => om.observe(m));
+  } else marcas.forEach(m => m.classList.add('pintado'));
   hojaActual();
 
   // ---------- [05] el muro ----------

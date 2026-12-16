@@ -80,6 +80,7 @@
       <img class="vela__llama" src="vela-llama.webp" alt="" width="78" height="163">
     </button>
     <div class="entrada__textos">
+      <p class="fecha-hoy" id="fecha-hoy"></p>
       <p class="shh">shh… no se lo cuentes a nadie</p>
       <h1>Bienvenido a mi diario.</h1>
       <p class="pista">enciende la vela y quédate un rato conmigo</p>
@@ -93,6 +94,7 @@
       <span class="tapa__goma"></span>
       <span class="tapa__k">k.</span>
       <span class="tapa__etiqueta">el diario de klauvara</span>
+      <span class="tapa__nota">no leas esto</span>
     </div>
   </div>
 
@@ -106,8 +108,7 @@
       <li><a href="#operacion"><span>operación 100k</span><i></i><b>03</b></a></li>
       <li><a href="#videos"><span>lo que no te cuentan</span><i></i><b>04</b></a></li>
       <li><a href="#muro"><span>el muro</span><i></i><b>05</b></a></li>
-      <li><a href="#en-obras"><span>en obras</span><i></i><b>06</b></a></li>
-      <li><a href="#encuentrame"><span>encuéntrame</span><i></i><b>07</b></a></li>
+      <li><a href="#encuentrame"><span>encuéntrame</span><i></i><b>06</b></a></li>
     </ol>
   </nav>
 
@@ -131,7 +132,7 @@
         </figure>
         <div class="quien__texto aparece">
           <h2 id="t01">Hola, soy <em>Claudia.</em></h2>
-          <p>Hago vídeo-ensayos sobre por qué algunas cosas nos atrapan y otras no: marcas, internet, negocios y la mente que hay detrás. Lo que muchos pensamos y casi nadie dice en voz alta.</p>
+          <p>Hago vídeo-ensayos sobre por qué algunas cosas nos atrapan y otras no: marcas, internet, negocios y la mente que hay detrás. Lo que muchos pensamos y casi nadie dice <mark class="subraya">en voz alta</mark>.</p>
           <p class="plan">Mi <span class="tacha"><s aria-hidden="true">sueño</s><span class="corrige" aria-hidden="true">plan</span><span class="sr">plan</span></span>: construir el canal de emprendimiento femenino más grande en español.</p>
           <p>Ser la referente que me faltó cuando empecé. Y demostrar, delante de todos, que se puede crecer en YouTube desde cero.</p>
           <p class="camino">Todavía no he llegado. Por eso lo cuento todo por el camino
@@ -143,7 +144,7 @@
     <!-- [02] mis esenciales -->
     <section class="pagina" id="imprescindibles" aria-labelledby="t02">
       <div class="cabecera"><span class="cabecera__n">[02]</span><span class="cabecera__t" id="t02">mis esenciales</span></div>
-      <p class="mesa-nota">(lo que siempre está en mi mesa)</p>
+      <p class="mesa-nota">(lo que siempre está <mark class="subraya">en mi mesa</mark>)</p>
 
       <div class="mesa">
         <!-- cámara -->
@@ -254,7 +255,7 @@
         <li class="aparece"><b>Londres</b><p>Abro un TikTok de moda por probar y se hace viral.</p></li>
         <li class="aparece"><b>18 años</b><p>Con mi primer portátil monetizo un canal sin cara. Es mi primera prueba real de que esto puede darme ingresos, pero no me siento yo: solo cumplo con el algoritmo.</p></li>
         <li class="aparece"><b>Klauvara</b><p>Me atrevo a dar la cara y a hacer lo que de verdad me llena.</p></li>
-        <li class="aparece diario__hoy"><b>hoy</b><p>Operación 100k. Un vídeo nuevo cada semana, y aquí lo cuento todo.</p></li>
+        <li class="aparece diario__hoy"><b>hoy</b><p>Operación 100k. Un vídeo nuevo cada semana, y <mark class="subraya">aquí lo cuento todo</mark>.</p></li>
       </ol>
 
       <div class="serie aparece"><!-- EPISODIO:INICIO -->
@@ -270,7 +271,7 @@
     <!-- [04] lo que no te cuentan -->
     <section class="pagina" id="videos" aria-labelledby="t04">
       <div class="cabecera"><span class="cabecera__n">[04]</span><span class="cabecera__t" id="t04">lo que no te cuentan</span></div>
-      <p class="entradilla">Vídeos largos para cuando tengas un rato y ganas de pensar.</p>
+      <p class="entradilla">Vídeos largos para cuando tengas un rato y <mark class="subraya">ganas de pensar</mark>.</p>
       <div class="fotos"><!-- VIDEOS:INICIO -->
           <a class="foto aparece" style="--g: -2.5deg" href="https://www.youtube.com/watch?v=me-VSRYuJYA" target="_blank" rel="noopener">
             <span class="celo" aria-hidden="true"></span>
@@ -294,7 +295,7 @@
     <!-- [05] el muro -->
     <section class="pagina" id="muro" aria-labelledby="t05">
       <div class="cabecera"><span class="cabecera__n">[05]</span><span class="cabecera__t" id="t05">el muro</span></div>
-      <p class="entradilla">Si has llegado hasta aquí, déjame una nota.</p>
+      <p class="entradilla">Si has llegado hasta aquí, <mark class="subraya">déjame una nota</mark>.</p>
       <div class="muro" id="muro-notas" aria-live="polite">
         <article class="postit postit--amarillo" style="--g: -4deg"><p>Bienvenido. Deja lo que quieras: una idea de vídeo, una pregunta o solo un hola.</p></article>
         <article class="postit postit--rosa" style="--g: 3.5deg"><p>Lo leo todo y lo tengo en cuenta. Si estás aquí ahora, estuviste desde el principio.</p></article>
@@ -318,29 +319,9 @@
       </form>
     </section>
 
-    <!-- [06] en obras · Fundadores #1 (de noche) -->
-    <section class="pagina pagina--noche" id="en-obras" aria-labelledby="t06">
-      <div class="cabecera"><span class="cabecera__n">[06]</span><span class="cabecera__t">en obras</span></div>
-      <div class="obras aparece">
-        <p class="obras__sello" aria-hidden="true">en obras</p>
-        <h2 id="t06">Algo se está <em>cociendo.</em></h2>
-        <p>Estoy construyendo algo para quien quiera usar YouTube para hacer visible su proyecto.</p>
-
-        <div class="sobre" aria-hidden="true">
-          <span class="sobre__solapa"></span>
-          <span class="sello-cera"><b>k.</b></span>
-          <p class="sobre__para"><img src="fig-laurel.webp" alt="" width="326" height="345" loading="lazy"><span>Fundadores <em>#1</em></span><small>solo para los de la lista</small></p>
-          <span class="sobre__aun">aún no ;)</span>
-        </div>
-
-        <p>Todavía no puedo contar más. Si quieres enterarte antes que nadie, apúntate a la lista.</p>
-        <a class="boton boton--lleno" href="https://forms.gle/wpjkUhy8nPCwjAKq7" target="_blank" rel="noopener">quiero estar en la lista ↗</a>
-      </div>
-    </section>
-
-    <!-- [07] encuéntrame -->
+    <!-- [06] encuéntrame -->
     <section class="pagina" id="encuentrame" aria-labelledby="t07">
-      <div class="cabecera"><span class="cabecera__n">[07]</span><span class="cabecera__t" id="t07">encuéntrame</span></div>
+      <div class="cabecera"><span class="cabecera__n">[06]</span><span class="cabecera__t" id="t07">encuéntrame</span></div>
       <p class="entradilla">Donde estoy casi todos los días:</p>
       <div class="pegatinas">
         <a class="pegatina aparece" style="--g: -4deg" href="https://www.youtube.com/@klauvara" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2Z"/></svg><b>YouTube</b><span>@klauvara</span></a>
@@ -349,7 +330,7 @@
         <a class="pegatina aparece" style="--g: 5deg" href="https://www.linkedin.com/in/claudia-fern%C3%A1ndez-508153402" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 3.4a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3 9h3.2v12H3V9Zm6 0h3v1.7c.5-.9 1.6-2 3.5-2 3.7 0 4.4 2.5 4.4 5.6V21h-3.2v-6.2c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21H9V9Z"/></svg><b>LinkedIn</b><span>Claudia Fernández</span></a>
         <a class="pegatina aparece" style="--g: -3deg" href="https://open.spotify.com/user/31ecfldmkpak6rvknyywj4tezcn4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.4 9.2c3.8-1.1 8.1-.8 11.3 1.1M7 12.5c3.1-.8 6.5-.5 9.2 1M7.7 15.6c2.5-.6 5-.4 7.1.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg><b>Spotify</b><span>mis playlists</span></a>
       </div>
-      <p class="correo">Para colaboraciones, o simplemente para escribirme: <a href="mailto:hola@klauvara.com">hola@klauvara.com</a></p>
+      <p class="correo">Para colaboraciones, o simplemente para <mark class="subraya">escribirme</mark>: <a href="mailto:hola@klauvara.com">hola@klauvara.com</a></p>
     </section>
 
     <!-- cierre -->
