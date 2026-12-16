@@ -613,3 +613,21 @@ body.rebobina .escena::after {
 .postit--fijada p { font-size: 1.12rem; }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) { .muro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .postit--fijada p { font-size: 1.02rem; } }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) { .rebobinar__nota { font-size: 1.38rem; max-width: calc(100vw - 1.6rem); } }
+
+/* v3.3 primera página: se va revelando, como si te hablara */
+.susurro { margin: .5rem 0 0; font: 400 1.75rem/1.05 var(--mano); color: var(--tinta-2); }
+.pag1 .obsesion.s3 { margin-top: 1rem; }
+.pag1 .s4 { margin-top: 1.1rem; color: var(--oro-osc); transform: rotate(-1.5deg); }
+.hoja.vista .s1, .hoja.vista .s2, .hoja.vista .s3, .hoja.vista .s4 { animation: susurra .9s ease both; }
+.pag1 .s1, .pag1 .s2, .pag1 .s3, .pag1 .s4 { opacity: 0; }
+.hoja.vista .s1 { animation-delay: 1.2s; }
+.hoja.vista .s2 { animation-delay: 2.4s; }
+.hoja.vista .s3 { animation-delay: 3.5s; }
+.hoja.vista .s4 { animation-delay: 5s; }
+@keyframes susurra { from { opacity: 0; filter: blur(5px); transform: translateY(6px); } to { opacity: 1; filter: none; } }
+.hoja.vista .s4 { animation-name: susurra4; }
+@keyframes susurra4 { from { opacity: 0; filter: blur(5px); } to { opacity: 1; filter: none; transform: rotate(-1.5deg); } }
+.ilusion { display: block; margin-top: .25rem; font-size: 1.25rem; color: var(--oro-osc); }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) { .susurro { font-size: 1.6rem; } .pag1 .obsesion { font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .pag1 .s1, .pag1 .s2, .pag1 .s3, .pag1 .s4 { opacity: 1; animation: none !important; } }
+.guarda__pasa { display: none; } @media (max-width: 760px), (max-aspect-ratio: 4/5) { .guarda__pasa { display: block; } }

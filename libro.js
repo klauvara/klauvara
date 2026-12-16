@@ -519,22 +519,7 @@
   /* =====================================================
      TODAVÍA NO: el correo va a la misma Google Sheet (origen "todavia-no")
      ===================================================== */
-  const formCorreo = $('#form-correo');
-  if (guardado('klv-avisame')) formCorreo.classList.add('hecho');
-  formCorreo.addEventListener('submit', ev => {
-    ev.preventDefault();
-    const msg = formCorreo.querySelector('.msg');
-    const email = formCorreo.elements.email.value.trim();
-    if (formCorreo.elements.k_trap.value) return;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Revisa tu email.'; formCorreo.elements.email.focus(); return; }
-    if (!formCorreo.elements.acepto.checked) { msg.textContent = 'Marca la casilla para poder avisarte.'; return; }
-    msg.textContent = '';
-    fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ email, acepto: 'si', nombre: '', origen: 'todavia-no' }) }).catch(() => {});
-    guardado('klv-avisame', 'si');
-    formCorreo.classList.add('hecho'); formCorreo.reset();
-    sonar('secreto'); avisar('apuntado. serás de los primeros en saberlo');
-    if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'todavia-no-correo', event: true });
-  });
+  /* (la página «todavía no» con correo se quitó el 17 dic. 2026) */
   [examen, dialogoNota].forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-cerrar]')) { cerrarDialogos(); sonar('clic'); } }));
 
   /* =====================================================
