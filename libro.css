@@ -415,3 +415,115 @@ mark.subraya {
   .examen__caja, .postit--form, .pegando { animation: none; }
 }
 .recorte img, .episodio img, .examen__fig img, .polaroid__cara img { height: auto; }
+
+/* ===================== v3.1: rebobinar, secretos, todavía no ===================== */
+.hoja__n { font-size: 1.1rem; }
+.firma { cursor: pointer; pointer-events: auto; padding: .3rem; margin: -.3rem; }
+.firma.late { animation: latido .35s ease; }
+@keyframes latido { 50% { transform: scale(1.35) rotate(-6deg); color: var(--oro); } }
+.obsesion + .obsesion { margin-top: .7rem; }
+
+/* la vela del margen (secreto 1) */
+.vela-margen { border: 0; padding: 0; background: none; cursor: pointer; aspect-ratio: 136 / 420; height: auto; opacity: 1; }
+.vm__cuerpo { width: 100%; height: auto; filter: brightness(.75) saturate(.85); transition: filter 1.2s ease; }
+.vm__llama {
+  position: absolute; left: calc(24 / 136 * 100%); top: calc(2 / 420 * 100%); width: calc(78 / 136 * 100%); height: auto;
+  transform-origin: 50% 96%; transform: scale(.05); opacity: 0; filter: drop-shadow(0 0 10px rgba(255, 180, 80, .8)); pointer-events: none;
+}
+.vela-margen.encendida .vm__cuerpo { filter: none; }
+.vela-margen.encendida .vm__llama { animation: prende .9s cubic-bezier(.2, .9, .3, 1.2) forwards, titila 2.6s ease-in-out .9s infinite; }
+.vela-margen.encendida::after { content: ""; position: absolute; left: -150%; right: -150%; top: -60%; height: 120%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 196, 120, .35), transparent); pointer-events: none; }
+@keyframes prende { from { transform: scale(.05); opacity: 0; } 60% { opacity: 1; } to { transform: scale(1); opacity: 1; } }
+@keyframes titila { 0%, 100% { transform: scale(1) skewX(0deg); } 22% { transform: scale(1.03, .97) skewX(-2deg); } 48% { transform: scale(.97, 1.04) skewX(1.5deg); } 74% { transform: scale(1.02, .98) skewX(-1deg); } }
+
+/* espiral, laurel y subrayado tocables (secretos 3, 4 y 5) */
+.espiral-margen, .laurel-margen { position: absolute; border: 0; padding: .2rem; background: none; cursor: pointer; color: var(--tinta-2); opacity: .55; transition: opacity .3s ease, transform .3s ease; }
+.espiral-margen { top: 2.3rem; right: 1.6rem; width: 2.6rem; }
+.espiral-margen svg { width: 100%; height: auto; display: block; }
+.espiral-margen.gira svg { animation: girar-atras 1.2s cubic-bezier(.3, .1, .2, 1); }
+.laurel-margen { bottom: 3rem; left: 1.9rem; width: 2.4rem; opacity: .75; transform: rotate(-10deg); }
+.laurel-margen img { width: 100%; height: auto; }
+.espiral-margen:hover, .laurel-margen:hover { opacity: .95; transform: rotate(0) scale(1.08); }
+.hallado.espiral-margen, .hallado.laurel-margen { opacity: .9; }
+mark.toca { cursor: pointer; }
+mark.toca:focus-visible { outline: 2px dashed var(--oro); outline-offset: 2px; }
+.nota-margen { margin: -.4rem 0 .9rem auto !important; max-width: 85%; text-align: right; font: 400 1.5rem/1.05 var(--mano) !important; color: var(--oro-osc); transform: rotate(-2deg); }
+.nota-margen.sale { animation: escribe-nota .6s ease; }
+.nota-margen--espiral { position: absolute; top: 5.2rem; right: 1.3rem; max-width: 55%; background: rgba(241, 232, 218, .92); padding: .2rem .3rem; }
+@keyframes escribe-nota { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+.espejo { font: italic 400 1.35rem/1.35 var(--serif) !important; }
+.todavia-txt { margin: 1rem 0 0; font: 400 1.5rem/1.1 var(--mano); color: var(--tinta-2); }
+
+/* rebobinar */
+.rebobinar {
+  position: fixed; z-index: 40; left: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); width: 3.1rem; height: 3.1rem; padding: .55rem;
+  border: 1px solid rgba(239, 230, 216, .3); border-radius: 50%; cursor: pointer; color: #EFE6D8; background: rgba(18, 14, 12, .65); backdrop-filter: blur(6px);
+  transition: transform .25s ease, background .25s ease;
+}
+.rebobinar[hidden] { display: none; }
+.rebobinar svg { width: 100%; height: 100%; display: block; }
+.rebobinar:hover { background: rgba(40, 30, 24, .8); transform: scale(1.06); }
+.rebobinar.gira svg { animation: girar-atras .9s cubic-bezier(.3, .1, .2, 1); }
+@keyframes girar-atras { to { transform: rotate(-720deg); } }
+.rebobinar__nota {
+  position: fixed; z-index: 40; left: 4.6rem; bottom: calc(1.3rem + env(safe-area-inset-bottom)); max-width: min(17rem, 60vw); margin: 0;
+  font: 400 1.55rem/1.05 var(--mano); color: #F1E8DA; text-shadow: 0 1px 6px rgba(0, 0, 0, .8);
+  opacity: 0; transform: translateX(-.4rem) rotate(-2deg); transition: opacity .5s ease, transform .5s ease; pointer-events: none;
+}
+.rebobinar__nota.ver { opacity: 1; transform: rotate(-2deg); }
+body.rebobina .libro { animation: cinta .9s ease; }
+@keyframes cinta { 30% { filter: sepia(.55) contrast(1.08) blur(.6px) hue-rotate(-8deg); } 100% { filter: none; } }
+body.rebobina .escena::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 30;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 5px), radial-gradient(circle at 50% 50%, transparent 40%, rgba(0, 0, 0, .35));
+  animation: lineas .9s ease forwards;
+}
+@keyframes lineas { 0% { opacity: 0; transform: translateY(0); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-12px); } }
+.entradas li { transition: opacity .25s ease, filter .25s ease, transform .25s ease; }
+.entradas li.atras { opacity: .25; filter: blur(1.5px) sepia(.6); transform: translateX(-6px); }
+
+/* CTA principal */
+.cta { justify-content: center; align-items: flex-start; }
+.cta__txt { margin: 0 0 1.4rem; font: italic 400 clamp(1.6rem, 3.8vh, 2.1rem)/1.25 var(--serif); }
+.cta__btn { display: inline-block; padding: .9rem 1.4rem; border-radius: 99px; background: var(--tinta); color: var(--papel); text-decoration: none; font: 500 .9rem/1 var(--sans); box-shadow: 0 10px 20px -10px rgba(35, 29, 25, .7); transition: transform .2s ease; }
+.cta__btn:hover { transform: translateY(-2px); }
+.cta__sub { margin: .9rem 0 0; font: 400 1.4rem/1 var(--mano); color: var(--tinta-2); }
+.cierre .cta__txt { margin: 1.2rem 0 .9rem; font-size: 1.2rem; }
+.cuenta-secretos, .guarda__cuenta { margin: .8rem 0 0; font: 400 1.3rem/1 var(--mano); color: var(--tinta-2); opacity: .75; }
+.guarda__cuenta { color: #C9A777; }
+.hoja--guarda { flex-direction: column; gap: 1rem; }
+
+/* todavía no: un borrador */
+.borrador p { margin: 0 0 .8rem; font-size: 1rem; line-height: 1.5; }
+.borrador__tacha { font: 400 1.9rem/1 var(--mano) !important; }
+.borrador__tacha .tacha s { color: var(--tinta-2); }
+.garabato { width: 72%; height: 1.4rem; margin: .2rem 0 .7rem; display: block; }
+.garabato--2 { width: 48%; margin-left: 20%; transform: rotate(-2deg); }
+.correo-form { display: flex; flex-direction: column; gap: .55rem; margin-top: .4rem; }
+.correo-form input[type="email"] { border: 0; border-bottom: 1.5px solid rgba(35, 29, 25, .45); background: transparent; padding: .35rem 0; font: 400 1.7rem/1.1 var(--mano); color: var(--tinta); }
+.correo-form input[type="email"]:focus { outline: none; border-bottom-color: var(--tinta); }
+.correo-form .boton { align-self: flex-start; padding: .65rem 1.1rem; border-radius: 99px; border: 1.5px solid var(--tinta); background: transparent; color: var(--tinta); font: 500 .82rem/1 var(--sans); cursor: pointer; }
+.correo-form.hecho > * { display: none; }
+.correo-form.hecho::after { content: "apuntado. serás de los primeros en saberlo."; font: 400 1.6rem/1.1 var(--mano); color: var(--oro-osc); }
+
+/* la ventana de "examinar" y la página escondida */
+.examen__et { margin: 0 0 .6rem; font: 400 1.3rem/1 var(--mano); color: var(--oro-osc); }
+.examen__et:empty { display: none; }
+.examen__ir[aria-disabled="true"] { background: transparent; color: #8A2F1F; border: 1px dashed currentColor; cursor: default; }
+.examen--secreta .examen__caja { background: radial-gradient(ellipse at 50% 0%, #5A1E26, #2A0F13 75%); color: #F3E7DA; }
+.examen--secreta .examen__t { font-size: 1.7rem; }
+.examen--secreta .examen__nota, .examen--secreta .examen__x { color: #E6CBB8; }
+.examen--secreta .examen__et { color: #E2B98A; }
+.examen--secreta .examen__ir { background: #F3E7DA; color: #2A0F13; }
+
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .rebobinar { width: 2.8rem; height: 2.8rem; }
+  .rebobinar__nota { left: 4.2rem; }
+  .laurel-margen { bottom: 3.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vela-margen.encendida .vm__llama { animation: none; transform: none; opacity: 1; }
+  .rebobinar.gira svg, .espiral-margen.gira svg, body.rebobina .libro, body.rebobina .escena::after, .firma.late, .nota-margen.sale { animation: none; }
+}
+.nota-margen--espiral { position: static; max-width: 85%; background: none; padding: 0; margin: .6rem 0 0 auto !important; }
+.rebobinar__nota { color: #F1E8DA; background: rgba(18, 14, 12, .82); padding: .45rem .7rem .35rem; border-radius: 6px; text-shadow: none; }
