@@ -164,7 +164,7 @@
       if (!h.classList.contains('vista')) { h.classList.add('vista'); escribir(h); if (h.classList.contains('op')) llenarBarra(); }
     });
   }
-  const numeradas = todas.filter(h => !h.dataset.soloEscritorio);
+  const numeradas = todas.filter(h => !h.classList.contains('hoja--guarda'));
   numeradas.forEach((h, k) => { const n = h.querySelector('.hoja__n'); if (n) n.textContent = `página ${k + 1} de ${numeradas.length}`; });
   $$('.indice button').forEach(b => { const k = numeradas.findIndex(h => h.dataset.seccion === b.dataset.ir); const n = b.querySelector('b'); if (n && k >= 0) n.textContent = k + 1; });
   function pintar() {
@@ -342,11 +342,11 @@
     $$(`[data-secreto="${id}"]`).forEach(x => x.classList.add('hallado'));
     if (!nuevo) return;
     hallados.push(id); guardado('klv-secretos2', JSON.stringify(hallados)); verCuenta(); sonar('secreto');
-    if (hallados.length === SECRETOS.length) setTimeout(todosLosSecretos, 2200);
+    if (hallados.length === SECRETOS.length) setTimeout(todosLosSecretos, id === 'laurel' ? 200 : 2200);
     else setTimeout(() => avisar(`secreto ${hallados.length}/${SECRETOS.length}`), 300);
   }
   function todosLosSecretos() {
-    mostrar({ et: `secretos ${SECRETOS.length}/${SECRETOS.length}`, titulo: 'vale, ya me conoces demasiado', nota: 'si quieres enterarte antes que nadie de lo que estoy construyendo, déjame tu correo.', boton: 'déjame tu correo', ir: 'todavia' });
+    mostrar({ et: `secretos ${SECRETOS.length}/${SECRETOS.length}`, titulo: 'vale, ya me conoces demasiado', nota: 'mándame una captura de esto por Instagram y hablamos. me hará mucha ilusión.', href: 'https://ig.me/m/klauvara', boton: 'escribirme por Instagram ↗' });
   }
   const enCuaderno = e => !e.target.closest('.vuela') && !e.target.closest('#almacen');
 
@@ -364,7 +364,7 @@
     k.classList.remove('late'); void k.offsetWidth; k.classList.add('late');
     if (toques < 3) return;
     toques = 0; hallar('firma');
-    mostrar({ clase: 'secreta', et: 'página escondida', fig: $('#pagina-escondida').innerHTML, titulo: 'el que lo cambió todo', nota: 'Por qué todas las marcas parecen una secta hoy en día', href: 'https://www.youtube.com/watch?v=me-VSRYuJYA', boton: 'verlo en YouTube ↗' });
+    mostrar({ clase: 'secreta', et: 'página escondida', fig: $('#pagina-escondida').innerHTML, titulo: 'el vídeo que me hizo creer que sí podía', nota: 'el que mejor me ha funcionado: «Por qué todas las marcas parecen una secta hoy en día»', href: 'https://www.youtube.com/watch?v=me-VSRYuJYA', boton: 'verlo en YouTube ↗' });
   });
   // 3. la espiral del margen en operación 100k y 4. el subrayado que se toca: notas al margen
   function notaMargen(id, nota) { const n = $('#' + nota, libro); if (n) { n.hidden = false; n.classList.add('sale'); } hallar(id); }
@@ -380,7 +380,7 @@
     hallar('laurel');
     setTimeout(() => {
       irA('muro');
-      setTimeout(() => { abrirDialogo(dialogoNota); const a = formNota.elements.nota; if (!a.value) { a.value = 'querida Claudia: he llegado hasta aquí porque '; a.dispatchEvent(new Event('input')); } a.focus(); a.setSelectionRange(a.value.length, a.value.length); }, quieto ? 50 : 1000);
+      setTimeout(() => { abrirDialogo(dialogoNota); const a = formNota.elements.nota; if (!a.value) { a.value = 'he encontrado el secreto del laurel. '; a.dispatchEvent(new Event('input')); } a.focus(); a.setSelectionRange(a.value.length, a.value.length); }, quieto ? 50 : 1000);
     }, 500);
   });
 
@@ -390,7 +390,15 @@
      ===================================================== */
   const btnReb = $('#rebobinar'), notaReb = $('#rebobinar-nota');
   let rebobinando = false, mantenido = false, relojMantener = null;
-  function notaRebobinar(t, ms = 4600) { notaReb.textContent = t; notaReb.classList.add('ver'); clearTimeout(notaRebobinar.t); notaRebobinar.t = setTimeout(() => notaReb.classList.remove('ver'), ms); }
+  const colaNotas = []; let notaVisible = false;
+  function notaRebobinar(t, ms = 4800) { colaNotas.push([t, ms]); if (!notaVisible) siguienteNota(); }
+  function siguienteNota() {
+    const n = colaNotas.shift(); if (!n) { notaVisible = false; return; }
+    notaVisible = true;
+    notaReb.innerHTML = n[0].split('\n').map(l => `<span>${l}</span>`).join('');
+    notaReb.classList.remove('ver'); void notaReb.offsetWidth; notaReb.classList.add('ver');
+    setTimeout(() => { notaReb.classList.remove('ver'); setTimeout(siguienteNota, 600); }, n[1]);
+  }
   const esperarLibre = () => new Promise(res => { const t = setInterval(() => { if (!ocupado) { clearInterval(t); res(); } }, 40); });
   const pausa = ms => new Promise(res => setTimeout(res, ms));
   async function rebobinarHistoria(hoja) {
@@ -404,14 +412,14 @@
     sonar('espiral');
     btnReb.classList.remove('gira'); void btnReb.offsetWidth; btnReb.classList.add('gira');
     document.body.classList.add('rebobina');
-    if (!guardado('klv-rebobinado')) { guardado('klv-rebobinado', 'si'); notaRebobinar('en la vida real no hay botón para rebobinar. piensa bien tus decisiones.', 6000); }
+    if (!guardado('klv-rebobinado')) { guardado('klv-rebobinado', 'si'); notaRebobinar('en la vida real no se puede rebobinar.\npiensa bien tus decisiones.', 5200); }
     const diario = visibles(pos).find(h => h && h.classList.contains('diario'));
     if (diario && !quieto) await rebobinarHistoria(diario);
     pasar(-1);
     await esperarLibre();
     setTimeout(() => document.body.classList.remove('rebobina'), 250);
     rebobinando = false;
-    if (pos === 0) { notaRebobinar('ojalá rebobinar fuera así de fácil.', 5000); return; }
+    if (pos === 0) { notaRebobinar('ojalá fuera así de fácil.', 3600); return; }
     if (mantenido) rebobinar();
   }
   btnReb.addEventListener('pointerdown', () => { clearTimeout(relojMantener); relojMantener = setTimeout(() => { mantenido = true; rebobinar(); }, 450); });
@@ -548,7 +556,8 @@
     return a;
   }
   const mias = (() => { try { return JSON.parse(guardado('klv-notas') || '[]'); } catch (e) { return []; } })();
-  mias.slice(0, 2).forEach(n => muro.insertBefore(postit(n, true), muro.firstChild));
+  const trasFijadas = () => muro.querySelector('.postit:not(.postit--fijada)');
+  mias.slice(0, 2).forEach(n => muro.insertBefore(postit(n, true), trasFijadas()));
   fetch(SCRIPT_URL + '?huellas=1').then(r => r.json()).then(lista => {
     if (!Array.isArray(lista)) return;
     lista.slice(0, 3).forEach(n => { if (n && n.nota) muro.insertBefore(postit({ nota: String(n.nota), nombre: String(n.nombre || n.usuario || ''), color: n.color }, false), hueco); });
@@ -568,7 +577,7 @@
     const n = { nota, nombre, color };
     mias.unshift(n); guardado('klv-notas', JSON.stringify(mias.slice(0, 5)));
     const nuevo = postit(n, true); nuevo.classList.add('pegando');
-    muro.insertBefore(nuevo, muro.firstChild);
+    muro.insertBefore(nuevo, trasFijadas());
     // si no cabe, se cae la nota más antigua (no la tuya)
     const todasNotas = $$('.postit:not(.postit--vacio)', muro);
     if (todasNotas.length > 5) todasNotas[todasNotas.length - 1].remove();

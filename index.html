@@ -101,9 +101,16 @@
 
   <!-- las páginas: el script las coloca en el cuaderno -->
   <div id="almacen" hidden>
-    <section class="hoja hoja--guarda" data-seccion="inicio" data-solo-escritorio="1" aria-label="Interior de la tapa">
-      <img class="guarda__laurel" src="fig-laurel.webp" alt="" width="326" height="345">
-      <span class="guarda__k" aria-hidden="true">k.</span>
+    <section class="hoja hoja--guarda guarda--inicio" data-seccion="inicio" aria-label="Interior de la tapa: aviso de secretos">
+      <div class="etiqueta">
+        <span class="etiqueta__celo" aria-hidden="true"></span>
+        <p class="etiqueta__de">este cuaderno es de</p>
+        <p class="etiqueta__nombre">Claudia</p>
+        <p class="etiqueta__aviso">hay <b>5 secretos</b> escondidos en estas páginas.</p>
+        <p class="etiqueta__reto">si los encuentras todos, mándame una captura por Instagram y hablamos.</p>
+        <p class="etiqueta__cuenta" data-cuenta></p>
+      </div>
+      <p class="guarda__pasa" aria-hidden="true">pasa la página →</p>
     </section>
 
     <section class="hoja pag1" data-seccion="inicio" aria-label="Primera página">
@@ -146,7 +153,7 @@
 
     <section class="hoja quien" data-seccion="quien-soy" aria-label="Quién soy">
       <p class="espejo">Si <mark class="subraya toca" data-secreto="subrayado" tabindex="0" role="button" aria-label="piensas demasiado (nota escondida)">piensas demasiado</mark>, tienes ambición y aún buscas tu camino, este es tu sitio.</p>
-      <p class="nota-margen" id="nota-subrayado" hidden>pensar demasiado no es un defecto. es la razón de que exista este cuaderno.</p>
+      <div class="postit postit--amarillo postit-secreto" id="nota-subrayado" hidden><p>pensar demasiado no es un defecto. es la razón de que exista este cuaderno.</p></div>
       <p>Lo que muchos pensamos y casi nadie dice en voz alta.</p>
       <p class="plan">Mi <span class="tacha"><s>sueño</s><span class="corrige" aria-hidden="true">plan</span><span class="sr">plan</span></span>: construir el canal de emprendimiento femenino más grande en español.</p>
       <span class="hoja__n"></span><span class="hoja__k firma" aria-hidden="true">k.</span>
@@ -166,7 +173,7 @@
         </svg>
         <span class="op__marca" style="left:10%">10k</span><span class="op__marca" style="left:25%">25k</span><span class="op__marca" style="left:50%">50k</span>
       </div>
-      <p class="op__pct"><span id="op-pct" data-pct="6.550">6,5 %</span> · actualizado el <span id="op-fecha">16 de diciembre de 2026</span></p>
+      <p class="op__pct"><span id="op-pct" data-pct="6.550">6,5 %</span> · actualizado el <span id="op-fecha">17 de diciembre de 2026</span></p>
       <!-- OP100K:FIN -->
       <!-- EPISODIO:INICIO -->
       <button class="episodio" type="button" data-examinar data-titulo="Cómo voy a MONETIZAR este canal (y cómo puedes hacerlo tú)" data-nota="Último episodio de la serie Operación 100k" data-href="https://www.youtube.com/watch?v=S8XWksu7p4I" data-boton="verlo en YouTube ↗" aria-label="Examinar el último episodio">
@@ -309,8 +316,8 @@
       <p class="hoja__marca"><b>[05]</b> el muro</p>
       <p class="intro">Si has llegado hasta aquí, <mark class="subraya">déjame una nota</mark>.</p>
       <div class="muro" id="muro-notas">
-        <article class="postit postit--amarillo" style="--g:-4deg"><p>Bienvenido. Deja lo que quieras: una idea de vídeo, una pregunta o solo un hola.</p></article>
-        <article class="postit postit--rosa" style="--g:3.5deg"><p>Lo leo todo y lo tengo en cuenta. Si estás aquí ahora, estuviste desde el principio.</p></article>
+        <article class="postit postit--amarillo postit--fijada" style="--g:-4deg"><span class="chincheta" aria-hidden="true"></span><p>Bienvenido. Deja lo que quieras: una idea de vídeo, una pregunta o solo un hola.</p><footer class="fijada">Claudia · fijada</footer></article>
+        <article class="postit postit--rosa postit--fijada" style="--g:3.5deg"><span class="chincheta" aria-hidden="true"></span><p>Lo leo todo y lo tengo en cuenta. Deja tu huella para que sepa que estuviste desde el principio.</p><footer class="fijada">Claudia · fijada</footer></article>
         <button class="postit postit--vacio" id="abrir-nota" type="button" style="--g:-1.5deg"><span>+ pega la tuya</span></button>
       </div>
       <span class="hoja__n"></span><span class="hoja__k firma" aria-hidden="true">k.</span>
