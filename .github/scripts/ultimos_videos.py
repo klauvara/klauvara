@@ -1,9 +1,9 @@
 """
 Mantiene al día el cuaderno de klauvara.com sin que nadie toque nada:
 
-  1. [03] operación 100k: lee los suscriptores del canal y rehace la barra
+  1. [02] operación 100k: lee los suscriptores del canal y rehace la barra
      (bloque <!-- OP100K:INICIO --> ... <!-- OP100K:FIN -->).
-  2. [03] último episodio de la lista "Operación 100k"
+  2. [02] último episodio de la lista "Operación 100k"
      (bloque <!-- EPISODIO:INICIO --> ... <!-- EPISODIO:FIN -->).
   3. [04] los vídeos de la lista "Lo Que No Te Cuentan | Klauvara"
      (bloque <!-- VIDEOS:INICIO --> ... <!-- VIDEOS:FIN -->).
@@ -99,36 +99,45 @@ def bloque_op100k(n, hoy):
     pct_txt = f'{pct:.1f}'.replace('.', ',')
     fecha = f'{hoy.day} de {MESES[hoy.month - 1]} de {hoy.year}'
     return (
-        f'\n          <p class="op__cifra"><b>{miles(n)}</b> <span>/ {miles(META)}</span> <em>{pct_txt} %</em></p>'
-        f'\n          <div class="op__barra" role="img" aria-label="{miles(n)} de {miles(META)} suscriptores ({pct_txt} %)" style="--v: {pct:.2f}%">'
-        f'\n            <span class="op__relleno"></span>'
-        f'\n            <span class="op__marca" style="--m: 10%">10k</span><span class="op__marca" style="--m: 25%">25k</span><span class="op__marca" style="--m: 50%">50k</span>'
-        f'\n          </div>'
-        f'\n          <p class="op__fecha">actualizado el {fecha}</p>\n          ')
+        f'\n      <p class="op__cifra"><span id="op-subs">{miles(n)}</span> <small>/ {miles(META)}</small></p>'
+        f'\n      <div class="op__barra" role="img" aria-label="{miles(n)} de {miles(META)} suscriptores">'
+        f'\n        <svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">'
+        f'\n          <defs><pattern id="rayas" width="7" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><path d="M3 0v40" stroke="#B08A5B" stroke-width="3.2" stroke-linecap="round"/></pattern>'
+        f'\n          <clipPath id="relleno"><rect id="op-relleno" x="4" y="4" width="0" height="32"/></clipPath></defs>'
+        f'\n          <rect x="4" y="4" width="292" height="32" fill="url(#rayas)" clip-path="url(#relleno)"/>'
+        f'\n          <path d="M3 5c80-2 200 1 294-1 1 10-1 22 1 32-90 2-200-1-295 1-1-11 1-21 0-32z" fill="none" stroke="#231D19" stroke-width="1.8" stroke-linejoin="round" filter="url(#lapiz)"/>'
+        f'\n          <path d="M33 30v8M76 30v8M149 30v8" stroke="#231D19" stroke-width="1.4"/>'
+        f'\n        </svg>'
+        f'\n        <span class="op__marca" style="left:10%">10k</span><span class="op__marca" style="left:25%">25k</span><span class="op__marca" style="left:50%">50k</span>'
+        f'\n      </div>'
+        f'\n      <p class="op__pct"><span id="op-pct" data-pct="{pct:.3f}">{pct_txt} %</span> · actualizado el <span id="op-fecha">{fecha}</span></p>'
+        f'\n      ')
 
 
 def bloque_episodio(v):
     vid, titulo, _ = v
     t = html.escape(titulo)
     return (
-        f'\n          <a class="episodio" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">'
-        f'\n            <span class="episodio__img"><img src="{miniatura(vid)}" alt="" loading="lazy" decoding="async" width="960" height="540"></span>'
-        f'\n            <span class="episodio__txt"><small>último episodio</small>{t}</span>'
-        f'\n          </a>\n          ')
+        f'\n      <button class="episodio" type="button" data-examinar data-titulo="{t}" data-nota="Último episodio de la serie Operación 100k" data-href="https://www.youtube.com/watch?v={vid}" data-boton="verlo en YouTube ↗" aria-label="Examinar el último episodio">'
+        f'\n        <span class="episodio__et">último episodio</span>'
+        f'\n        <span data-ex-fig><img id="op-ep-img" src="{miniatura(vid)}" alt="" width="480" height="270" loading="lazy"></span>'
+        f'\n        <span class="episodio__t" id="op-ep-t">{t}</span>'
+        f'\n      </button>'
+        f'\n      ')
 
 
 def bloque_ensayos(videos):
-    giros = ['-2.5deg', '1.8deg', '-1.2deg', '2.6deg', '-1.8deg', '1.2deg']
+    giros = ['-2deg', '1.8deg', '-1deg']
     out = []
     for i, (vid, titulo, _) in enumerate(videos):
         t = html.escape(titulo)
         out.append(
-            f'          <a class="foto aparece" style="--g: {giros[i % len(giros)]}" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">\n'
-            f'            <span class="celo" aria-hidden="true"></span>\n'
-            f'            <img src="{miniatura(vid)}" alt="" loading="lazy" decoding="async" width="960" height="540">\n'
-            f'            <span class="foto__titulo">{t}</span>\n'
-            f'          </a>\n')
-    return '\n' + ''.join(out) + '          '
+            f'        <button class="recorte" type="button" style="--g:{giros[i % len(giros)]}" data-examinar data-titulo="{t}" data-nota="Vídeo-ensayo · Lo que no te cuentan" data-href="https://www.youtube.com/watch?v={vid}" data-boton="verlo en YouTube ↗" aria-label="Examinar el vídeo: {t}">\n'
+            f'          <span class="recorte__celo" aria-hidden="true"></span>\n'
+            f'          <span data-ex-fig><img src="{miniatura(vid)}" alt="" width="480" height="270" loading="lazy"></span>\n'
+            f'          <span class="recorte__t">{t}</span>\n'
+            f'        </button>\n')
+    return '\n' + ''.join(out)
 
 
 def poner(texto, marca, contenido):
