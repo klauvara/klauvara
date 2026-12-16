@@ -419,57 +419,71 @@ p { margin: 0 0 1rem; }
 .msg:empty { display: none; }
 .postit--form .boton { align-self: flex-start; }
 
-/* ---------- [06] en obras ---------- */
-.obras {
-  position: relative; background: #FBF7F0; padding: 2.6rem 1.4rem 1.6rem; margin-top: .6rem;
-  box-shadow: 0 1px 1px rgba(35, 29, 25, .08), 0 12px 24px -12px rgba(35, 29, 25, .45);
-  transform: rotate(-.7deg);
+/* ---------- [06] en obras: de noche, a la luz de la vela ---------- */
+html { overflow-x: clip; }
+.pagina--noche { isolation: isolate; color: #EFE6D8; padding-top: 3.2rem; padding-bottom: 3.6rem; margin-top: 1.6rem; }
+.pagina--noche::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 58%, rgba(255, 176, 92, .16), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(110, 34, 48, .35), transparent 75%),
+    #1A1214;
+  box-shadow: inset 0 18px 24px -18px rgba(0, 0, 0, .6), inset 0 -18px 24px -18px rgba(0, 0, 0, .6);
 }
-.obras .celo--a { top: 4px; left: -26px; transform: rotate(-38deg); }
-.obras .celo--b { bottom: 6px; right: -26px; transform: rotate(-38deg); }
-.obras__cartel {
-  position: absolute; top: -1.1rem; left: 50%; transform: translateX(-50%) rotate(2deg);
-  padding: .35rem .9rem; background: repeating-linear-gradient(-45deg, #E9C46A 0 12px, #231D19 12px 24px);
-  box-shadow: 0 4px 8px -4px rgba(35, 29, 25, .5);
+.pagina--noche::after { color: rgba(239, 230, 216, .4); }
+.pagina--noche .cabecera__n { color: #C9A777; }
+.pagina--noche .cabecera__t { color: rgba(239, 230, 216, .7); }
+.obras { text-align: center; }
+.obras__sello {
+  display: inline-block; margin: 0 0 1.2rem; padding: .35rem .9rem .3rem 1.1rem;
+  border: 1.5px solid #C9A777; border-radius: 3px; color: #C9A777; transform: rotate(-4deg);
+  font: 700 .74rem/1 var(--sans); letter-spacing: .32em; text-transform: uppercase; opacity: .9;
+  box-shadow: inset 0 0 0 3px #1A1214, inset 0 0 0 4px rgba(201, 167, 119, .5);
 }
-.obras__cartel span { display: block; background: #E9C46A; color: #231D19; font: 800 .8rem/1 var(--sans); letter-spacing: .26em; padding: .35rem .6rem .3rem .85rem; }
-.obras h2 { font-size: clamp(1.9rem, 7.5vw, 2.6rem); }
-.obras p { max-width: 30rem; }
-.obras .boton { margin-top: .6rem; }
+.obras h2 { margin: 0 0 .8rem; font: 400 clamp(2.4rem, 10vw, 3.6rem)/1.02 var(--serif); color: #F6EFE4; }
+.obras h2 em { color: #D9B98A; }
+.obras p { max-width: 28rem; margin-inline: auto; color: rgba(239, 230, 216, .88); font-size: 1.05rem; line-height: 1.6; }
+.obras .boton { margin-top: .8rem; }
+.pagina--noche .boton--lleno { background: #EFE6D8; color: #1A1214; border-color: #EFE6D8; }
+.pagina--noche .boton--lleno:hover { background: #fff; }
 
-/* Fundadores #1: lo que quieres ver y todavía no puedes */
-.obras__susurro { font: 400 1.7rem/1 var(--mano); color: var(--tinta-2); margin: .2rem 0 .6rem; }
-.obras h2 { display: flex; align-items: center; gap: .4rem; font-size: clamp(2.4rem, 10vw, 3.4rem); padding-right: 0; }
-.obras h2 .obras__laurel { position: static; width: 2.9rem; transform: rotate(-6deg); flex: none; }
-.plan-secreto {
-  position: relative; margin: 1.4rem 0 1.5rem; padding: 1.1rem 1.2rem 1.3rem; max-width: 26rem;
-  background: repeating-linear-gradient(180deg, transparent 0 25px, rgba(35, 29, 25, .08) 25px 26px), #F6EEDF;
-  border-left: 2px solid var(--margen); transform: rotate(1.2deg);
-  box-shadow: inset 0 0 0 1px rgba(35, 29, 25, .06), 0 8px 16px -10px rgba(35, 29, 25, .4);
-  overflow: hidden; cursor: not-allowed;
+/* el sobre cerrado: se ve que hay algo dentro, pero no se abre */
+.sobre {
+  position: relative; width: min(100%, 22rem); aspect-ratio: 16 / 10.5; margin: 2rem auto 1.8rem;
+  background: linear-gradient(160deg, #F3E9D8, #E6D7BF); border-radius: 4px; transform: rotate(-2deg);
+  box-shadow: 0 20px 40px -14px rgba(0, 0, 0, .75), 0 0 60px -10px rgba(255, 176, 92, .25);
+  cursor: not-allowed; transition: transform .4s ease;
 }
-.plan-secreto__t { margin: 0 0 .6rem; font: 400 1.8rem/1 var(--mano); }
-.borron {
-  display: block; height: .85rem; width: var(--w); margin: .55rem 0; border-radius: 99px;
-  background: linear-gradient(90deg, var(--tinta) 0 12%, transparent 12% 15%, var(--tinta) 15% 47%, transparent 47% 50%, var(--tinta) 50% 100%);
-  opacity: .5; filter: blur(5px);
+.sobre::before, .sobre::after { content: ""; position: absolute; inset: 0; border-radius: 4px; }
+.sobre::before { background: linear-gradient(to top right, transparent 49.6%, rgba(35, 29, 25, .1) 50%, transparent 50.6%), linear-gradient(to top left, transparent 49.6%, rgba(35, 29, 25, .1) 50%, transparent 50.6%); }
+.sobre__solapa {
+  position: absolute; left: 0; right: 0; top: 0; height: 58%; z-index: 1;
+  background: linear-gradient(180deg, #EADCC4, #DCCAAE); clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 2px 2px rgba(35, 29, 25, .25));
 }
-.sello-cera {
-  position: absolute; right: 1rem; top: 50%; width: 4.6rem; height: 4.6rem; margin-top: -2.3rem;
+.sobre .sello-cera {
+  position: absolute; left: 50%; top: 58%; z-index: 2; width: 4.2rem; height: 4.2rem; margin: -2.1rem 0 0 -2.1rem;
   display: grid; place-items: center; border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%;
-  background: radial-gradient(circle at 35% 30%, #4A3F37, #231D19 70%);
-  box-shadow: 0 0 0 4px rgba(35, 29, 25, .82), 0 6px 10px rgba(35, 29, 25, .45), inset 0 -4px 8px rgba(0, 0, 0, .4);
+  background: radial-gradient(circle at 35% 30%, #8C3340, #5A1A25 65%, #3E1018);
+  box-shadow: 0 0 0 4px rgba(90, 26, 37, .85), 0 6px 10px rgba(0, 0, 0, .45), inset 0 -4px 8px rgba(0, 0, 0, .35);
   transform: rotate(-12deg);
 }
-.sello-cera b { font: italic 600 1.9rem/1 var(--serif); color: var(--oro); text-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
-.plan-secreto__aun {
-  position: absolute; left: 50%; bottom: .6rem; transform: translateX(-50%) rotate(-3deg);
-  font: 400 1.7rem/1 var(--mano); color: var(--oro-osc); opacity: 0; transition: opacity .3s ease;
+.sobre .sello-cera b { font: italic 600 1.8rem/1 var(--serif); color: #E7C996; text-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
+.sobre__para {
+  position: absolute; left: 0; right: 0; bottom: 8%; z-index: 1; margin: 0 !important; color: var(--tinta) !important;
+  display: flex; flex-direction: column; align-items: center; gap: .1rem;
 }
-.plan-secreto:hover .plan-secreto__aun, .plan-secreto:active .plan-secreto__aun { opacity: 1; }
-.plan-secreto:hover .sello-cera { animation: sacude .45s ease; }
-@keyframes sacude { 25% { transform: rotate(-18deg); } 50% { transform: rotate(-6deg); } 75% { transform: rotate(-15deg); } }
-.obras strong { font-weight: 600; }
+.sobre__para img { width: 2rem; height: auto; margin-bottom: .1rem; }
+.sobre__para span { font: 400 1.4rem/1 var(--serif); }
+.sobre__para small { font: 400 1.45rem/1 var(--mano); color: var(--tinta-2); }
+.sobre__aun {
+  position: absolute; right: -.6rem; top: -1.2rem; z-index: 3; transform: rotate(8deg);
+  font: 400 1.9rem/1 var(--mano); color: #E7C996; opacity: 0; transition: opacity .3s ease;
+}
+.sobre:hover, .sobre:active { animation: tiembla .5s ease; }
+.sobre:hover .sobre__aun, .sobre:active .sobre__aun { opacity: 1; }
+@keyframes tiembla { 20% { transform: rotate(-4deg) translateY(-2px); } 45% { transform: rotate(0deg); } 70% { transform: rotate(-3deg); } 100% { transform: rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) { .sobre:hover, .sobre:active { animation: none; } }
 
 /* ---------- [07] encuéntrame ---------- */
 .pegatinas { display: flex; flex-wrap: wrap; gap: .9rem; margin: 0 0 1.6rem; }
@@ -571,3 +585,9 @@ p { margin: 0 0 1rem; }
 .legal .perdida__n { margin: 0; font: italic 400 clamp(5rem, 26vw, 8rem)/.9 var(--serif); color: var(--oro-osc); }
 .perdida h1 { margin-top: .6rem; }
 .legal .perdida__nota { font: 400 1.8rem/1.1 var(--mano); color: var(--tinta-2); margin: .4rem 0 1.6rem; }
+
+/* entrada: susurro, nota de bienvenida y porqués de los esenciales */
+.entrada .shh { margin: 0 0 .5rem; font: 400 1.7rem/1 var(--mano); color: rgba(239, 230, 216, .6); }
+.comodo { margin: 0 0 1.2rem; font: 400 1.9rem/1.05 var(--mano); color: var(--tinta-2); transform: rotate(-1.5deg); }
+.objeto__por { max-width: 15rem; font: 400 .82rem/1.45 var(--sans); color: var(--tinta-2); text-align: center; margin-top: .1rem; }
+.pegatina:nth-child(5) svg { color: #1DB954; }
