@@ -199,13 +199,15 @@
     v.append(f, d); libro.appendChild(v);
     return { v, sf, sd };
   }
+  let pillado = false; // «Sabía que la pasarías»: una vez por visita
   function pasar(dir) {
     if (!abierto || ocupado) return;
+    if (aviso.classList.contains('ver') && aviso.textContent === 'Sabía que la pasarías.') aviso.classList.remove('ver');
     const dest = pos + dir;
     if (dest < 0 || dest >= total()) return;
     // el juego de la primera página: si la pasas, te pillo
     if (dir > 0 && visibles(pos).some(h => h && h.classList.contains('pag1'))) {
-      if (!guardado('klv-pillado')) { guardado('klv-pillado', 'si'); setTimeout(() => avisar('Sabía que la pasarías.', 2600), quieto ? 100 : 900); }
+      if (!pillado) { pillado = true; setTimeout(() => { if (pos > 0 || movil()) avisar('Sabía que la pasarías.', 2600); }, quieto ? 100 : 900); }
     }
     sonar('pagina');
     if (quieto) { pos = dest; pintar(); return; }
