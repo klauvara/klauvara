@@ -204,9 +204,7 @@
     if (dest < 0 || dest >= total()) return;
     // el juego de la primera página: si la pasas, te pillo
     if (dir > 0 && visibles(pos).some(h => h && h.classList.contains('pag1'))) {
-      const pillado = guardado('klv-pillado') ? 'Otra vez tú. Ya sabía yo…' : 'Sabía que la pasarías.';
-      guardado('klv-pillado', 'si');
-      setTimeout(() => avisar(pillado), quieto ? 100 : 900);
+      if (!guardado('klv-pillado')) { guardado('klv-pillado', 'si'); setTimeout(() => avisar('Sabía que la pasarías.', 2600), quieto ? 100 : 900); }
     }
     sonar('pagina');
     if (quieto) { pos = dest; pintar(); return; }
@@ -222,8 +220,8 @@
           { transform: 'rotateY(0)', filter: 'brightness(1)' },
           { transform: 'rotateY(-60deg)', filter: 'brightness(.9)', offset: .5 },
           { transform: 'rotateY(-100deg)', filter: 'brightness(.75)', opacity: .2 }
-        ], { duration: dur, easing });
-        an.onfinish = () => { pos = dest; ocupado = false; pintar(); };
+        ], { duration: dur, easing, fill: 'forwards' });
+        an.onfinish = () => { pos = dest; ocupado = false; pintar(); an.cancel(); };
       } else {
         nueva.hidden = false; nueva.classList.add('der'); nueva.style.zIndex = 3; nueva.style.transformOrigin = 'left center'; der.appendChild(nueva);
         actual.style.zIndex = 1;
@@ -231,8 +229,8 @@
           { transform: 'rotateY(-100deg)', filter: 'brightness(.75)', opacity: .2 },
           { transform: 'rotateY(-40deg)', filter: 'brightness(.9)', offset: .5 },
           { transform: 'rotateY(0)', filter: 'brightness(1)', opacity: 1 }
-        ], { duration: dur, easing });
-        an.onfinish = () => { pos = dest; ocupado = false; pintar(); };
+        ], { duration: dur, easing, fill: 'forwards' });
+        an.onfinish = () => { pos = dest; ocupado = false; pintar(); an.cancel(); };
       }
       return;
     }
@@ -337,62 +335,140 @@
   });
 
   /* =====================================================
-     SECRETOS: 5 easter eggs. Cada uno enseña algo de verdad.
+     SECRETOS: 5 secretos, 5 letras (H A Z L O).
+     Para cambiar o añadir uno, toca solo SECRETOS_CFG: el orden es la posición de la letra.
      ===================================================== */
-  const SECRETOS = ['vela', 'firma', 'espiral', 'subrayado', 'laurel'];
-  let hallados = []; try { hallados = JSON.parse(guardado('klv-secretos2') || '[]').filter(x => SECRETOS.includes(x)); } catch (e) {}
+  const fig = (src, alt, cap = '', cls = '') => `<figure class="sec-fig ${cls}"><img src="${src}" alt="${alt}">${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+  const SECRETOS_CFG = [
+    { id: 'vela', letra: 'H', donde: 'la vela',
+      pistas: ['algunas cosas solo se ven con luz.', 'enciende la vela de la primera página.'],
+      contenido: el => ({ et: 'secreto · la vela', fig: fig('secreto-playlist.webp', 'Portada de la playlist «enciende la vela»', 'mi playlist · 33 canciones', 'sec-fig--disco'), titulo: 'enciende la vela', nota: 'Cuando no me sale nada, me pongo música. Literalmente. Esta es la playlist que suena en esos días. Se llama igual que este secreto.', href: el.dataset.href || '', boton: 'escucharla en Spotify ↗' }) },
+    { id: 'espiral', letra: 'A', donde: 'la espiral',
+      pistas: ['cada decisión cambia la historia.', 'busca una espiral en el margen de «el camino».'],
+      contenido: () => ({ et: 'secreto · la espiral', fig: fig('historia-mirada.webp', 'Claudia mirando por la ventana', 'piloto automático', 'sec-fig--polaroid'), titulo: 'verano de 2024', nota: 'Verano de 2024. Mi vida iba en piloto automático. Me acordé de lo que quería de pequeña y me pregunté: ¿cuándo dejé de quererlo? Ese verano empecé. Cada decisión tiene consecuencias.' }) },
+    { id: 'manzana', letra: 'Z', donde: 'la manzana',
+      pistas: ['no todo lo que brilla por fuera es lo que importa.', 'hay una manzana mordida en «lo que no te cuentan».'],
+      contenido: () => ({ et: 'secreto · te recomiendo una peli', fig: fig('secreto-shrek.webp', 'Tres escenas de la película Shrek', '', 'sec-fig--collage'), titulo: 'Shrek. Sí, Shrek.', nota: 'Te voy a recomendar una película, y no es la típica. Antes de que te rías de mí: es más profunda de lo que parece. Todo te vende un molde: sé así, compra esto, encaja. Shrek no gana por volverse presentable: gana por seguir siendo un ogro y encontrar a quien le quiere así. Lo raro no es el problema. Lo que atrapa no es el envoltorio, es lo que hay debajo.', ir: 'muro', boton: 'déjame tu recomendación en el muro →' }) },
+    { id: 'laurel', letra: 'L', donde: 'el laurel',
+      pistas: ['la victoria todavía no se puede leer.', 'busca un laurel entre mis cosas, en «mis esenciales».'],
+      contenido: () => ({ et: 'secreto · una carta', fig: cartaHTML(), titulo: '', nota: '' }) },
+    { id: 'firma', letra: 'O', donde: 'la firma',
+      pistas: ['quien llega al final, firma.', 'mantén pulsada la «k.» de la última página.'],
+      contenido: () => ({ et: 'página escondida', fig: $('#pagina-escondida').innerHTML, titulo: 'a la Claudia que empezaba', nota: 'No pares. Aunque creas que te estás equivocando o que no es real: lo es, y puedes hacerlo. Da igual quién o cuántos te digan que no.' }) },
+  ];
+  // [RELLENAR: carta para cuando llegue a 100k]
+  const CARTA_100K = '[RELLENAR: carta para cuando llegue a 100k]';
+  const SECRETOS = SECRETOS_CFG.map(x => x.id);
+  const CLAVE_SECRETOS = 'klv-secretos3', CLAVE_PISTAS = 'klv-pistas3';
+  const leer = k => { try { return JSON.parse(guardado(k) || '[]'); } catch (e) { return []; } };
+  let hallados = leer(CLAVE_SECRETOS).filter(x => SECRETOS.includes(x));
+  let pistasClaras = leer(CLAVE_PISTAS).filter(x => SECRETOS.includes(x));
+  const palabra = () => SECRETOS_CFG.map(x => hallados.includes(x.id) ? x.letra : '_').join(' ');
   function verCuenta() {
-    $$('[data-cuenta]').forEach(x => x.textContent = `secretos: ${hallados.length}/${SECRETOS.length}`);
-    $$('[data-cuenta-corta]').forEach(x => x.textContent = `${hallados.length}/${SECRETOS.length}`);
+    $$('[data-cuenta]').forEach(x => x.textContent = `secretos ${hallados.length}/${SECRETOS.length} · ${palabra()}`);
+    $$('[data-cuenta-corta]').forEach(x => x.textContent = palabra());
+    $$('.color-dorado').forEach(x => x.hidden = hallados.length < SECRETOS.length);
   }
   verCuenta();
   hallados.forEach(id => $$(`[data-secreto="${id}"]`).forEach(x => x.classList.add('hallado')));
   function hallar(id) {
-    const nuevo = !hallados.includes(id);
     $$(`[data-secreto="${id}"]`).forEach(x => x.classList.add('hallado'));
-    if (!nuevo) return;
-    hallados.push(id); guardado('klv-secretos2', JSON.stringify(hallados)); verCuenta(); sonar('secreto');
+    if (hallados.includes(id)) return false;
+    hallados.push(id); guardado(CLAVE_SECRETOS, JSON.stringify(hallados)); verCuenta(); sonar('secreto');
     if (hallados.length === SECRETOS.length) {
       // el mensaje final espera a que cierres lo que esté abierto
       const t = setInterval(() => { if (examen.hidden && dialogoNota.hidden && !ocupado) { clearInterval(t); todosLosSecretos(); } }, 600);
     }
-    else setTimeout(() => avisar(`secreto ${hallados.length}/${SECRETOS.length}`), 300);
+    return true;
+  }
+  function abrirSecreto(id, el) {
+    const k = SECRETOS.indexOf(id), cfg = SECRETOS_CFG[k];
+    const nuevo = hallar(id);
+    mostrar({ clase: 'secreta', letra: `${cfg.letra}`, letraPos: `letra ${k + 1} de ${SECRETOS.length}`, ...cfg.contenido(el || {}) });
+    if (nuevo && hallados.length < SECRETOS.length) setTimeout(() => avisar(`${palabra()}`), 400);
   }
   function todosLosSecretos() {
-    mostrar({ et: `secretos ${SECRETOS.length}/${SECRETOS.length}`, titulo: 'vale, ya me conoces demasiado', nota: 'mándame una captura de esto por Instagram y hablamos. me hará mucha ilusión.', href: 'https://ig.me/m/klauvara', boton: 'escribirme por Instagram ↗' });
+    mostrar({ clase: 'secreta final', et: `${SECRETOS.length}/${SECRETOS.length}`, titulo: SECRETOS_CFG.map(x => x.letra).join('') + '.', nota: 'ya me conoces demasiado.\nmándame esta palabra por Instagram y hablamos.', href: 'https://ig.me/m/klauvara', boton: 'escribirme por Instagram ↗' });
   }
   const enCuaderno = e => !e.target.closest('.vuela') && !e.target.closest('#almacen');
 
-  // 1. la vela: se enciende y enseña mi playlist "burdeos"
+  // 1 · la vela: la llama prende y una luz cálida se extiende por la página
   document.addEventListener('click', e => {
     const v = e.target.closest('.vela-margen'); if (!v || !enCuaderno(e)) return;
-    v.classList.add('encendida'); hallar('vela');
-    setTimeout(() => mostrar({ clase: 'secreta', et: 'secreto · la vela', fig: '<figure class="sec-fig sec-fig--disco"><img src="secreto-playlist.webp" alt="Portada de la playlist «enciende la vela»"><figcaption>mi playlist · 33 canciones</figcaption></figure>', titulo: 'enciende la vela', nota: 'Cuando no me sale nada, me pongo música. Literalmente. Esta es la playlist que suena en esos días. Se llama igual que este secreto.', href: v.dataset.href || '', boton: v.dataset.href ? 'escucharla en Spotify ↗' : '[RELLENAR enlace de la playlist]' }), quieto ? 0 : 900);
+    v.classList.add('encendida');
+    const hoja = v.closest('.hoja');
+    if (hoja && !quieto) {
+      const r = v.getBoundingClientRect(), h = hoja.getBoundingClientRect();
+      const luz = document.createElement('i'); luz.className = 'luz-vela'; luz.setAttribute('aria-hidden', 'true');
+      luz.style.setProperty('--x', (r.left + r.width / 2 - h.left) + 'px'); luz.style.setProperty('--y', (r.top + r.height * .15 - h.top) + 'px');
+      hoja.appendChild(luz); setTimeout(() => luz.remove(), 3200);
+    }
+    setTimeout(() => abrirSecreto('vela', v), quieto ? 0 : 1500);
   });
-  // 2. mi firma "k." pulsada 3 veces: una página escondida
-  let toques = 0, ultimoToque = 0;
+  // 2 · la espiral del margen de «el camino»
   document.addEventListener('click', e => {
-    const k = e.target.closest('.firma'); if (!k || !enCuaderno(e)) return;
-    const ahora = Date.now(); toques = ahora - ultimoToque < 900 ? toques + 1 : 1; ultimoToque = ahora;
-    k.classList.remove('late'); void k.offsetWidth; k.classList.add('late');
-    if (toques < 3) return;
-    toques = 0; hallar('firma');
-    mostrar({ clase: 'secreta', et: 'página escondida', fig: $('#pagina-escondida').innerHTML, titulo: 'a la Claudia que empezaba', nota: 'No pares. Aunque creas que te estás equivocando o que no es real: lo es, y puedes hacerlo. Da igual quién o cuántos te digan que no.' });
+    const sp = e.target.closest('.espiral-margen'); if (!sp || !enCuaderno(e)) return;
+    sp.classList.remove('gira'); void sp.offsetWidth; sp.classList.add('gira');
+    setTimeout(() => abrirSecreto('espiral', sp), quieto ? 0 : 700);
   });
-  // 3. la espiral del margen en operación 100k y 4. el subrayado que se toca: notas al margen
-  function notaMargen(id, nota) { const n = $('#' + nota, libro); if (n) { n.hidden = false; n.classList.add('sale'); } hallar(id); }
+  // 3 · la manzana: un mordisco
   document.addEventListener('click', e => {
-    if (!enCuaderno(e)) return;
-    if (e.target.closest('.espiral-margen')) { e.target.closest('.espiral-margen').classList.add('gira'); hallar('espiral'); setTimeout(() => mostrar({ clase: 'secreta', et: 'secreto · la espiral', fig: '<figure class="sec-fig sec-fig--polaroid"><img src="historia-mirada.webp" alt="Claudia mirando por la ventana"><figcaption>piloto automático</figcaption></figure>', titulo: 'verano de 2024', nota: 'Sentía que mi vida iba en piloto automático, sin motivación. Me acordé de lo que quería de pequeña y me pregunté: ¿cuándo dejé de quererlo? Empecé ese verano, y por eso hoy estoy aquí. Todo tiene un sentido: cada decisión tiene consecuencias. Como en Life is Strange, el videojuego, donde una espiral te deja rebobinar el tiempo y ver cómo cambia todo según lo que eliges. Por eso hay espirales en este cuaderno.' }), quieto ? 0 : 700); }
-    if (e.target.closest('mark.toca')) { notaMargen('subrayado', 'nota-subrayado'); sonar('examinar'); }
+    const m = e.target.closest('.manzana-margen'); if (!m || !enCuaderno(e)) return;
+    m.classList.remove('muerde'); void m.offsetWidth; m.classList.add('muerde'); sonar('examinar');
+    setTimeout(() => abrirSecreto('manzana', m), quieto ? 0 : 650);
   });
-  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('mark.toca')) { e.preventDefault(); e.target.click(); } });
-  // 5. el laurel: te lleva al muro con un papelito a medio escribir
+  // 4 · el laurel: una carta que no se abre hasta los 100.000
+  function cartaHTML() {
+    const subs = subsActuales(), abierta = subs >= 100000;
+    return `<div class="carta${abierta ? ' abierta' : ''}" role="button" tabindex="0" aria-label="Una carta cerrada">
+      <p class="carta__mano">ábrela cuando lleguemos a 100.000.</p>
+      <div class="carta__sobre"><span class="carta__solapa"></span><span class="carta__lacre">k.</span></div>
+      ${abierta ? `<p class="carta__dentro">${CARTA_100K}</p>` : '<p class="carta__aviso" aria-live="polite"></p>'}
+    </div>`;
+  }
   document.addEventListener('click', e => {
-    if (!e.target.closest('.laurel-margen') || !enCuaderno(e)) return;
-    hallar('laurel');
-    setTimeout(() => mostrar({ clase: 'secreta', et: 'secreto · te recomiendo una peli', fig: '<figure class="sec-fig sec-fig--collage"><img src="secreto-shrek.webp" alt="Tres escenas de la película Shrek"></figure>', titulo: 'Shrek. Sí, Shrek.', nota: 'Te voy a recomendar una película, y no es la típica. Antes de que te rías de mí: es más profunda de lo que parece. Todo te vende un molde: sé así, compra esto, encaja. Shrek no gana por volverse presentable: gana por seguir siendo un ogro y encontrar a quien le quiere así. Lo raro no es el problema. Lo que atrapa no es el envoltorio, es lo que hay debajo.', ir: 'muro', boton: 'déjame tu recomendación en el muro →' }), quieto ? 0 : 500);
+    const l = e.target.closest('.laurel-margen'); if (!l || !enCuaderno(e)) return;
+    setTimeout(() => abrirSecreto('laurel', l), quieto ? 0 : 300);
   });
+  document.addEventListener('click', e => {
+    const c = e.target.closest('.carta'); if (!c || c.classList.contains('abierta')) return;
+    c.classList.remove('tiembla'); void c.offsetWidth; c.classList.add('tiembla'); sonar('clic');
+    const subs = subsActuales();
+    c.querySelector('.carta__aviso').textContent = `todavía no. vamos por ${subs ? miles(subs) : '…'}.`;
+  });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.carta')) { e.preventDefault(); e.target.click(); } });
+  // 5 · la firma: mantener pulsada la «k.» de la última página (2 s), se rellena de tinta
+  let firmando = null;
+  function empezarFirma(k) {
+    if (firmando) return;
+    const t0 = performance.now(), dur = quieto ? 600 : 2000;
+    k.classList.add('firmando'); k.style.setProperty('--tinta-k', '0%');
+    firmando = { k, raf: 0, fin: 0 };
+    const pinta = () => {
+      if (!firmando) return;
+      k.style.setProperty('--tinta-k', (Math.min(1, (performance.now() - t0) / dur) * 100).toFixed(1) + '%');
+      firmando.raf = requestAnimationFrame(pinta);
+    };
+    firmando.raf = requestAnimationFrame(pinta);
+    firmando.fin = setTimeout(() => {
+      cancelAnimationFrame(firmando.raf); firmando = null;
+      k.style.setProperty('--tinta-k', '100%'); k.classList.remove('firmando'); k.classList.add('firmada');
+      if (navigator.vibrate) navigator.vibrate(30);
+      abrirSecreto('firma', k);
+      setTimeout(() => { k.classList.remove('firmada'); k.style.removeProperty('--tinta-k'); }, 1600);
+    }, dur);
+  }
+  function soltarFirma() {
+    if (!firmando) return;
+    cancelAnimationFrame(firmando.raf); clearTimeout(firmando.fin); const k = firmando.k; firmando = null;
+    k.classList.remove('firmando'); k.style.removeProperty('--tinta-k');
+  }
+  document.addEventListener('pointerdown', e => { const k = e.target.closest('.firma-k'); if (!k || !enCuaderno(e)) return; e.preventDefault(); empezarFirma(k); });
+  ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, soltarFirma));
+  document.addEventListener('pointerout', e => { if (firmando && e.target.closest('.firma-k') === firmando.k && !firmando.k.contains(e.relatedTarget)) soltarFirma(); });
+  document.addEventListener('contextmenu', e => { if (e.target.closest('.firma-k')) e.preventDefault(); });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.firma-k')) { e.preventDefault(); if (!e.repeat) empezarFirma(e.target); } });
+  document.addEventListener('keyup', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.firma-k')) soltarFirma(); });
 
   /* =====================================================
      REBOBINAR (la espiral). Tocar: una página atrás. Mantener: sigue rebobinando.
@@ -437,7 +513,7 @@
   btnReb.addEventListener('click', e => { if (mantenido) { mantenido = false; return; } rebobinar(); });
 
   const aviso = $('#aviso');
-  function avisar(t) { aviso.textContent = t; aviso.classList.add('ver'); clearTimeout(avisar.t); avisar.t = setTimeout(() => aviso.classList.remove('ver'), 3400); }
+  function avisar(t, ms = 2600) { aviso.textContent = t; aviso.classList.add('ver'); clearTimeout(avisar.t); avisar.t = setTimeout(() => aviso.classList.remove('ver'), ms); }
 
   // clic suave en todo lo que se pulsa
   document.addEventListener('click', e => {
@@ -458,6 +534,7 @@
     cursor.classList.toggle('encima', !!t.closest('a, button, .tapa, .polaroid, [data-examinar]'));
   }, { passive: true });
   document.addEventListener('mouseleave', () => document.body.classList.remove('con-cursor'));
+  addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') document.body.classList.remove('con-cursor'); }, { passive: true, capture: true });
 
 
   /* =====================================================
@@ -501,7 +578,9 @@
     if (vuelta && vuelta.focus) vuelta.focus({ preventScroll: true });
   }
   function mostrar(o) {
-    examen.className = 'examen' + (o.clase ? ' examen--' + o.clase : '');
+    examen.className = 'examen' + (o.clase ? ' ' + o.clase.split(' ').map(c => 'examen--' + c).join(' ') : '');
+    const le = $('#examen-letra');
+    if (le) { le.hidden = !o.letra; le.innerHTML = o.letra ? `<b>${o.letra}</b><span>${o.letraPos || ''}</span>` : ''; }
     $('#examen-et').textContent = o.et || '';
     $('#examen-fig').innerHTML = o.fig || '';
     $('#examen-t').textContent = o.titulo || '';
@@ -541,13 +620,14 @@
      ===================================================== */
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzCTZfRRaJlV7nxEwrXbvGVRRazoh9c5JnbhbXm2FHeEonAOWoL7Sx1vDzSeyhmRzRG/exec';
   const muro = $('#muro-notas'), formNota = $('#form-nota'), hueco = $('#abrir-nota');
-  const COLORES = ['amarillo', 'rosa', 'crema'];
+  const COLORES = ['amarillo', 'rosa', 'crema', 'dorado'];
   const giro = () => (Math.round((Math.random() * 10 - 5) * 10) / 10) + 'deg';
   function postit(n, propia) {
     const a = document.createElement('article');
     a.className = 'postit postit--' + (COLORES.includes(n.color) ? n.color : 'amarillo');
     a.style.setProperty('--g', giro());
     const p = document.createElement('p'); p.textContent = n.nota; a.appendChild(p);
+    if (n.color === 'dorado') { const st = document.createElement('span'); st.className = 'postit__estrella'; st.setAttribute('aria-label', 'tiene las 5 letras'); st.textContent = '✦'; a.appendChild(st); }
     const f = document.createElement('footer'); f.textContent = n.nombre || 'anónimo';
     if (propia) { const r = document.createElement('span'); r.className = 'revision'; r.textContent = 'tu nota'; f.appendChild(r); }
     a.appendChild(f);
@@ -566,7 +646,8 @@
   formNota.addEventListener('submit', ev => {
     ev.preventDefault();
     const msg = formNota.querySelector('.msg');
-    const nota = area.value.trim(), nombre = formNota.elements.nombre.value.trim(), color = formNota.elements.color.value;
+    const nota = area.value.trim(), nombre = formNota.elements.nombre.value.trim();
+    let color = formNota.elements.color.value; if (color === 'dorado' && hallados.length < SECRETOS.length) color = 'amarillo';
     if (formNota.elements.k_trap.value) return;
     if (nota.length < 2) { msg.textContent = 'Escribe algo en el post-it.'; area.focus(); return; }
     if (!formNota.elements.acepto.checked) { msg.textContent = 'Marca la casilla para poder pegarla.'; return; }
@@ -643,22 +724,29 @@
   }).catch(() => {});
 
   /* =====================================================
-     PISTAS: el contador de arriba se toca y te dice dónde buscar
+     PISTAS: el contador de arriba abre la lista. Primero la pista misteriosa;
+     «más clara» enseña la segunda (y se recuerda).
      ===================================================== */
-  const PISTAS = {
-    vela: 'una vela que nadie ha encendido (en la primera página)',
-    subrayado: 'algo subrayado en amarillo que se puede tocar (en «quién soy»)',
-    espiral: 'una espiral en el margen de mi historia (en «el camino»)',
-    laurel: 'un laurel entre mis cosas (en «mis esenciales»)',
-    firma: 'mi firma «k.», tres veces seguidas (en cualquier página)',
-  };
+  function htmlPistas() {
+    return '<ul class="pistas">' + SECRETOS_CFG.map((c, k) => {
+      if (hallados.includes(c.id)) return `<li class="pista hecha"><b class="pista__letra">${c.letra}</b><span>✓ ${c.donde}</span></li>`;
+      const clara = pistasClaras.includes(c.id);
+      return `<li class="pista"><b class="pista__letra">_</b><span><span class="pista__1">${c.pistas[0]}</span>` +
+        (clara ? `<span class="pista__2">${c.pistas[1]}</span>` : `<button class="pista__mas" type="button" data-pista="${c.id}">más clara</button>`) + '</span></li>';
+    }).join('') + '</ul>';
+  }
   const chip = $('#secretos-chip');
   if (chip) chip.addEventListener('click', () => {
     sonar('clic');
-    const faltan = SECRETOS.filter(x => !hallados.includes(x));
-    if (!faltan.length) { todosLosSecretos(); return; }
-    const lista = Object.keys(PISTAS).map(k => (hallados.includes(k) ? '✓ ' : '✦ ') + PISTAS[k]).join('\n');
-    mostrar({ clase: 'pistas', et: `secretos ${hallados.length}/${SECRETOS.length}`, titulo: 'pistas', nota: lista });
+    if (hallados.length === SECRETOS.length) { todosLosSecretos(); return; }
+    mostrar({ clase: 'pistas', et: `pistas · ${palabra()}`, fig: htmlPistas() });
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.pista__mas'); if (!b) return;
+    const id = b.dataset.pista; if (!pistasClaras.includes(id)) { pistasClaras.push(id); guardado(CLAVE_PISTAS, JSON.stringify(pistasClaras)); }
+    const c = SECRETOS_CFG.find(x => x.id === id);
+    const s2 = document.createElement('span'); s2.className = 'pista__2'; s2.textContent = c.pistas[1];
+    b.replaceWith(s2); sonar('clic');
   });
 
   /* =====================================================

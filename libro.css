@@ -844,3 +844,110 @@ mark.toca { position: relative; }
 .sec-fig--disco { width: min(62%, 14rem); }
 .sec-fig--collage { width: 100%; }
 .examen--secreta .examen__caja:has(.sec-fig--collage) { width: min(94vw, 34rem); }
+
+/* ===================== v3.9: arreglos ===================== */
+/* rotulador: se pinta entero bajo la palabra (o no se pinta) */
+mark.subraya { transition: none; background-size: 0% 58%; white-space: nowrap; }
+.hoja.vista mark.subraya { animation: rotulador .8s cubic-bezier(.6, .1, .3, 1) .4s both; }
+@keyframes rotulador { from { background-size: 0% 58%; } to { background-size: 100% 58%; } }
+.vuela mark.subraya, .polaroid.girada mark.subraya { animation: none; background-size: 100% 58%; }
+/* el aviso: abajo, pequeño, y se va solo */
+.aviso { bottom: calc(.7rem + env(safe-area-inset-bottom)); padding: .45rem .9rem .4rem; font-size: 1.35rem; }
+/* la esquina: solo la punta doblada, sin recuadro */
+.esquina { -webkit-tap-highlight-color: transparent; outline: none; }
+.esquina:focus, .esquina:focus-visible { outline: none; box-shadow: none; }
+/* sin luz de cursor en táctil */
+@media (hover: none), (pointer: coarse) {
+  .cursor { display: none !important; }
+  body.con-cursor, body.con-cursor * { cursor: auto !important; }
+}
+/* la última página: el tachado se hace en cuanto se ve */
+.cierre .tacha s::after { transition-delay: .25s; }
+.cierre .tacha .corrige { transition-delay: .6s; }
+
+/* ===================== v3.9: secretos nuevos ===================== */
+/* señales muy sutiles: cada ~9 s un destello y un leve temblor */
+.vela-margen::after, .espiral-margen::after, .laurel-margen::after, mark.toca::after { content: none !important; }
+.libro .vela-margen:not(.hallado):not(.encendida), .libro .espiral-margen:not(.hallado), .libro .laurel-margen:not(.hallado), .libro .manzana-margen:not(.hallado), .libro .firma-k:not(.hallado) {
+  animation: senal 9s ease-in-out infinite !important; }
+.libro .espiral-margen { animation-delay: 2s !important; } .libro .manzana-margen { animation-delay: 4s !important; }
+.libro .laurel-margen { animation-delay: 6s !important; } .libro .firma-k { animation-delay: 3s !important; }
+@keyframes senal {
+  0%, 88%, 100% { filter: none; rotate: 0deg; }
+  91% { filter: drop-shadow(0 0 5px rgba(240, 196, 100, .95)); rotate: -4deg; }
+  94% { rotate: 3deg; } 97% { filter: none; rotate: 0deg; }
+}
+/* la manzana */
+.manzana-margen { position: absolute; top: 1.7rem; right: 1.9rem; width: 2.3rem; border: 0; padding: 0; background: none; cursor: pointer; transform: rotate(8deg); }
+.manzana-margen img { display: block; width: 100%; height: auto; filter: drop-shadow(1px 2px 2px rgba(35, 29, 25, .3)); }
+.manzana-margen.muerde { animation: mordisco .6s ease; }
+@keyframes mordisco { 0% { transform: rotate(8deg) scale(1); } 30% { transform: rotate(2deg) scale(.86, .92); } 55% { transform: rotate(12deg) scale(1.08); } 100% { transform: rotate(8deg) scale(1); } }
+/* la luz de la vela por la página */
+.luz-vela { position: absolute; left: var(--x); top: var(--y); z-index: 6; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 214, 140, .75) 0, rgba(255, 190, 100, .35) 6%, rgba(255, 175, 90, .14) 18%, transparent 34%);
+  transform: scale(.02); opacity: 0; animation: luzvela 3s cubic-bezier(.2, .7, .3, 1) forwards; }
+@keyframes luzvela { 0% { transform: scale(.02); opacity: 0; } 18% { opacity: 1; } 60% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.1); opacity: 0; } }
+/* la firma: se rellena de tinta */
+.firma-k { display: inline-block; padding: 0 .12em; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; outline: none;
+  background: linear-gradient(to top, var(--tinta) var(--tinta-k, 100%), rgba(35, 29, 25, .22) var(--tinta-k, 100%));
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.firma-k.firmando { filter: drop-shadow(0 0 6px rgba(240, 196, 100, .7)); }
+.firma-k.firmada { animation: firmada .6s ease; }
+.firma-k:focus-visible { filter: drop-shadow(0 0 4px rgba(176, 138, 91, .9)); }
+@keyframes firmada { 50% { transform: scale(1.25) rotate(-6deg); } }
+/* la letra de cada secreto */
+.examen__letra { margin: 0 0 .35rem; }
+.examen__letra b { display: block; font: italic 600 4.2rem/1 var(--serif); color: #F1D88A; text-shadow: 0 0 22px rgba(241, 216, 138, .45); animation: letra .7s cubic-bezier(.2, .9, .3, 1.3); }
+.examen__letra span { display: block; margin-top: .25rem; font: 500 .68rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #E2B98A; }
+@keyframes letra { from { transform: scale(.4) rotate(-12deg); opacity: 0; } }
+.examen--final .examen__t { font: italic 600 3.6rem/1 var(--serif); letter-spacing: .06em; color: #F1D88A; }
+.examen--final .examen__nota { white-space: pre-line; font-size: 1.15rem; }
+/* la carta del laurel */
+.carta { display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: .4rem 0 .2rem; cursor: pointer; outline: none; }
+.carta__mano { margin: 0; font: 400 1.55rem/1.05 var(--mano); color: #F3E7DA; transform: rotate(-2deg); }
+.carta__sobre { position: relative; width: min(78%, 15rem); aspect-ratio: 1.55; background: #F6EFE2; border-radius: 3px; box-shadow: 0 16px 28px -12px rgba(0, 0, 0, .7); overflow: hidden; }
+.carta__solapa { position: absolute; inset: 0 0 auto; height: 58%; background: #EADFCB; clip-path: polygon(0 0, 100% 0, 50% 100%); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .1); }
+.carta__lacre { position: absolute; left: 50%; top: 58%; width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #A8343D, #6E1A22 70%); color: #F3D9C0; font: italic 600 1.1rem/1 var(--serif); box-shadow: 0 2px 4px rgba(0, 0, 0, .4); }
+.carta__aviso { min-height: 1.4em; margin: .2rem 0 0; font: 400 1.5rem/1 var(--mano); color: #F1D88A; }
+.carta.tiembla .carta__sobre { animation: tiembla .45s ease; }
+@keyframes tiembla { 20% { transform: translateX(-6px) rotate(-2deg); } 40% { transform: translateX(5px) rotate(2deg); } 60% { transform: translateX(-4px) rotate(-1deg); } 80% { transform: translateX(2px); } }
+.carta__dentro { margin: .4rem 0 0; font: 400 1.4rem/1.25 var(--mano); color: #F3E7DA; white-space: pre-line; }
+/* pistas */
+.examen__fig:has(.pistas) { width: 100%; }
+.pistas { list-style: none; margin: 0; padding: 0; text-align: left; display: grid; gap: .7rem; }
+.pista { display: grid; grid-template-columns: 1.8rem 1fr; gap: .6rem; align-items: start; }
+.pista__letra { font: italic 600 1.6rem/1 var(--serif); color: var(--oro-osc); text-align: center; }
+.pista.hecha { opacity: .7; }
+.pista.hecha span { font: 500 .85rem/1.6 var(--sans); }
+.pista__1 { display: block; font: italic 400 1.05rem/1.3 var(--serif); }
+.pista__2 { display: block; margin-top: .25rem; font: 400 1.35rem/1.05 var(--mano); color: var(--oro-osc); }
+.pista__mas { margin-top: .3rem; border: 1px solid rgba(35, 29, 25, .35); border-radius: 99px; background: none; padding: .25rem .65rem; font: 500 .72rem/1 var(--sans); color: var(--tinta-2); cursor: pointer; }
+.pista__mas:hover { background: rgba(176, 138, 91, .15); }
+/* el post-it dorado */
+.postit--dorado { --c: #E6C46E; background: linear-gradient(160deg, #F0D48A, #D9AE52); }
+.postit__estrella { position: absolute; top: .35rem; right: .5rem; font-size: .9rem; color: #7E5A1C; }
+.c-dorado { background: linear-gradient(160deg, #F0D48A, #D9AE52) !important; }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .manzana-margen { top: 4.5rem; right: 1.3rem; width: 2.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .libro [data-secreto], .manzana-margen.muerde, .firma-k.firmada, .carta.tiembla .carta__sobre, .examen__letra b { animation: none !important; }
+  .luz-vela { display: none; }
+  mark.subraya { animation: none !important; background-size: 100% 58%; }
+}
+/* abrir el cuaderno en el móvil: la tapa se va hacia la izquierda y la etiqueta cae suave */
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .tapa { transition: transform .85s cubic-bezier(.55, .05, .25, 1), opacity .45s ease .4s; }
+  .libro.abierto .tapa { transform: perspective(1400px) rotateY(-110deg); opacity: 0; pointer-events: none; }
+  .libro.abierto .guarda--inicio .etiqueta { animation: etiqueta-cae .7s cubic-bezier(.2, .8, .3, 1.15) .45s both; }
+  .libro.abierto .guarda--inicio > :not(.etiqueta) { animation: aparece .5s ease .9s both; }
+}
+@keyframes etiqueta-cae { from { opacity: 0; transform: translateY(-1.2rem) rotate(-6deg); } to { opacity: 1; transform: rotate(-2deg); } }
+@keyframes aparece { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .libro.abierto .guarda--inicio .etiqueta, .libro.abierto .guarda--inicio > * { animation: none !important; } }
+/* la reacción al tocar gana a la señal */
+.libro .manzana-margen.muerde { animation: mordisco .6s ease !important; }
+.libro .firma-k.firmando { animation: none !important; }
+.libro .firma-k.firmada { animation: firmada .6s ease !important; }
+.libro .espiral-margen.gira { animation-delay: 0s !important; }
