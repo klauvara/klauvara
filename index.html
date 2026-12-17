@@ -89,7 +89,7 @@
       <nav class="pestanas" aria-label="Marcapáginas">
         <button class="pestana" type="button" data-ir="inicio">inicio</button>
         <button class="pestana" type="button" data-ir="quien-soy">quién soy</button>
-        <button class="pestana" type="button" data-ir="klauvara">klauvara</button>
+        <button class="pestana" type="button" data-ir="klauvara">el mapa</button>
         <button class="pestana" type="button" data-ir="actualizaciones">al día</button>
         <button class="pestana" type="button" data-ir="videos">ensayos</button>
         <button class="pestana" type="button" data-ir="esenciales">esenciales</button>
@@ -109,6 +109,7 @@
         <p class="etiqueta__aviso">hay <b>5 secretos</b> escondidos en estas páginas.</p>
         <p class="etiqueta__reto">si los encuentras todos, mándame una captura por Instagram y hablamos <span class="ilusion">(me hará mucha ilusión)</span></p>
         <p class="etiqueta__cuenta" data-cuenta></p>
+        <p class="etiqueta__pista">¿atascado? toca el contador de arriba y te doy pistas.</p>
       </div>
       <p class="guarda__pasa" aria-hidden="true">pasa la página →</p>
     </section>
@@ -124,7 +125,6 @@
       <p class="susurro s2">…¿Sigues aquí?</p>
       <p class="obsesion s3">Vale. Tú lo has querido.</p>
       <p class="susurro s4">Pero, sobre todo, <mark class="subraya">no pases la página</mark>.</p>
-      <p class="que-hago">Hago ensayos sobre por qué algunas cosas nos atrapan y otras no.</p>
       <button class="vela-margen" type="button" data-secreto="vela" data-href="https://open.spotify.com/playlist/1X0mgcZU8IT4Cv2PsnJkIb" aria-label="La vela">
         <img class="vm__llama" src="vela-llama.webp" alt="" width="78" height="163">
         <img class="vm__cuerpo" src="vela-cuerpo.webp" alt="" width="136" height="420">
@@ -157,25 +157,29 @@
     <section class="hoja quien" data-seccion="quien-soy" aria-label="Quién soy">
       <p class="espejo">Si <mark class="subraya toca" data-secreto="subrayado" tabindex="0" role="button" aria-label="piensas demasiado (nota escondida)">piensas demasiado</mark>, tienes ambición y aún buscas tu camino, este es tu sitio.</p>
       <div class="postit postit--amarillo postit-secreto" id="nota-subrayado" hidden><p>pensar demasiado no es un defecto. es la razón por la que existe todo. lo grande no se consigue solo.</p></div>
-      <p class="plan">Mi <span class="tacha"><s>sueño</s><span class="corrige" aria-hidden="true">plan</span><span class="sr">plan</span></span>: construir el canal de emprendimiento femenino más grande en español.</p>
-      <p class="valores__t">lo que defiendo</p>
-      <ul class="valores">
-        <li>haz cosas difíciles</li>
-        <li>ambición sin tabú</li>
-        <li>sin humo</li>
-        <li>lo que muchos pensamos y casi nadie dice en voz alta</li>
-      </ul>
+      <p class="valores__t">lo que tienes que saber de mí:</p>
+      <ol class="lista-yo">
+        <li>Hago ensayos sobre por qué algunas cosas nos atrapan y otras no.</li>
+        <li>Mi <span class="tacha"><s>sueño</s><span class="corrige" aria-hidden="true">plan</span><span class="sr">plan</span></span>: el canal de emprendimiento femenino más grande en español.</li>
+        <li>Ambición, sin tabú.</li>
+        <li>Cero humo.</li>
+        <li>Digo lo que muchos pensamos y casi nadie dice en voz alta.</li>
+      </ol>
       <span class="hoja__n"></span><span class="hoja__k firma" aria-hidden="true">k.</span>
     </section>
 
-    <section class="hoja klv" data-seccion="klauvara" aria-label="Qué es Klauvara">
-      <p class="hoja__marca"><b>[02]</b> qué es Klauvara</p>
-      <p class="klv__t">Mi proyecto. Una empresa <mark class="subraya">en construcción</mark>.</p>
-      <p>Hago ensayos sobre por qué algunas cosas nos atrapan y otras no.</p>
-      <ul class="klv__temas" aria-label="De qué hablo">
-        <li>marcas</li><li>consumo</li><li>internet</li><li>la mente</li>
-      </ul>
-      <p class="mano-nota">(y la meta, en la página siguiente →)</p>
+    <section class="hoja klv" data-seccion="klauvara" aria-label="Mi proyecto: el mapa hasta 100.000">
+      <p class="hoja__marca"><b>[02]</b> mi proyecto</p>
+      <p class="mapa__t">El mapa hasta <mark class="subraya">100.000</mark>.</p>
+      <p class="mano-nota">(cada parada se desbloquea sola cuando llego. tócalas)</p>
+      <div class="mapa" id="mapa">
+        <svg viewBox="0 0 300 380" role="img" aria-label="Mapa del recorrido hasta 100.000 suscriptores">
+          <g class="mapa__tramos"><path class="tramo-base" d="M30 356Q66 363 138 326"/><path class="tramo" data-de="0" data-a="1000" pathLength="1" d="M30 356Q66 363 138 326"/><path class="tramo-base" d="M138 326Q180 324 258 278"/><path class="tramo" data-de="1000" data-a="5000" pathLength="1" d="M138 326Q180 324 258 278"/><path class="tramo-base" d="M258 278Q253 261 212 200"/><path class="tramo" data-de="5000" data-a="10000" pathLength="1" d="M258 278Q253 261 212 200"/><path class="tramo-base" d="M212 200Q157 215 66 186"/><path class="tramo" data-de="10000" data-a="25000" pathLength="1" d="M212 200Q157 215 66 186"/><path class="tramo-base" d="M66 186Q78 166 54 102"/><path class="tramo" data-de="25000" data-a="50000" pathLength="1" d="M66 186Q78 166 54 102"/><path class="tramo-base" d="M54 102Q120 99 222 52"/><path class="tramo" data-de="50000" data-a="100000" pathLength="1" d="M54 102Q120 99 222 52"/></g>
+          <g class="mapa__salida" transform="translate(30 356)"><circle r="5"/><text y="22">empiezo</text></g>
+          <g class="parada" data-n="1000" data-t="1k" transform="translate(138 326)" tabindex="0" role="button" aria-label="Parada 1k"><circle r="13"/><text class="parada__t" y="-20">1k</text><path class="parada__ok" d="M-5 0l3.5 3.5L6-4"/><path class="parada__cerrada" d="M-4-1h8v6h-8zM-2.5-1v-2.5a2.5 2.5 0 0 1 5 0V-1"/></g><g class="parada" data-n="5000" data-t="5k" transform="translate(258 278)" tabindex="0" role="button" aria-label="Parada 5k"><circle r="13"/><text class="parada__t" y="-20">5k</text><path class="parada__ok" d="M-5 0l3.5 3.5L6-4"/><path class="parada__cerrada" d="M-4-1h8v6h-8zM-2.5-1v-2.5a2.5 2.5 0 0 1 5 0V-1"/></g><g class="parada" data-n="10000" data-t="10k" transform="translate(212 200)" tabindex="0" role="button" aria-label="Parada 10k"><circle r="13"/><text class="parada__t" y="-20">10k</text><path class="parada__ok" d="M-5 0l3.5 3.5L6-4"/><path class="parada__cerrada" d="M-4-1h8v6h-8zM-2.5-1v-2.5a2.5 2.5 0 0 1 5 0V-1"/></g><g class="parada" data-n="25000" data-t="25k" transform="translate(66 186)" tabindex="0" role="button" aria-label="Parada 25k"><circle r="13"/><text class="parada__t" y="-20">25k</text><path class="parada__ok" d="M-5 0l3.5 3.5L6-4"/><path class="parada__cerrada" d="M-4-1h8v6h-8zM-2.5-1v-2.5a2.5 2.5 0 0 1 5 0V-1"/></g><g class="parada" data-n="50000" data-t="50k" transform="translate(54 102)" tabindex="0" role="button" aria-label="Parada 50k"><circle r="13"/><text class="parada__t" y="-20">50k</text><path class="parada__ok" d="M-5 0l3.5 3.5L6-4"/><path class="parada__cerrada" d="M-4-1h8v6h-8zM-2.5-1v-2.5a2.5 2.5 0 0 1 5 0V-1"/></g><g class="parada parada--meta" data-n="100000" data-t="100k" transform="translate(222 52)" tabindex="0" role="button" aria-label="Parada 100k"><circle r="13"/><text class="parada__t" y="34">100k</text><path class="placa" d="M-15-10h30v20h-30z"/><path class="placa__play" d="M-4-5l9 5-9 5z"/></g>
+          <g class="mapa__aqui" id="mapa-aqui"><text class="mapa__aqui-t" x="-14" y="6">estás aquí</text><text class="mapa__aqui-k" y="5">✦</text></g>
+        </svg>
+      </div>
       <span class="hoja__n"></span><span class="hoja__k firma" aria-hidden="true">k.</span>
     </section>
 
@@ -217,7 +221,6 @@
         <li><span class="dia">hoy</span><p>Voy de 0 a 100.000 <mark class="subraya">delante de todos</mark>.</p></li>
       </ol>
       <p class="todavia-txt">todavía no he llegado. por eso lo documento todo.</p>
-      <p class="nota-margen nota-margen--espiral" id="nota-espiral" hidden>empecé de cero más veces de las que caben en esta página.</p>
       <button class="espiral-margen" type="button" data-secreto="espiral" aria-label="Una espiral en el margen"><svg class="espiral-svg" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
           <path d="M32 32c0-2 3-2.4 3.6-.4.8 2.6-2 4.8-4.6 4.2-3.6-.8-4.6-5.2-2.6-8 2.6-3.6 8-3.6 10.6-.2 3.4 4.4 1.2 10.6-3.8 12.4-6 2.2-12.4-1.4-13.6-7.6-1.4-7.2 4-13.8 11.2-14.4 8.4-.6 15.2 6 15 14.4"/>
           <path d="M50 12l.9 2.3 2.4.2-1.8 1.6.6 2.4-2.1-1.3-2.1 1.3.6-2.4-1.8-1.6 2.4-.2z" fill="currentColor" stroke="none"/>
@@ -234,10 +237,10 @@
 
     <section class="hoja act" data-seccion="actualizaciones" aria-label="Actualizaciones">
       <p class="hoja__marca"><b>[03]</b> actualizaciones</p>
-      <p class="mano-nota">(diario de a bordo: <mark class="subraya">por dónde vamos</mark>)</p>
-      <ol class="entradas act__lista" id="act-lista">
-        <li><span class="dia">17 dic 2026</span><p>Abro este cuaderno. Ahora vamos por aquí: 6.550 de 100.000.</p></li>
-      </ol>
+      <p class="mano-nota">(diario de a bordo: <mark class="subraya">por dónde vamos</mark>. ábrelas)</p>
+      <div class="sobres" id="act-lista">
+        <button class="sobre" type="button" style="--g:-3deg" data-examinar data-et="actualización" data-titulo="17 dic 2026" data-nota="Abro este cuaderno. Ahora vamos por aquí: 6.550 de 100.000." aria-label="Abrir la actualización del 17 dic 2026"><span class="sobre__solapa" aria-hidden="true"></span><span class="sobre__lacre" aria-hidden="true">k.</span><span class="sobre__fecha">17 dic 2026</span></button>
+      </div>
       <span class="hoja__n"></span><span class="hoja__k firma" aria-hidden="true">k.</span>
     </section>
 
@@ -356,7 +359,12 @@
       <p class="cierre__lema">haz cosas <span class="tacha"><s>fáciles</s><span class="corrige" aria-hidden="true">difíciles.</span><span class="sr">difíciles.</span></span></p>
       <p class="cierre__k">— k.</p>
       <p class="cierre__donde">encuéntrame</p>
-      <p class="cierre__redes"><a href="https://www.youtube.com/@klauvara" target="_blank" rel="noopener">YouTube</a> <span aria-hidden="true">·</span> <a href="https://www.instagram.com/klauvara" target="_blank" rel="noopener">Instagram</a> <span aria-hidden="true">·</span> <a href="https://www.tiktok.com/@klauvara" target="_blank" rel="noopener">TikTok</a> <span aria-hidden="true">·</span> <a href="https://www.linkedin.com/in/claudia-fern%C3%A1ndez-508153402" target="_blank" rel="noopener">LinkedIn</a> <span aria-hidden="true">·</span> <a href="https://open.spotify.com/user/31ecfldmkpak6rvknyywj4tezcn4" target="_blank" rel="noopener">Spotify</a></p>
+      <div class="pegatinas cierre__redes">
+        <a class="pegatina" style="--g:-4deg" href="https://www.youtube.com/@klauvara" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2Z"/></svg><b>YouTube</b><span>@klauvara</span></a>
+        <a class="pegatina" style="--g:3deg" href="https://www.instagram.com/klauvara" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg><b>Instagram</b><span>@klauvara</span></a>
+        <a class="pegatina" style="--g:-2deg" href="https://www.tiktok.com/@klauvara" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.7 3.6 3.9 3.8v3a7.2 7.2 0 0 1-3.9-1.2v6.4a5.7 5.7 0 1 1-5.7-5.7l.9.1v3.1a2.6 2.6 0 1 0 1.9 2.5V3h2.9Z"/></svg><b>TikTok</b><span>@klauvara</span></a>
+        <a class="pegatina" style="--g:4deg" href="https://www.linkedin.com/in/claudia-fern%C3%A1ndez-508153402" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 3.4a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3 9h3.2v12H3V9Zm6 0h3v1.7c.5-.9 1.6-2 3.5-2 3.7 0 4.4 2.5 4.4 5.6V21h-3.2v-6.2c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21H9V9Z"/></svg><b>LinkedIn</b><span>Claudia Fernández</span></a>
+      </div>
       <p class="cierre__correo"><a href="mailto:hola@klauvara.com">hola@klauvara.com</a></p>
       <button class="enlace-mano cerrar" id="cerrar" type="button">cerrar el cuaderno</button>
       <p class="cuenta-secretos" data-cuenta></p>
@@ -370,7 +378,7 @@
     </section>
   </div>
 
-  <p class="control secretos-chip" aria-live="polite"><span aria-hidden="true">✦</span> <span class="chip__p">secretos </span><span data-cuenta-corta></span></p>
+  <button class="control secretos-chip" id="secretos-chip" type="button" aria-label="Secretos encontrados: ver pistas"><span aria-hidden="true">✦</span> <span class="chip__p">secretos </span><span data-cuenta-corta></span><span class="chip__pista">pistas</span></button>
   <button class="control sonido" id="sonido" type="button" aria-pressed="false"><span class="sonido__ondas" aria-hidden="true"><i></i><i></i><i></i></span><span class="sonido__txt">sin sonido</span></button>
   <button class="control indice-btn" id="indice-btn" type="button" aria-expanded="false" aria-controls="indice"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
           <path d="M32 32c0-2 3-2.4 3.6-.4.8 2.6-2 4.8-4.6 4.2-3.6-.8-4.6-5.2-2.6-8 2.6-3.6 8-3.6 10.6-.2 3.4 4.4 1.2 10.6-3.8 12.4-6 2.2-12.4-1.4-13.6-7.6-1.4-7.2 4-13.8 11.2-14.4 8.4-.6 15.2 6 15 14.4"/>
@@ -387,7 +395,7 @@
     <ol>
       <li><button type="button" data-ir="inicio"><span>inicio</span><b></b></button></li>
       <li><button type="button" data-ir="quien-soy"><span>quién soy</span><b></b></button></li>
-      <li><button type="button" data-ir="klauvara"><span>klauvara</span><b></b></button></li>
+      <li><button type="button" data-ir="klauvara"><span>mi proyecto</span><b></b></button></li>
       <li><button type="button" data-ir="actualizaciones"><span>actualizaciones</span><b></b></button></li>
       <li><button type="button" data-ir="videos"><span>ensayos</span><b></b></button></li>
       <li><button type="button" data-ir="esenciales"><span>esenciales</span><b></b></button></li>
@@ -409,7 +417,7 @@
 
   <!-- página escondida (la "k." pulsada 3 veces) -->
   <template id="pagina-escondida">
-    <span data-ex-fig><img src="yt-me-VSRYuJYA.webp" alt="" width="480" height="270"></span>
+    <span data-ex-fig><img src="historia-studio.webp" alt="Captura de YouTube Studio del canal sin cara, diciembre de 2024" width="900" height="900"></span>
   </template>
 
   <div class="examen" id="dialogo-nota" role="dialog" aria-modal="true" aria-label="Pega tu nota" hidden>

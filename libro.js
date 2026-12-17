@@ -161,7 +161,7 @@
   function marcarVistas() {
     $$('.hoja', libro).forEach(h => {
       if (h.closest('.vuela')) return;
-      if (!h.classList.contains('vista')) { h.classList.add('vista'); escribir(h); if (h.classList.contains('op')) llenarBarra(); if (h.classList.contains('diario')) recorrerCamino(h); }
+      if (!h.classList.contains('vista')) { h.classList.add('vista'); escribir(h); if (h.classList.contains('op')) llenarBarra(); if (h.classList.contains('diario')) recorrerCamino(h); if (h.querySelector('.mapa')) pintarMapa(h); }
     });
   }
   const numeradas = todas.filter(h => !h.classList.contains('hoja--guarda'));
@@ -352,7 +352,10 @@
     $$(`[data-secreto="${id}"]`).forEach(x => x.classList.add('hallado'));
     if (!nuevo) return;
     hallados.push(id); guardado('klv-secretos2', JSON.stringify(hallados)); verCuenta(); sonar('secreto');
-    if (hallados.length === SECRETOS.length) setTimeout(todosLosSecretos, id === 'laurel' ? 200 : 2200);
+    if (hallados.length === SECRETOS.length) {
+      // el mensaje final espera a que cierres lo que esté abierto
+      const t = setInterval(() => { if (examen.hidden && dialogoNota.hidden && !ocupado) { clearInterval(t); todosLosSecretos(); } }, 600);
+    }
     else setTimeout(() => avisar(`secreto ${hallados.length}/${SECRETOS.length}`), 300);
   }
   function todosLosSecretos() {
@@ -364,7 +367,7 @@
   document.addEventListener('click', e => {
     const v = e.target.closest('.vela-margen'); if (!v || !enCuaderno(e)) return;
     v.classList.add('encendida'); hallar('vela');
-    setTimeout(() => mostrar({ et: 'secreto', titulo: 'burdeos', nota: 'mi playlist. la que suena cuando enciendo la vela.', href: v.dataset.href || '', boton: v.dataset.href ? 'escucharla en Spotify ↗' : '[RELLENAR enlace de la playlist]' }), quieto ? 0 : 900);
+    setTimeout(() => mostrar({ et: 'secreto', titulo: 'burdeos', nota: 'Cuando no me sale nada, me pongo música. Literalmente. Esta es mi playlist para esos días.', href: v.dataset.href || '', boton: v.dataset.href ? 'escucharla en Spotify ↗' : '[RELLENAR enlace de la playlist]' }), quieto ? 0 : 900);
   });
   // 2. mi firma "k." pulsada 3 veces: una página escondida
   let toques = 0, ultimoToque = 0;
@@ -374,13 +377,13 @@
     k.classList.remove('late'); void k.offsetWidth; k.classList.add('late');
     if (toques < 3) return;
     toques = 0; hallar('firma');
-    mostrar({ clase: 'secreta', et: 'página escondida', fig: $('#pagina-escondida').innerHTML, titulo: 'el vídeo que me hizo creer que sí podía', nota: 'el que mejor me ha funcionado: «Por qué todas las marcas parecen una secta hoy en día»', href: 'https://www.youtube.com/watch?v=me-VSRYuJYA', boton: 'verlo en YouTube ↗' });
+    mostrar({ clase: 'secreta', et: 'página escondida', fig: $('#pagina-escondida').innerHTML, titulo: 'a la Claudia que empezaba', nota: 'No pares. Aunque creas que te estás equivocando o que no es real: lo es, y puedes hacerlo. Da igual quién o cuántos te digan que no.' });
   });
   // 3. la espiral del margen en operación 100k y 4. el subrayado que se toca: notas al margen
   function notaMargen(id, nota) { const n = $('#' + nota, libro); if (n) { n.hidden = false; n.classList.add('sale'); } hallar(id); }
   document.addEventListener('click', e => {
     if (!enCuaderno(e)) return;
-    if (e.target.closest('.espiral-margen')) { e.target.closest('.espiral-margen').classList.add('gira'); notaMargen('espiral', 'nota-espiral'); sonar('examinar'); }
+    if (e.target.closest('.espiral-margen')) { e.target.closest('.espiral-margen').classList.add('gira'); hallar('espiral'); setTimeout(() => mostrar({ clase: 'secreta', et: 'secreto · la espiral', titulo: 'verano de 2024', nota: 'Sentía que mi vida iba en piloto automático, sin motivación. Me acordé de lo que quería de pequeña y me pregunté: ¿cuándo dejé de quererlo? Empecé ese verano, y por eso hoy estoy aquí. Todo tiene un sentido: cada decisión tiene consecuencias. Como en Life is Strange, el videojuego, donde una espiral te deja rebobinar el tiempo y ver cómo cambia todo según lo que eliges. Por eso hay espirales en este cuaderno.' }), quieto ? 0 : 700); }
     if (e.target.closest('mark.toca')) { notaMargen('subrayado', 'nota-subrayado'); sonar('examinar'); }
   });
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('mark.toca')) { e.preventDefault(); e.target.click(); } });
@@ -388,10 +391,7 @@
   document.addEventListener('click', e => {
     if (!e.target.closest('.laurel-margen') || !enCuaderno(e)) return;
     hallar('laurel');
-    setTimeout(() => {
-      irA('muro');
-      setTimeout(() => { abrirDialogo(dialogoNota); const a = formNota.elements.nota; if (!a.value) { a.value = 'he encontrado el secreto del laurel. '; a.dispatchEvent(new Event('input')); } a.focus(); a.setSelectionRange(a.value.length, a.value.length); }, quieto ? 50 : 1000);
-    }, 500);
+    setTimeout(() => mostrar({ clase: 'secreta', et: 'secreto · mi recomendación', titulo: 'Shrek. Sí, Shrek.', nota: 'Es más profunda de lo que parece. Todo te vende un molde: sé así, compra esto, encaja. Shrek no gana por volverse presentable: gana por seguir siendo un ogro y encontrar a quien le quiere así. Lo raro no es el problema. Lo que atrapa no es el envoltorio, es lo que hay debajo.', ir: 'muro', boton: 'déjame tu recomendación en el muro →' }), quieto ? 0 : 500);
   });
 
   /* =====================================================
@@ -516,14 +516,17 @@
   }
   $('#examen-ir').addEventListener('click', e => {
     const a = e.currentTarget;
-    if (a.dataset.ir) { e.preventDefault(); cerrarDialogos(); irA(a.dataset.ir); }
+    if (a.dataset.ir) {
+      e.preventDefault(); cerrarDialogos(); irA(a.dataset.ir);
+      if (a.dataset.ir === 'muro') setTimeout(() => { abrirDialogo(dialogoNota); const t = formNota.elements.nota; if (!t.value) { t.value = 'mi recomendación: '; t.dispatchEvent(new Event('input')); } t.focus(); t.setSelectionRange(t.value.length, t.value.length); }, quieto ? 50 : 1000);
+    }
     else if (a.getAttribute('aria-disabled')) e.preventDefault();
   });
   document.addEventListener('click', e => {
     const o = e.target.closest('[data-examinar]');
     if (!o || o.closest('.vuela') || o.closest('#almacen')) return;
     const fig = o.querySelector('[data-ex-fig]');
-    mostrar({ fig: fig ? fig.innerHTML : '', titulo: o.dataset.titulo, nota: o.dataset.nota, href: o.dataset.href, boton: o.dataset.boton });
+    mostrar({ et: o.dataset.et, fig: fig ? fig.innerHTML : '', titulo: o.dataset.titulo, nota: o.dataset.nota, href: o.dataset.href, boton: o.dataset.boton });
   });
 
   /* =====================================================
@@ -622,16 +625,73 @@
      ACTUALIZACIONES: se leen de actualizaciones.txt (fecha | texto)
      ===================================================== */
   fetch('actualizaciones.txt?v=' + Date.now()).then(r => r.ok ? r.text() : '').then(t => {
-    const filas = t.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#') && l.includes('|')).slice(0, 5);
-    const ol = document.getElementById('act-lista'); if (!filas.length || !ol) return;
-    ol.textContent = '';
-    filas.forEach(l => {
-      const k = l.indexOf('|'); const li = document.createElement('li');
-      const d = document.createElement('span'); d.className = 'dia'; d.textContent = l.slice(0, k).trim();
-      const p = document.createElement('p'); p.textContent = l.slice(k + 1).trim();
-      li.append(d, p); ol.append(li);
+    const filas = t.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#') && l.includes('|')).slice(0, 6);
+    const caja = document.getElementById('act-lista'); if (!filas.length || !caja) return;
+    const giros = ['-3deg', '2.5deg', '-1.5deg', '3deg', '-2.5deg', '1.5deg'];
+    caja.textContent = '';
+    filas.forEach((l, k) => {
+      const [fecha, texto = '', foto = ''] = l.split('|').map(x => x.trim());
+      const b = document.createElement('button');
+      b.className = 'sobre'; b.type = 'button'; b.style.setProperty('--g', giros[k]);
+      b.dataset.examinar = ''; b.dataset.et = 'actualización'; b.dataset.titulo = fecha; b.dataset.nota = texto;
+      b.setAttribute('aria-label', 'Abrir la actualización del ' + fecha);
+      b.innerHTML = '<span class="sobre__solapa" aria-hidden="true"></span><span class="sobre__lacre" aria-hidden="true">k.</span><span class="sobre__fecha"></span>';
+      b.querySelector('.sobre__fecha').textContent = fecha;
+      if (/^[\w.\/-]+\.(webp|jpe?g|png)$/i.test(foto)) { const f = document.createElement('span'); f.dataset.exFig = ''; f.hidden = true; const im = document.createElement('img'); im.src = foto; im.alt = ''; im.loading = 'lazy'; f.append(im); b.append(f); }
+      caja.append(b);
     });
   }).catch(() => {});
+
+  /* =====================================================
+     PISTAS: el contador de arriba se toca y te dice dónde buscar
+     ===================================================== */
+  const PISTAS = {
+    vela: 'una vela que nadie ha encendido (en la primera página)',
+    subrayado: 'algo subrayado en amarillo que se puede tocar (en «quién soy»)',
+    espiral: 'una espiral en el margen de mi historia (en «el camino»)',
+    laurel: 'un laurel entre mis cosas (en «mis esenciales»)',
+    firma: 'mi firma «k.», tres veces seguidas (en cualquier página)',
+  };
+  const chip = $('#secretos-chip');
+  if (chip) chip.addEventListener('click', () => {
+    sonar('clic');
+    const faltan = SECRETOS.filter(x => !hallados.includes(x));
+    if (!faltan.length) { todosLosSecretos(); return; }
+    const lista = Object.keys(PISTAS).map(k => (hallados.includes(k) ? '✓ ' : '✦ ') + PISTAS[k]).join('\n');
+    mostrar({ clase: 'pistas', et: `secretos ${hallados.length}/${SECRETOS.length}`, titulo: 'pistas', nota: lista });
+  });
+
+  /* =====================================================
+     EL MAPA HASTA 100.000: las paradas se desbloquean solas
+     ===================================================== */
+  const subsActuales = () => Number(($('#op-subs') || {}).textContent?.replace(/\D/g, '') || 0);
+
+  function pintarMapa(hoja) {
+    const svg = hoja.querySelector('.mapa svg'); if (!svg) return;
+    const subs = subsActuales();
+    $$('.parada', svg).forEach(p => p.classList.toggle('abierta', subs >= Number(p.dataset.n)));
+    let aqui = null;
+    $$('.tramo', svg).forEach((t, k) => {
+      const de = Number(t.dataset.de), a = Number(t.dataset.a);
+      const frac = subs >= a ? 1 : subs <= de ? 0 : (subs - de) / (a - de);
+      t.style.transitionDelay = (k * .35) + 's';
+      requestAnimationFrame(() => { t.style.strokeDasharray = `${frac} 1`; });
+      if (frac > 0 && frac < 1) aqui = [t, frac];
+    });
+    const m = $('#mapa-aqui', hoja) || svg.querySelector('.mapa__aqui');
+    if (m && aqui) {
+      try { const pt = aqui[0].getPointAtLength(aqui[0].getTotalLength() * aqui[1]); m.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`); m.classList.add('ver'); } catch (e) {}
+    }
+  }
+  document.addEventListener('click', e => {
+    const p = e.target.closest('.parada'); if (!p || !enCuaderno(e)) return;
+    const n = Number(p.dataset.n), subs = subsActuales();
+    sonar('clic');
+    p.classList.remove('late'); void p.getBoundingClientRect(); p.classList.add('late');
+    if (subs >= n) avisar(`${p.dataset.t} · desbloqueada ✓`);
+    else avisar(n === 100000 ? `la placa. faltan ${miles(n - subs)}` : `${p.dataset.t} · faltan ${miles(n - subs)}`);
+  });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.parada')) { e.preventDefault(); e.target.closest('.parada').dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
 
   // estado inicial: cuaderno cerrado sobre la mesa
   izq.style.visibility = 'hidden';

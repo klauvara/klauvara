@@ -649,7 +649,6 @@ body.rebobina .escena::after {
 .klv__temas li { font: 400 1.3rem/1 var(--mano); padding: .25rem .6rem; border: 1px solid rgba(35, 29, 25, .35); border-radius: 999px; transform: rotate(var(--g, -1deg)); }
 .klv__temas li:nth-child(2) { --g: 1.5deg; } .klv__temas li:nth-child(3) { --g: -2deg; } .klv__temas li:nth-child(4) { --g: 1deg; }
 /* el camino: la marca que avanza */
-.diario { position: relative; }
 .camino__linea { position: absolute; left: .55rem; width: 0; border-left: 1.5px dashed rgba(126, 97, 64, .45); pointer-events: none; }
 .camino__marca { position: absolute; left: -.5rem; top: 0; font-style: normal; font-size: .95rem; line-height: 1; color: var(--oro); transform: translateY(var(--hasta, 0px)); transition: transform .5s cubic-bezier(.3, .9, .3, 1.2); text-shadow: 0 0 8px rgba(240, 200, 110, .8); }
 .diario .entradas { padding-left: 1.4rem; }
@@ -693,3 +692,113 @@ mark.toca { cursor: pointer; }
 .camino__linea { left: 1.05rem; }
 .diario .entradas { padding-left: 1.9rem; }
 .camino__marca { font-size: 1.05rem; }
+
+/* ===================== v3.6: lista, mapa, sobres, logos ===================== */
+/* quién soy, en lista */
+.valores__t { margin: 1.2rem 0 .35rem; }
+.lista-yo { margin: 0; padding: 0; list-style: none; counter-reset: yo; display: flex; flex-direction: column; gap: .45rem; }
+.lista-yo li { counter-increment: yo; position: relative; padding-left: 1.9rem; font-size: .95rem; line-height: 1.4; }
+.lista-yo li::before { content: counter(yo) "."; position: absolute; left: 0; top: -.15rem; font: 400 1.45rem/1 var(--mano); color: var(--oro-osc); }
+.lista-yo li:nth-child(3), .lista-yo li:nth-child(4) { font: italic 400 1.1rem/1.3 var(--serif); }
+/* mi proyecto: el mapa */
+.mapa__t { font: italic 400 1.6rem/1.15 var(--serif); margin: .3rem 0 .1rem; }
+.mapa { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; margin-top: .2rem; }
+.mapa svg { width: 100%; height: 100%; max-height: 27rem; overflow: visible; }
+.tramo-base { fill: none; stroke: rgba(35, 29, 25, .35); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.tramo { fill: none; stroke: var(--tinta); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0 1; transition: stroke-dasharray 1.1s ease; filter: url(#lapiz); }
+.mapa__salida circle { fill: var(--tinta); }
+.mapa__salida text, .parada__t { font: 400 15px/1 "Reenie Beanie", cursive; fill: var(--tinta-2); text-anchor: middle; }
+.parada { cursor: pointer; outline: none; }
+.parada circle { fill: var(--papel); stroke: rgba(35, 29, 25, .45); stroke-width: 1.6; stroke-dasharray: 3 3; transition: fill .4s ease, stroke .4s ease; }
+.parada__ok { fill: none; stroke: var(--tinta); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.parada__cerrada { fill: none; stroke: rgba(35, 29, 25, .5); stroke-width: 1.3; }
+.parada.abierta circle { fill: #F1D88A; stroke: var(--tinta); stroke-dasharray: none; }
+.parada.abierta .parada__ok { opacity: 1; }
+.parada.abierta .parada__cerrada { display: none; }
+.parada.abierta .parada__t { fill: var(--tinta); }
+.parada:not(.abierta) { opacity: .6; }
+.parada:focus-visible circle { stroke: var(--oro); stroke-width: 3; }
+.parada.late { animation: latido .35s ease; transform-box: fill-box; transform-origin: center; }
+.parada--meta circle { r: 22px; }
+.placa { fill: #D9DCE0; stroke: var(--tinta); stroke-width: 1.4; }
+.placa__play { fill: var(--tinta); }
+.parada--meta .parada__t { font-size: 17px; }
+.mapa__aqui { opacity: 0; transition: opacity .6s ease 1.4s; pointer-events: none; }
+.mapa__aqui.ver { opacity: 1; }
+.mapa__aqui-t { font: 400 15px/1 "Reenie Beanie", cursive; fill: var(--oro-osc); text-anchor: middle; }
+.mapa__aqui-k { font-size: 15px; fill: var(--oro); text-anchor: middle; }
+/* actualizaciones: sobres cerrados */
+.sobres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem .9rem; margin-top: 1.1rem; }
+.sobre { position: relative; aspect-ratio: 1.55; border: 0; padding: 0; cursor: pointer; background: #F6EFE2; border-radius: 3px;
+  transform: rotate(var(--g, 0deg)); box-shadow: 0 1px 1px rgba(0, 0, 0, .1), 0 10px 16px -10px rgba(35, 29, 25, .55); transition: transform .3s ease; overflow: hidden; }
+.sobre::before { content: ""; position: absolute; inset: 0; background: linear-gradient(155deg, transparent 49.5%, rgba(35, 29, 25, .12) 50%, transparent 51%), linear-gradient(25deg, transparent 49.5%, rgba(35, 29, 25, .12) 50%, transparent 51%); }
+.sobre__solapa { position: absolute; left: 0; right: 0; top: 0; height: 58%; background: #EADFCB; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .45s ease; }
+.sobre__lacre { position: absolute; left: 50%; top: 58%; translate: -50% -50%; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #A0763F, #7E6140); color: #F6EFE2; font: italic 700 .75rem/1 var(--serif); box-shadow: 0 2px 3px rgba(0, 0, 0, .3); }
+.sobre__fecha { position: absolute; left: .55rem; bottom: .35rem; font: 400 1.2rem/1 var(--mano); color: var(--tinta); }
+.sobre:hover, .sobre:focus-visible { transform: rotate(0) translateY(-3px); }
+.sobre:hover .sobre__solapa, .sobre:focus-visible .sobre__solapa { transform: scaleY(.82); }
+/* final: logos */
+.cierre__redes { justify-content: center; margin: .2rem 0 .4rem; }
+.cierre .pegatina { padding: .35rem .6rem; }
+.cierre .pegatina span { font-size: 1.05rem; }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .mapa svg { max-height: 25rem; }
+  .sobres { gap: .9rem .7rem; }
+  .cierre .pegatina b { font-size: .74rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tramo, .sobre, .sobre__solapa, .mapa__aqui { transition: none; } }
+.mapa__t + .mano-nota { margin-top: .45rem; display: block; }
+.mapa { flex: 1 1 auto; display: block; margin-top: .4rem; }
+.mapa svg { display: block; width: 100%; height: auto; max-height: none; }
+.mapa__salida text, .parada__t, .mapa__aqui-t { font-size: 19px; }
+.parada--meta .parada__t { font-size: 21px; }
+.parada circle { r: 15px; }
+.parada--meta circle { r: 24px; }
+.mapa__aqui-t { text-anchor: end; }
+.examen [hidden] { display: none !important; }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .cierre__redes { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: .5rem; }
+  .cierre .pegatina { padding: .3rem .5rem; gap: .35rem; }
+  .cierre .pegatina span { display: none; }
+}
+
+/* ===================== v3.7: secretos más visibles y con pistas ===================== */
+@keyframes pista { 0%, 70%, 100% { filter: none; } 80% { filter: drop-shadow(0 0 6px rgba(240, 196, 100, 1)) drop-shadow(0 0 14px rgba(240, 196, 100, .7)); } }
+@keyframes pista-giro { 0%, 72%, 100% { rotate: 0deg; } 77% { rotate: -9deg; } 82% { rotate: 8deg; } 87% { rotate: -4deg; } 92% { rotate: 0deg; } }
+.libro .vela-margen:not(.hallado), .libro .espiral-margen:not(.hallado), .libro .laurel-margen:not(.hallado) { animation-duration: 4.5s, 4.5s; opacity: 1; }
+.libro mark.toca:not(.hallado) { animation-duration: 4.5s; text-decoration: underline dotted rgba(126, 97, 64, .8); text-underline-offset: 4px; }
+.libro .hoja__k.firma:not(.hallado) { animation-duration: 6s; }
+/* un destello que salta al lado de cada secreto sin encontrar */
+@keyframes destello { 0%, 100% { transform: translateY(0) scale(.85); opacity: .55; } 50% { transform: translateY(-4px) scale(1.15); opacity: 1; } }
+.vela-margen:not(.hallado)::after, .espiral-margen:not(.hallado)::after, .laurel-margen:not(.hallado)::after, mark.toca:not(.hallado)::after {
+  content: "✦"; position: absolute; top: -.55rem; right: -.6rem; font-size: .85rem; line-height: 1; color: #D9A441; pointer-events: none;
+  text-shadow: 0 0 6px rgba(240, 196, 100, .9); animation: destello 1.6s ease-in-out infinite; }
+mark.toca { position: relative; }
+/* el contador da pistas */
+.secretos-chip { pointer-events: auto; cursor: pointer; }
+.chip__pista { margin-left: .4rem; padding-left: .45rem; border-left: 1px solid rgba(239, 230, 216, .3); color: #E8C77E; animation: destello 2.2s ease-in-out infinite; display: inline-block; }
+.examen--pistas .examen__nota { white-space: pre-line; text-align: left; line-height: 1.9; }
+.etiqueta__pista { margin: .5rem 0 0; font: 400 1.15rem/1.1 var(--mano); color: var(--oro-osc); }
+/* el post-it de «piensas demasiado»: que se note cuando aparece */
+.postit-secreto { width: 12.5rem; }
+.postit-secreto.sale { animation: pegar-fuerte .9s cubic-bezier(.2, .9, .3, 1.2), brilla-postit 2.4s ease .9s; }
+@keyframes pegar-fuerte {
+  0% { opacity: 0; transform: translate(-30px, -120px) scale(1.7) rotate(-14deg); box-shadow: 0 50px 40px -10px rgba(0, 0, 0, .35); }
+  60% { opacity: 1; transform: translate(0, 6px) scale(.97) rotate(6deg); }
+  100% { opacity: 1; transform: rotate(4deg); }
+}
+@keyframes brilla-postit { 0%, 100% { filter: none; } 30% { filter: drop-shadow(0 0 12px rgba(240, 200, 90, .95)); } }
+.examen--secreta .examen__nota { line-height: 1.55; }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .chip__pista { margin-left: .3rem; padding-left: .35rem; }
+  .postit-secreto { width: 11rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vela-margen::after, .espiral-margen::after, .laurel-margen::after, mark.toca::after, .chip__pista, .postit-secreto.sale { animation: none !important; }
+}
+.examen--pistas .examen__nota { line-height: 1.4; }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .chip__pista { font-size: 0; border-left: 0; margin-left: .15rem; padding-left: 0; }
+  .chip__pista::before { content: "?"; font-size: .8rem; font-weight: 700; }
+}
