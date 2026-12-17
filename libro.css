@@ -631,3 +631,9 @@ body.rebobina .escena::after {
 @media (max-width: 760px), (max-aspect-ratio: 4/5) { .susurro { font-size: 1.6rem; } .pag1 .obsesion { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { .pag1 .s1, .pag1 .s2, .pag1 .s3, .pag1 .s4 { opacity: 1; animation: none !important; } }
 .guarda__pasa { display: none; } @media (max-width: 760px), (max-aspect-ratio: 4/5) { .guarda__pasa { display: block; } }
+
+/* v3.4: lo escondido (post-it del secreto, notas) solo sale al descubrirlo */
+.postit-secreto[hidden], .libro [hidden] { display: none !important; }
+.pag1 .que-hago { margin-top: 1.2rem; font-size: .98rem; line-height: 1.45; color: var(--tinta); opacity: 0; }
+.hoja.vista .que-hago { animation: susurra .9s ease 6.3s both; }
+@media (prefers-reduced-motion: reduce) { .pag1 .que-hago { opacity: 1; animation: none; } }
