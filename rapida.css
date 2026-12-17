@@ -1,0 +1,7 @@
+/* versión rápida: encima de papel.css */
+.rapida .legal__sec ul { padding-left: 1.1rem; }
+.rapida .legal__sec li { margin: .35rem 0; }
+.rapida h3 { margin: 1.1rem 0 .4rem; font: 400 1.5rem/1 var(--mano); }
+.rapida .r-cifra b { font: italic 600 1.6rem/1 var(--serif); }
+.rapida .r-lema { margin-top: 1.4rem; font: italic 400 1.6rem/1.2 var(--serif); }
+.rapida .r-lema span { display: block; font: italic 700 1.2rem/1 var(--serif); color: var(--oro-osc); margin-top: .3rem; }

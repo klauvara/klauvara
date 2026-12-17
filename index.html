@@ -64,6 +64,7 @@
   <link rel="stylesheet" href="libro.css">
 </head>
 <body>
+  <div class="carga" id="carga" aria-hidden="true"><i class="carga__llama"></i><span>encendiendo la vela…</span></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="lapiz"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.2"/></filter>
   </svg>
@@ -78,10 +79,13 @@
         <span class="tapa__cara">
           <span class="tapa__k" aria-hidden="true">k.</span>
           <span class="tapa__etiqueta">el cuaderno de klauvara</span>
+          <span class="tapa__filtro">solo para los que piensan demasiado.</span>
           <span class="tapa__toca">abrir el cuaderno</span>
         </span>
         <span class="tapa__dorso"></span>
       </button>
+
+      <a class="version-rapida" href="rapida.html">versión rápida</a>
 
       <button class="esquina esquina--ant" id="esquina-ant" type="button" aria-label="Página anterior" hidden></button>
       <button class="esquina esquina--sig" id="esquina-sig" type="button" aria-label="Página siguiente" hidden></button>

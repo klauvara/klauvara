@@ -141,6 +141,12 @@
   /* =====================================================
      EL LIBRO
      ===================================================== */
+  // «encendiendo la vela…» mientras carga (como mínimo un momento, para que no parpadee)
+  const carga = $('#carga');
+  if (carga) {
+    const quitar = () => setTimeout(() => { carga.classList.add('fuera'); setTimeout(() => carga.remove(), 700); }, Math.max(0, 700 - performance.now()));
+    if (document.readyState === 'complete') quitar(); else addEventListener('load', quitar, { once: true });
+  }
   const libro = $('#libro'), tapa = $('#tapa'), almacen = $('#almacen');
   const izq = $('#ranura-izq'), der = $('#ranura-der');
   const btnSig = $('#esquina-sig'), btnAnt = $('#esquina-ant');

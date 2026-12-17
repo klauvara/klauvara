@@ -1000,3 +1000,28 @@ mark.subraya::after {
 @media (prefers-reduced-motion: reduce) { mark.subraya::after { animation: none !important; transform: none !important; } }
 /* en el mapa, solo «100.000» va subrayado */
 .mapa__pie b { background: none !important; }
+
+/* ===================== v3.12: carga, frase de la tapa y versión rápida ===================== */
+.carga { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  background: radial-gradient(ellipse at 50% 45%, #1C1612, #0B0A09 70%); color: #E9DCC6; font: italic 400 1.15rem/1 var(--serif), Georgia, serif; letter-spacing: .02em;
+  transition: opacity .6s ease, visibility .6s; animation: carga-fuera .6s ease 5s forwards; }
+.carga.fuera { opacity: 0; visibility: hidden; }
+.carga__llama { width: .7rem; height: 1.15rem; border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 70%, #FFF3C9, #FFC25E 45%, #E3792B 75%, transparent 78%);
+  box-shadow: 0 0 22px 8px rgba(255, 180, 90, .35); animation: titila-carga 1.4s ease-in-out infinite; transform-origin: 50% 90%; }
+.carga span { opacity: .85; }
+@keyframes titila-carga { 0%, 100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.08, .94) rotate(3deg); } }
+@keyframes carga-fuera { to { opacity: 0; visibility: hidden; } }
+.tapa__filtro { margin-top: .9rem; font: italic 400 .95rem/1.2 var(--serif); color: rgba(239, 230, 216, .78); }
+.version-rapida { position: absolute; left: 50%; bottom: -2.1rem; z-index: 21; transform: translateX(-50%); white-space: nowrap;
+  font: 500 .68rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(239, 230, 216, .5); text-decoration: none; padding: .4rem .6rem; }
+.version-rapida:hover, .version-rapida:focus-visible { color: rgba(239, 230, 216, .9); text-decoration: underline; }
+.libro.abierto .version-rapida { display: none; }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .version-rapida { bottom: calc(4% + env(safe-area-inset-bottom)); }
+  .libro .tapa__toca { bottom: calc(9% + 1.6rem); }
+}
+@media (prefers-reduced-motion: reduce) { .carga__llama { animation: none; } }
+/* en el ordenador, centrado bajo la tapa (que está en la mitad derecha del libro) */
+.version-rapida { left: calc(var(--pw) * 1.5); }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) { .version-rapida { left: 50%; } }
