@@ -147,7 +147,8 @@
   const todas = $$('.hoja', almacen);
   let abierto = false, ocupado = false, pos = 0;
   const movil = () => mqMovil.matches;
-  const lista = () => movil() ? todas.filter(h => !h.dataset.soloEscritorio) : todas;
+  const tieneHazlo = () => { try { return JSON.parse(guardado('klv-secretos3') || '[]').length >= 5; } catch (e) { return false; } };
+  const lista = () => todas.filter(h => (!movil() || !h.dataset.soloEscritorio) && (!h.dataset.soloHazlo || tieneHazlo()));
   const total = () => movil() ? lista().length : Math.ceil(lista().length / 2);
   const visibles = p => movil() ? [null, lista()[p]] : [lista()[p * 2], lista()[p * 2 + 1]];
 
@@ -164,7 +165,7 @@
       if (!h.classList.contains('vista')) { h.classList.add('vista'); escribir(h); if (h.classList.contains('op')) llenarBarra(); if (h.classList.contains('diario')) recorrerCamino(h); if (h.querySelector('.mapa')) pintarMapa(h); }
     });
   }
-  const numeradas = todas.filter(h => !h.classList.contains('hoja--guarda'));
+  const numeradas = todas.filter(h => !h.classList.contains('hoja--guarda') && !h.dataset.soloHazlo);
   numeradas.forEach((h, k) => { const n = h.querySelector('.hoja__n'); if (n) n.textContent = `página ${k + 1} de ${numeradas.length}`; });
   $$('.indice button').forEach(b => { const k = numeradas.findIndex(h => h.dataset.seccion === b.dataset.ir); const n = b.querySelector('b'); if (n && k >= 0) n.textContent = k + 1; });
   function pintar() {
@@ -356,8 +357,18 @@
       pistas: ['quien llega al final, firma.', 'mantén pulsada la «k.» de la última página.'],
       contenido: () => ({ et: 'página escondida', fig: $('#pagina-escondida').innerHTML, titulo: 'a la Claudia que empezaba', nota: 'No pares. Aunque creas que te estás equivocando o que no es real: lo es, y puedes hacerlo. Da igual quién o cuántos te digan que no.' }) },
   ];
-  // [RELLENAR: carta para cuando llegue a 100k]
-  const CARTA_100K = '[RELLENAR: carta para cuando llegue a 100k]';
+  // la carta que se abre sola al llegar a 100.000 (cambia «6.540» por la cifra del día que la cierres)
+  const CARTA_100K = `si estás leyendo esto, lo hemos conseguido.
+100.000.
+no sé dónde estarás tú ahora mismo. yo, probablemente, mirando esa maldita placa sin creérmelo.
+te cuento algo: cuando escribí esta carta íbamos por 6.540. todavía no sabía si iba a llegar. a veces ni siquiera sabía si debía intentarlo.
+de pequeña subía vídeos a YouTube. luego lo dejé, por miedo a que se rieran. años después volví sin enseñar la cara, y fallé seis veces. hasta que hice lo que más miedo me daba.
+y aquí estamos.
+no lo he hecho sola. lo has hecho tú también, cada vez que te quedaste a ver un vídeo entero, que me escribiste o que volviste a mirar por dónde íbamos.
+así que esto va para la niña que lo dejó por miedo, y para ti, si ahora mismo eres esa niña con otra cosa.
+no lo dejes.
+haz cosas difíciles.
+— k.`;
   const SECRETOS = SECRETOS_CFG.map(x => x.id);
   const CLAVE_SECRETOS = 'klv-secretos3', CLAVE_PISTAS = 'klv-pistas3';
   const leer = k => { try { return JSON.parse(guardado(k) || '[]'); } catch (e) { return []; } };
@@ -377,7 +388,8 @@
     hallados.push(id); guardado(CLAVE_SECRETOS, JSON.stringify(hallados)); verCuenta(); sonar('secreto');
     if (hallados.length === SECRETOS.length) {
       // el mensaje final espera a que cierres lo que esté abierto
-      const t = setInterval(() => { if (examen.hidden && dialogoNota.hidden && !ocupado) { clearInterval(t); todosLosSecretos(); } }, 600);
+      cargarFirmas();
+      const t = setInterval(() => { if (examen.hidden && dialogoNota.hidden && !ocupado) { clearInterval(t); pintar(); todosLosSecretos(); } }, 600);
     }
     return true;
   }
@@ -388,7 +400,63 @@
     if (nuevo && hallados.length < SECRETOS.length) setTimeout(() => avisar(`${palabra()}`), 400);
   }
   function todosLosSecretos() {
-    mostrar({ clase: 'secreta final', et: `${SECRETOS.length}/${SECRETOS.length}`, titulo: SECRETOS_CFG.map(x => x.letra).join('') + '.', nota: 'ya me conoces demasiado.\nmándame esta palabra por Instagram y hablamos.', href: 'https://ig.me/m/klauvara', boton: 'escribirme por Instagram ↗' });
+    const firmado = guardado('klv-firmado');
+    const regalo = `<p class="regalo__t">esto es tuyo. para los días raros.</p>
+      <div class="regalo__fondos">
+        <a class="regalo__fondo" href="fondo-atardecer.jpg" download="klauvara-haz-cosas-dificiles.jpg"><img src="fondo-atardecer-mini.webp" alt="Fondo de pantalla: atardecer en el mar con «haz cosas difíciles.»" width="240" height="520"><span>descargar ↓</span></a>
+        <a class="regalo__fondo" href="fondo-pagina.jpg" download="klauvara-para-los-dias-raros.jpg"><img src="fondo-pagina-mini.webp" alt="Fondo de pantalla: página de cuaderno «para los días raros»" width="240" height="520"><span>descargar ↓</span></a>
+      </div>` + (firmado ? firmadoHTML(firmado) : `
+      <form class="firmar" id="form-firmar" novalidate>
+        <label for="firmar-nombre">¿quieres que tu nombre se quede en este cuaderno? deja tu @</label>
+        <div class="firmar__fila"><input id="firmar-nombre" name="nombre" maxlength="31" placeholder="@tu_nombre" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit">firmar el cuaderno</button></div>
+        <input class="hp" type="text" name="k_trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="firmar__msg" aria-live="polite">se verá en una página escondida del cuaderno.</p>
+      </form>`);
+    mostrar({ clase: 'secreta final', et: `${SECRETOS.length}/${SECRETOS.length}`, titulo: SECRETOS_CFG.map(x => x.letra).join('') + '.', nota: 'ya me conoces demasiado.', extra: regalo, href: 'https://ig.me/m/klauvara', boton: 'escribirme por Instagram ↗' });
+  }
+  const limpiaNombre = n => String(n || '').replace(/[<>&"']/g, '');
+  const firmadoHTML = n => `<p class="firmar__hecho">firmado ✓ <b>@${limpiaNombre(n)}</b> ya está en la última página. <button type="button" class="firmar__ver">verla →</button></p>`;
+  document.addEventListener('submit', e => {
+    if (e.target.id !== 'form-firmar') return;
+    e.preventDefault();
+    const f = e.target, msg = f.querySelector('.firmar__msg');
+    if (f.elements.k_trap.value) return;
+    const nombre = f.elements.nombre.value.trim().replace(/^@+/, '');
+    if (!/^[\p{L}\p{N}._]{2,30}$/u.test(nombre)) { msg.textContent = 'solo letras, números, puntos y guiones bajos (de 2 a 30).'; f.elements.nombre.focus(); return; }
+    if (guardado('klv-firmado')) return;
+    fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ tipo: 'hazlo', nombre }) }).catch(() => {});
+    guardado('klv-firmado', nombre);
+    f.outerHTML = firmadoHTML(nombre);
+    ponerFirmas([{ nombre, fecha: new Date().toISOString().slice(0, 10), propia: true }]);
+    sonar('secreto');
+    if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'hazlo-firma', event: true });
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.firmar__ver')) return;
+    cerrarDialogos(); setTimeout(() => irA('firmas'), 150);
+  });
+  // "los que lo leyeron todo": las firmas vienen del Apps Script (pestaña "hazlo")
+  function ponerFirmas(fs) {
+    const ol = $('#firmas-lista'); if (!ol) return;
+    const ya = new Set($$('li', ol).map(li => li.dataset.n));
+    fs.forEach(f => {
+      const n = String(f.nombre || '').replace(/^@+/, '').slice(0, 30); if (!n || ya.has(n.toLowerCase())) return; ya.add(n.toLowerCase());
+      const li = document.createElement('li'); li.dataset.n = n.toLowerCase(); li.style.setProperty('--g', (Math.random() * 6 - 3).toFixed(1) + 'deg');
+      const b = document.createElement('span'); b.className = 'firmas__n'; b.textContent = '@' + n; li.appendChild(b);
+      const [y, m, d] = String(f.fecha || '').split('-').map(Number);
+      if (d) { const s = document.createElement('small'); s.textContent = `${d} ${MESES_CORTOS[m - 1]} ${y}`; li.appendChild(s); }
+      if (f.propia) li.classList.add('propia');
+      ol.appendChild(li);
+    });
+    const v = $('#firmas-vacio'); if (v) v.hidden = !!ol.children.length;
+  }
+  const MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  let firmasPedidas = false;
+  function cargarFirmas() {
+    if (firmasPedidas || !tieneHazlo()) return; firmasPedidas = true;
+    const mia = guardado('klv-firmado');
+    fetch(SCRIPT_URL + '?hazlo=1').then(r => r.json()).then(d => ponerFirmas((d && d.firmas) || [])).catch(() => {})
+      .finally(() => { if (mia) ponerFirmas([{ nombre: mia, propia: true }]); });
   }
   const enCuaderno = e => !e.target.closest('.vuela') && !e.target.closest('#almacen');
 
@@ -585,6 +653,7 @@
     $('#examen-fig').innerHTML = o.fig || '';
     $('#examen-t').textContent = o.titulo || '';
     $('#examen-nota').textContent = o.nota || '';
+    $('#examen-extra').innerHTML = o.extra || '';
     const ir = $('#examen-ir');
     ir.hidden = !(o.href || o.ir || o.boton);
     ir.href = o.href || '#'; ir.textContent = o.boton || 'abrir ↗';
@@ -636,11 +705,12 @@
   const mias = (() => { try { return JSON.parse(guardado('klv-notas') || '[]'); } catch (e) { return []; } })();
   const trasFijadas = () => muro.querySelector('.postit:not(.postit--fijada)');
   mias.slice(0, 2).forEach(n => muro.insertBefore(postit(n, true), trasFijadas()));
-  fetch(SCRIPT_URL + '?huellas=1').then(r => r.json()).then(lista => {
-    if (!Array.isArray(lista)) return;
+  fetch(SCRIPT_URL + '?huellas=1').then(r => r.json()).then(d => {
+    const lista = Array.isArray(d) ? d : (d && d.huellas) || [];
     lista.slice(0, 3).forEach(n => { if (n && n.nota) muro.insertBefore(postit({ nota: String(n.nota), nombre: String(n.nombre || n.usuario || ''), color: n.color }, false), hueco); });
   }).catch(() => {});
   hueco.addEventListener('click', () => { sonar('clic'); abrirDialogo(dialogoNota); });
+  cargarFirmas();
   const quedan = $('#quedan'), area = formNota.elements.nota;
   area.addEventListener('input', () => { quedan.textContent = 180 - area.value.length; });
   formNota.addEventListener('submit', ev => {

@@ -951,3 +951,35 @@ mark.subraya { transition: none; background-size: 0% 58%; white-space: nowrap; }
 .libro .firma-k.firmando { animation: none !important; }
 .libro .firma-k.firmada { animation: firmada .6s ease !important; }
 .libro .espiral-margen.gira { animation-delay: 0s !important; }
+
+/* ===================== v3.10: el regalo de HAZLO y las firmas ===================== */
+.examen__extra:empty { display: none; }
+.examen__extra { margin: .2rem 0 .9rem; }
+.examen--final .examen__caja { width: min(26rem, 94vw); }
+.regalo__t { margin: 0 0 .6rem; font: 400 1.55rem/1.05 var(--mano); color: #F1D88A; }
+.regalo__fondos { display: flex; justify-content: center; gap: .9rem; }
+.regalo__fondo { display: flex; flex-direction: column; align-items: center; gap: .35rem; text-decoration: none; color: #F3E7DA; font: 500 .72rem/1 var(--sans); letter-spacing: .06em; }
+.regalo__fondo img { width: 5.6rem; height: auto; border-radius: 6px; box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .8); transition: transform .25s ease; }
+.regalo__fondo:nth-child(1) img { transform: rotate(-3deg); } .regalo__fondo:nth-child(2) img { transform: rotate(2.5deg); }
+.regalo__fondo:hover img, .regalo__fondo:focus-visible img { transform: translateY(-4px) rotate(0); }
+.regalo__fondo span { padding: .35rem .7rem; border: 1px solid rgba(243, 231, 218, .45); border-radius: 99px; }
+.firmar { margin: 1.1rem 0 0; text-align: left; }
+.firmar label { display: block; margin-bottom: .45rem; font: 400 1.35rem/1.05 var(--mano); color: #F3E7DA; text-align: center; }
+.firmar__fila { display: flex; gap: .4rem; }
+.firmar input[name="nombre"] { flex: 1; min-width: 0; padding: .6rem .8rem; border: 1px solid rgba(243, 231, 218, .4); border-radius: 99px; background: rgba(0, 0, 0, .25); color: #F3E7DA; font: 400 .95rem/1 var(--sans); }
+.firmar input[name="nombre"]::placeholder { color: rgba(243, 231, 218, .5); }
+.firmar button { padding: .6rem .9rem; border: 0; border-radius: 99px; background: #F1D88A; color: #2A0F13; font: 600 .78rem/1 var(--sans); cursor: pointer; white-space: nowrap; }
+.firmar__msg { margin: .45rem 0 0; font: 400 .74rem/1.3 var(--sans); color: rgba(243, 231, 218, .7); text-align: center; }
+.firmar__hecho { margin: 1rem 0 0; font: 400 1.4rem/1.1 var(--mano); color: #F1D88A; }
+.firmar__hecho b { font-weight: 400; color: #F3E7DA; }
+.firmar__ver { border: 0; background: none; color: #F3E7DA; font: inherit; text-decoration: underline; cursor: pointer; }
+/* la página escondida */
+.firmas { align-items: flex-start; }
+.firmas__t { margin: .4rem 0 .2rem; font: italic 400 clamp(1.8rem, 4.5vh, 2.6rem)/1.05 var(--serif); }
+.firmas__t em { background: linear-gradient(transparent 58%, rgba(242, 212, 80, .7) 58%); font-style: italic; }
+.firmas__lista { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; align-content: flex-start; overflow: auto; max-height: 62%; }
+.firmas__lista li { display: flex; flex-direction: column; transform: rotate(var(--g, 0deg)); }
+.firmas__n { font: 400 1.9rem/1 var(--mano); color: var(--tinta); }
+.firmas__lista small { font: 500 .62rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--oro-osc); margin-top: .1rem; }
+.firmas__lista li.propia .firmas__n { background: linear-gradient(transparent 55%, rgba(242, 212, 80, .7) 55%); }
+.firmas__vacio { margin-top: 1rem; font: 400 1.4rem/1.1 var(--mano); color: var(--tinta-2); }
