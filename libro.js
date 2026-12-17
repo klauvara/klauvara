@@ -367,7 +367,7 @@
   document.addEventListener('click', e => {
     const v = e.target.closest('.vela-margen'); if (!v || !enCuaderno(e)) return;
     v.classList.add('encendida'); hallar('vela');
-    setTimeout(() => mostrar({ et: 'secreto', titulo: 'burdeos', nota: 'Cuando no me sale nada, me pongo música. Literalmente. Esta es mi playlist para esos días.', href: v.dataset.href || '', boton: v.dataset.href ? 'escucharla en Spotify ↗' : '[RELLENAR enlace de la playlist]' }), quieto ? 0 : 900);
+    setTimeout(() => mostrar({ clase: 'secreta', et: 'secreto · la vela', fig: '<figure class="sec-fig sec-fig--disco"><img src="secreto-playlist.webp" alt="Portada de la playlist «enciende la vela»"><figcaption>mi playlist · 33 canciones</figcaption></figure>', titulo: 'enciende la vela', nota: 'Cuando no me sale nada, me pongo música. Literalmente. Esta es la playlist que suena en esos días. Se llama igual que este secreto.', href: v.dataset.href || '', boton: v.dataset.href ? 'escucharla en Spotify ↗' : '[RELLENAR enlace de la playlist]' }), quieto ? 0 : 900);
   });
   // 2. mi firma "k." pulsada 3 veces: una página escondida
   let toques = 0, ultimoToque = 0;
@@ -383,7 +383,7 @@
   function notaMargen(id, nota) { const n = $('#' + nota, libro); if (n) { n.hidden = false; n.classList.add('sale'); } hallar(id); }
   document.addEventListener('click', e => {
     if (!enCuaderno(e)) return;
-    if (e.target.closest('.espiral-margen')) { e.target.closest('.espiral-margen').classList.add('gira'); hallar('espiral'); setTimeout(() => mostrar({ clase: 'secreta', et: 'secreto · la espiral', titulo: 'verano de 2024', nota: 'Sentía que mi vida iba en piloto automático, sin motivación. Me acordé de lo que quería de pequeña y me pregunté: ¿cuándo dejé de quererlo? Empecé ese verano, y por eso hoy estoy aquí. Todo tiene un sentido: cada decisión tiene consecuencias. Como en Life is Strange, el videojuego, donde una espiral te deja rebobinar el tiempo y ver cómo cambia todo según lo que eliges. Por eso hay espirales en este cuaderno.' }), quieto ? 0 : 700); }
+    if (e.target.closest('.espiral-margen')) { e.target.closest('.espiral-margen').classList.add('gira'); hallar('espiral'); setTimeout(() => mostrar({ clase: 'secreta', et: 'secreto · la espiral', fig: '<figure class="sec-fig sec-fig--polaroid"><img src="historia-mirada.webp" alt="Claudia mirando por la ventana"><figcaption>piloto automático</figcaption></figure>', titulo: 'verano de 2024', nota: 'Sentía que mi vida iba en piloto automático, sin motivación. Me acordé de lo que quería de pequeña y me pregunté: ¿cuándo dejé de quererlo? Empecé ese verano, y por eso hoy estoy aquí. Todo tiene un sentido: cada decisión tiene consecuencias. Como en Life is Strange, el videojuego, donde una espiral te deja rebobinar el tiempo y ver cómo cambia todo según lo que eliges. Por eso hay espirales en este cuaderno.' }), quieto ? 0 : 700); }
     if (e.target.closest('mark.toca')) { notaMargen('subrayado', 'nota-subrayado'); sonar('examinar'); }
   });
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('mark.toca')) { e.preventDefault(); e.target.click(); } });
@@ -391,7 +391,7 @@
   document.addEventListener('click', e => {
     if (!e.target.closest('.laurel-margen') || !enCuaderno(e)) return;
     hallar('laurel');
-    setTimeout(() => mostrar({ clase: 'secreta', et: 'secreto · mi recomendación', titulo: 'Shrek. Sí, Shrek.', nota: 'Es más profunda de lo que parece. Todo te vende un molde: sé así, compra esto, encaja. Shrek no gana por volverse presentable: gana por seguir siendo un ogro y encontrar a quien le quiere así. Lo raro no es el problema. Lo que atrapa no es el envoltorio, es lo que hay debajo.', ir: 'muro', boton: 'déjame tu recomendación en el muro →' }), quieto ? 0 : 500);
+    setTimeout(() => mostrar({ clase: 'secreta', et: 'secreto · te recomiendo una peli', fig: '<figure class="sec-fig sec-fig--collage"><img src="secreto-shrek.webp" alt="Tres escenas de la película Shrek"></figure>', titulo: 'Shrek. Sí, Shrek.', nota: 'Te voy a recomendar una película, y no es la típica. Antes de que te rías de mí: es más profunda de lo que parece. Todo te vende un molde: sé así, compra esto, encaja. Shrek no gana por volverse presentable: gana por seguir siendo un ogro y encontrar a quien le quiere así. Lo raro no es el problema. Lo que atrapa no es el envoltorio, es lo que hay debajo.', ir: 'muro', boton: 'déjame tu recomendación en el muro →' }), quieto ? 0 : 500);
   });
 
   /* =====================================================
@@ -455,7 +455,7 @@
     cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
     const t = e.target;
     cursor.classList.toggle('lupa', !!t.closest('.polaroid, [data-examinar]'));
-    cursor.classList.toggle('sobre', !!t.closest('a, button, .tapa, .polaroid, [data-examinar]'));
+    cursor.classList.toggle('encima', !!t.closest('a, button, .tapa, .polaroid, [data-examinar]'));
   }, { passive: true });
   document.addEventListener('mouseleave', () => document.body.classList.remove('con-cursor'));
 
@@ -678,6 +678,8 @@
       requestAnimationFrame(() => { t.style.strokeDasharray = `${frac} 1`; });
       if (frac > 0 && frac < 1) aqui = [t, frac];
     });
+    const pn = hoja.querySelector('[data-mapa-n]'), pp = hoja.querySelector('[data-mapa-p]');
+    if (pn && subs) { pn.textContent = miles(subs); pp.textContent = subs >= 100000 ? '¡la placa!' : `faltan ${miles(100000 - subs)}`; }
     const m = $('#mapa-aqui', hoja) || svg.querySelector('.mapa__aqui');
     if (m && aqui) {
       try { const pt = aqui[0].getPointAtLength(aqui[0].getTotalLength() * aqui[1]); m.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`); m.classList.add('ver'); } catch (e) {}
