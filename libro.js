@@ -163,7 +163,7 @@
     [...ranura.children].forEach(c => { if (c !== h) guardar(c); });
     if (!h) return;
     h.hidden = false; h.classList.remove('izq', 'der'); h.classList.add(lado);
-    h.style.cssText = ''; ranura.appendChild(h); h.removeAttribute('inert');
+    h.style.cssText = ''; if (h.parentNode !== ranura) ranura.appendChild(h); h.removeAttribute('inert');
   }
   function marcarVistas() {
     $$('.hoja', libro).forEach(h => {
@@ -283,6 +283,8 @@
     pintar();
   }
   tapa.addEventListener('click', abrir);
+  // la etiqueta del interior de la tapa se pega una sola vez
+  document.addEventListener('animationend', e => { if (e.animationName === 'aparece2') { const g = e.target.closest('.guarda--inicio'); if (g) g.classList.add('pegada'); } });
 
   btnSig.addEventListener('click', () => pasar(1));
   btnAnt.addEventListener('click', () => pasar(-1));
@@ -351,7 +353,7 @@
   const SECRETOS_CFG = [
     { id: 'vela', letra: 'H', donde: 'la vela',
       pistas: ['algunas cosas solo se ven con luz.', 'enciende la vela de la primera página.'],
-      contenido: el => ({ et: 'secreto · la vela', fig: fig('secreto-playlist.webp', 'Portada de la playlist «enciende la vela»', 'mi playlist · 33 canciones', 'sec-fig--disco'), titulo: 'enciende la vela', nota: 'Cuando no me sale nada, me pongo música. Literalmente. Esta es la playlist que suena en esos días. Se llama igual que este secreto.', href: el.dataset.href || '', boton: 'escucharla en Spotify ↗' }) },
+      contenido: el => ({ et: 'secreto · la vela', fig: fig('secreto-playlist.webp', 'Portada de la playlist «enciende la vela»', 'mi playlist · 33 canciones', 'sec-fig--disco'), titulo: 'enciende la vela', nota: 'Mi lista de noche. Vela encendida, luz baja y pensar demasiado a las doce. Lana Del Rey, Amy Winehouse, Portishead… Todo lento y un poco triste, pero triste con elegancia. Cuando no me sale nada, me pongo esta.', href: el.dataset.href || '', boton: 'escucharla en Spotify ↗' }) },
     { id: 'espiral', letra: 'A', donde: 'la espiral',
       pistas: ['cada decisión cambia la historia.', 'busca una espiral en el margen de «el camino».'],
       contenido: () => ({ et: 'secreto · la espiral', fig: fig('historia-mirada.webp', 'Claudia mirando por la ventana', 'piloto automático', 'sec-fig--polaroid'), titulo: 'verano de 2024', nota: 'Verano de 2024. Mi vida iba en piloto automático. Me acordé de lo que quería de pequeña y me pregunté: ¿cuándo dejé de quererlo? Ese verano empecé. Cada decisión tiene consecuencias.' }) },

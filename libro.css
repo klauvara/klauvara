@@ -1025,3 +1025,22 @@ mark.subraya::after {
 /* en el ordenador, centrado bajo la tapa (que está en la mitad derecha del libro) */
 .version-rapida { left: calc(var(--pw) * 1.5); }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) { .version-rapida { left: 50%; } }
+
+/* ===================== v3.13: la etiqueta del interior de la tapa se pega al aparecer ===================== */
+.libro.abierto .guarda--inicio .etiqueta, .libro.abierto .guarda--inicio > :not(.etiqueta) { animation: none; }
+.guarda--inicio .etiqueta, .guarda--inicio > :not(.etiqueta), .guarda--inicio .etiqueta__celo { opacity: 0; }
+.libro.abierto .guarda--inicio.vista .etiqueta { animation: etiqueta-pega .8s cubic-bezier(.2, .9, .3, 1.15) .05s forwards; }
+.libro.abierto .guarda--inicio.vista .etiqueta__celo { animation: celo-pega .3s ease .8s forwards; }
+.libro.abierto .guarda--inicio.vista > :not(.etiqueta) { animation: aparece2 .5s ease .9s forwards; }
+@keyframes etiqueta-pega {
+  0% { opacity: 0; transform: translateY(-1.6rem) scale(1.12) rotate(-9deg); filter: drop-shadow(0 26px 22px rgba(0, 0, 0, .5)); }
+  60% { opacity: 1; transform: translateY(.15rem) scale(.98) rotate(-1deg); }
+  100% { opacity: 1; transform: rotate(-2deg); }
+}
+@keyframes celo-pega { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aparece2 { from { opacity: 0; } to { opacity: 1; } }
+.vuela .guarda--inicio .etiqueta, .vuela .guarda--inicio > *, .vuela .guarda--inicio .etiqueta__celo { opacity: 1; animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .guarda--inicio .etiqueta, .guarda--inicio > *, .guarda--inicio .etiqueta__celo { opacity: 1 !important; animation: none !important; }
+}
+.libro .guarda--inicio.pegada .etiqueta, .libro .guarda--inicio.pegada > *, .libro .guarda--inicio.pegada .etiqueta__celo { animation: none !important; opacity: 1; }
