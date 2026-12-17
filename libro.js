@@ -161,7 +161,7 @@
   function marcarVistas() {
     $$('.hoja', libro).forEach(h => {
       if (h.closest('.vuela')) return;
-      if (!h.classList.contains('vista')) { h.classList.add('vista'); escribir(h); if (h.classList.contains('op')) llenarBarra(); }
+      if (!h.classList.contains('vista')) { h.classList.add('vista'); escribir(h); if (h.classList.contains('op')) llenarBarra(); if (h.classList.contains('diario')) recorrerCamino(h); }
     });
   }
   const numeradas = todas.filter(h => !h.classList.contains('hoja--guarda'));
@@ -175,6 +175,7 @@
     btnSig.hidden = !abierto || pos >= total() - 1;
     actualizarMarcas();
     if (abierto && tapa.hidden) setTimeout(marcarVistas, 60);
+    setTimeout(() => visibles(pos).forEach(h => h && h.classList.contains('diario') && moverMarca(h)), 700);
   }
   function seccionActual() { const [a, b] = visibles(pos); return (b || a)?.dataset.seccion || (a || b)?.dataset.seccion; }
   function actualizarMarcas() {
@@ -340,7 +341,10 @@
      ===================================================== */
   const SECRETOS = ['vela', 'firma', 'espiral', 'subrayado', 'laurel'];
   let hallados = []; try { hallados = JSON.parse(guardado('klv-secretos2') || '[]').filter(x => SECRETOS.includes(x)); } catch (e) {}
-  function verCuenta() { $$('[data-cuenta]').forEach(x => x.textContent = `secretos: ${hallados.length}/${SECRETOS.length}`); }
+  function verCuenta() {
+    $$('[data-cuenta]').forEach(x => x.textContent = `secretos: ${hallados.length}/${SECRETOS.length}`);
+    $$('[data-cuenta-corta]').forEach(x => x.textContent = `${hallados.length}/${SECRETOS.length}`);
+  }
   verCuenta();
   hallados.forEach(id => $$(`[data-secreto="${id}"]`).forEach(x => x.classList.add('hallado')));
   function hallar(id) {
@@ -409,8 +413,8 @@
   const pausa = ms => new Promise(res => setTimeout(res, ms));
   async function rebobinarHistoria(hoja) {
     const items = $$('li', hoja).reverse();
-    for (const li of items) { li.classList.add('atras'); await pausa(130); }
-    setTimeout(() => items.forEach(li => li.classList.remove('atras')), 1400);
+    for (const li of items) { li.classList.add('atras'); moverMarca(hoja); await pausa(130); }
+    setTimeout(() => { items.forEach(li => li.classList.remove('atras')); moverMarca(hoja); }, 1400);
   }
   async function rebobinar() {
     if (!abierto || ocupado || rebobinando || pos === 0) return;
@@ -591,6 +595,43 @@
     libro.classList.add('cerrado');
     setTimeout(() => { abierto = false; pos = 0; izq.style.visibility = 'hidden'; $$('.hoja.vista').forEach(h => h.classList.remove('vista')); pintar(); tapa.focus({ preventScroll: true }); }, quieto ? 0 : 1150);
   });
+
+  /* =====================================================
+     EL CAMINO: una marca en el margen avanza entrada a entrada
+     ===================================================== */
+  function moverMarca(hoja) {
+    const ol = hoja && hoja.querySelector('#entradas'); const linea = hoja && hoja.querySelector('.camino__linea');
+    if (!ol || !linea) return;
+    linea.style.top = ol.offsetTop + 'px'; linea.style.height = ol.offsetHeight + 'px';
+    const hechas = $$('li', ol).filter(li => li.classList.contains('ve') && !li.classList.contains('atras'));
+    const li = hechas[hechas.length - 1];
+    linea.style.setProperty('--hasta', li ? (li.offsetTop - ol.offsetTop + 6) + 'px' : '0px');
+    linea.classList.toggle('en-marcha', !!li);
+  }
+  async function recorrerCamino(hoja) {
+    const lis = $$('#entradas li', hoja);
+    if (quieto) { lis.forEach(li => li.classList.add('ve')); moverMarca(hoja); return; }
+    lis.forEach(li => li.classList.remove('ve'));
+    const ol = hoja.querySelector('#entradas');
+    for (let k = 0; k < 60 && !(ol && ol.offsetHeight); k++) await pausa(100); // espera a que la página esté a la vista
+    await pausa(300);
+    for (const li of lis) { li.classList.add('ve'); moverMarca(hoja); await pausa(520); }
+  }
+
+  /* =====================================================
+     ACTUALIZACIONES: se leen de actualizaciones.txt (fecha | texto)
+     ===================================================== */
+  fetch('actualizaciones.txt?v=' + Date.now()).then(r => r.ok ? r.text() : '').then(t => {
+    const filas = t.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#') && l.includes('|')).slice(0, 5);
+    const ol = document.getElementById('act-lista'); if (!filas.length || !ol) return;
+    ol.textContent = '';
+    filas.forEach(l => {
+      const k = l.indexOf('|'); const li = document.createElement('li');
+      const d = document.createElement('span'); d.className = 'dia'; d.textContent = l.slice(0, k).trim();
+      const p = document.createElement('p'); p.textContent = l.slice(k + 1).trim();
+      li.append(d, p); ol.append(li);
+    });
+  }).catch(() => {});
 
   // estado inicial: cuaderno cerrado sobre la mesa
   izq.style.visibility = 'hidden';

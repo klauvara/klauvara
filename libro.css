@@ -637,3 +637,59 @@ body.rebobina .escena::after {
 .pag1 .que-hago { margin-top: 1.2rem; font-size: .98rem; line-height: 1.45; color: var(--tinta); opacity: 0; }
 .hoja.vista .que-hago { animation: susurra .9s ease 6.3s both; }
 @media (prefers-reduced-motion: reduce) { .pag1 .que-hago { opacity: 1; animation: none; } }
+
+/* ===================== v3.5 (estructura tipo "sobre mí / el proyecto / actualizaciones") ===================== */
+/* [01] lo que defiendo */
+.valores__t { margin: 1.1rem 0 .2rem; font: 400 1.35rem/1 var(--mano); color: var(--oro-osc); }
+.valores { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem .9rem; font: italic 400 1.02rem/1.35 var(--serif); }
+.valores li::before { content: "✦ "; font-style: normal; font-size: .7em; color: var(--oro); }
+/* [02] qué es Klauvara */
+.klv__t { font: italic 400 1.75rem/1.15 var(--serif); margin: .4rem 0 .8rem; }
+.klv__temas { list-style: none; margin: .9rem 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.klv__temas li { font: 400 1.3rem/1 var(--mano); padding: .25rem .6rem; border: 1px solid rgba(35, 29, 25, .35); border-radius: 999px; transform: rotate(var(--g, -1deg)); }
+.klv__temas li:nth-child(2) { --g: 1.5deg; } .klv__temas li:nth-child(3) { --g: -2deg; } .klv__temas li:nth-child(4) { --g: 1deg; }
+/* el camino: la marca que avanza */
+.diario { position: relative; }
+.camino__linea { position: absolute; left: .55rem; width: 0; border-left: 1.5px dashed rgba(126, 97, 64, .45); pointer-events: none; }
+.camino__marca { position: absolute; left: -.5rem; top: 0; font-style: normal; font-size: .95rem; line-height: 1; color: var(--oro); transform: translateY(var(--hasta, 0px)); transition: transform .5s cubic-bezier(.3, .9, .3, 1.2); text-shadow: 0 0 8px rgba(240, 200, 110, .8); }
+.diario .entradas { padding-left: 1.4rem; }
+#entradas li { transition: opacity .45s ease, filter .45s ease, transform .45s ease; }
+.vista #entradas li:not(.ve) { opacity: .18; filter: blur(1px); }
+/* [03] actualizaciones */
+.act__lista { margin-top: .9rem; }
+.act__lista li { grid-template-columns: 5.6rem 1fr; padding-bottom: .55rem; border-bottom: 1px dashed rgba(35, 29, 25, .18); }
+/* final: enlaces discretos, como una firma */
+.cierre__donde { margin: 1.3rem 0 .3rem; font: 400 1.3rem/1 var(--mano); color: var(--oro-osc); }
+.cierre__redes { margin: 0; font-size: .88rem; line-height: 1.7; }
+.cierre__redes a, .cierre__correo a { color: var(--tinta); text-decoration: underline; text-decoration-color: rgba(176, 138, 91, .6); text-underline-offset: 3px; }
+.cierre__correo { margin: .2rem 0 0; font-size: .88rem; }
+/* secretos: una pista sutil para que se intuya dónde tocar */
+@keyframes pista { 0%, 84%, 100% { filter: none; } 90% { filter: drop-shadow(0 0 5px rgba(240, 196, 100, .95)) drop-shadow(0 0 10px rgba(240, 196, 100, .5)); } }
+@keyframes pista-giro { 0%, 86%, 100% { rotate: 0deg; } 89% { rotate: -6deg; } 92% { rotate: 5deg; } 95% { rotate: 0deg; } }
+.libro .vela-margen:not(.hallado), .libro .espiral-margen:not(.hallado), .libro .laurel-margen:not(.hallado) { animation: pista 7s ease-in-out infinite, pista-giro 7s ease-in-out infinite; }
+.libro .espiral-margen { animation-delay: 1.5s; } .libro .laurel-margen { animation-delay: 3s; }
+.libro mark.toca:not(.hallado) { animation: pista 7s ease-in-out 4.5s infinite; }
+.libro .hoja__k.firma:not(.hallado) { animation: pista 9s ease-in-out 6s infinite; }
+.vela-margen:hover, .espiral-margen:hover, .laurel-margen:hover { rotate: -5deg; filter: drop-shadow(0 0 6px rgba(240, 196, 100, .9)); }
+mark.toca { cursor: pointer; }
+/* contador de secretos, siempre a la vista */
+.secretos-chip { top: calc(1rem + env(safe-area-inset-top)); right: 1rem; margin: 0; pointer-events: none; }
+.secretos-chip span:first-child { color: #E8C77E; }
+@media (prefers-reduced-motion: reduce) {
+  .libro .vela-margen, .libro .espiral-margen, .libro .laurel-margen, .libro mark.toca, .libro .hoja__k.firma { animation: none !important; }
+  .camino__marca { transition: none; }
+  .vista #entradas li:not(.ve) { opacity: 1; filter: none; }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .secretos-chip { top: auto; right: auto; left: 50%; bottom: calc(.55rem + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: .4rem .7rem; font-size: .6rem; background: rgba(18, 14, 12, .45); }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .secretos-chip { bottom: auto; top: calc(1.15rem + env(safe-area-inset-top)); }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .secretos-chip { letter-spacing: .03em; text-transform: none; font-size: .72rem; padding: .45rem .6rem; }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) { .chip__p { display: none; } }
+.camino__linea { left: 1.05rem; }
+.diario .entradas { padding-left: 1.9rem; }
+.camino__marca { font-size: 1.05rem; }

@@ -1,0 +1,5 @@
+# DIARIO DE A BORDO de klauvara.com (página [03] actualizaciones)
+# Una entrada por línea:  fecha | texto
+# La más nueva, ARRIBA. Las líneas que empiezan por # no se ven.
+# Se ven las 5 más recientes.
+17 dic 2026 | Abro este cuaderno. Ahora vamos por aquí: 6.550 de 100.000.
