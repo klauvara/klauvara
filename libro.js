@@ -356,29 +356,20 @@
       contenido: el => ({ et: 'secreto · la vela', fig: fig('secreto-playlist.webp', 'Portada de la playlist «enciende la vela»', 'mi playlist · 33 canciones', 'sec-fig--disco'), titulo: 'enciende la vela', nota: 'Mi lista de noche. Vela encendida, luz baja y pensar demasiado a las doce. Lana Del Rey, Amy Winehouse, Portishead… Todo lento y un poco triste, pero triste con elegancia. Cuando no me sale nada, me pongo esta.', href: el.dataset.href || '', boton: 'escucharla en Spotify ↗' }) },
     { id: 'espiral', letra: 'A', donde: 'la espiral',
       pistas: ['cada decisión cambia la historia.', 'busca una espiral en el margen de «el camino».'],
-      contenido: () => ({ et: 'secreto · la espiral', fig: fig('historia-mirada.webp', 'Claudia mirando por la ventana', 'piloto automático', 'sec-fig--polaroid'), titulo: 'verano de 2024', nota: 'Verano de 2024. Mi vida iba en piloto automático. Me acordé de lo que quería de pequeña y me pregunté: ¿cuándo dejé de quererlo? Ese verano empecé. Cada decisión tiene consecuencias.' }) },
+      contenido: () => ({ et: 'secreto · la espiral', fig: `<div class="sec-duo">${fig('verano-mesa.webp', 'Claudia dormida sobre la mesa de clase', 'piloto automático', 'sec-fig--polaroid')}${fig('verano-campo.webp', 'Claudia sentada en el campo, verano de 2024', 'ese verano', 'sec-fig--polaroid')}</div>`, titulo: 'verano de 2024', nota: 'Verano de 2024. Mi vida iba en piloto automático. Me acordé de lo que quería de pequeña y me pregunté: ¿cuándo dejé de quererlo? Ese verano empecé. Cada decisión tiene consecuencias.' }) },
     { id: 'manzana', letra: 'Z', donde: 'la manzana',
       pistas: ['no todo lo que brilla por fuera es lo que importa.', 'hay una manzana mordida en «lo que no te cuentan».'],
       contenido: () => ({ et: 'secreto · te recomiendo una peli', fig: fig('secreto-shrek.webp', 'Tres escenas de la película Shrek', '', 'sec-fig--collage'), titulo: 'Shrek. Sí, Shrek.', nota: 'Te voy a recomendar una película, y no es la típica. Antes de que te rías de mí: es más profunda de lo que parece. Todo te vende un molde: sé así, compra esto, encaja. Shrek no gana por volverse presentable: gana por seguir siendo un ogro y encontrar a quien le quiere así. Lo raro no es el problema. Lo que atrapa no es el envoltorio, es lo que hay debajo.', ir: 'muro', boton: 'déjame tu recomendación en el muro →' }) },
     { id: 'laurel', letra: 'L', donde: 'el laurel',
-      pistas: ['la victoria todavía no se puede leer.', 'busca un laurel entre mis cosas, en «mis esenciales».'],
-      contenido: () => ({ et: 'secreto · una carta', fig: cartaHTML(), titulo: '', nota: '' }) },
+      pistas: ['la victoria todavía no se puede ver.', 'busca un laurel entre mis cosas, en «mis esenciales».'],
+      contenido: () => ({ et: 'secreto · un vídeo', fig: videoHTML(), titulo: '', nota: '' }) },
     { id: 'firma', letra: 'O', donde: 'la firma',
       pistas: ['quien llega al final, firma.', 'mantén pulsada la «k.» de la última página.'],
       contenido: () => ({ et: 'página escondida', fig: $('#pagina-escondida').innerHTML, titulo: 'a la Claudia que empezaba', nota: 'No pares. Aunque creas que te estás equivocando o que no es real: lo es, y puedes hacerlo. Da igual quién o cuántos te digan que no.' }) },
   ];
-  // la carta que se abre sola al llegar a 100.000 (cambia «6.540» por la cifra del día que la cierres)
-  const CARTA_100K = `si estás leyendo esto, lo hemos conseguido.
-100.000.
-no sé dónde estarás tú ahora mismo. yo, probablemente, mirando esa maldita placa sin creérmelo.
-te cuento algo: cuando escribí esta carta íbamos por 6.540. todavía no sabía si iba a llegar. a veces ni siquiera sabía si debía intentarlo.
-de pequeña subía vídeos a YouTube. luego lo dejé, por miedo a que se rieran. años después volví sin enseñar la cara, y fallé seis veces. hasta que hice lo que más miedo me daba.
-y aquí estamos.
-no lo he hecho sola. lo has hecho tú también, cada vez que te quedaste a ver un vídeo entero, que me escribiste o que volviste a mirar por dónde íbamos.
-así que esto va para la niña que lo dejó por miedo, y para ti, si ahora mismo eres esa niña con otra cosa.
-no lo dejes.
-haz cosas difíciles.
-— k.`;
+  // el vídeo para la Claudia de los 100.000: pega aquí SOLO el código del vídeo (lo que va detrás de youtu.be/).
+  // Este archivo es público: déjalo en «Privado» en YouTube y pásalo a «Oculto» el día que llegues.
+  const VIDEO_100K = '';
   const SECRETOS = SECRETOS_CFG.map(x => x.id);
   const CLAVE_SECRETOS = 'klv-secretos3', CLAVE_PISTAS = 'klv-pistas3';
   const leer = k => { try { return JSON.parse(guardado(k) || '[]'); } catch (e) { return []; } };
@@ -495,13 +486,21 @@ haz cosas difíciles.
     m.classList.remove('muerde'); void m.offsetWidth; m.classList.add('muerde'); sonar('examinar');
     setTimeout(() => abrirSecreto('manzana', m), quieto ? 0 : 650);
   });
-  // 4 · el laurel: una carta que no se abre hasta los 100.000
-  function cartaHTML() {
-    const subs = subsActuales(), abierta = subs >= 100000;
-    return `<div class="carta${abierta ? ' abierta' : ''}" role="button" tabindex="0" aria-label="Una carta cerrada">
-      <p class="carta__mano">ábrela cuando lleguemos a 100.000.</p>
-      <div class="carta__sobre"><span class="carta__solapa"></span><span class="carta__lacre">k.</span></div>
-      ${abierta ? `<p class="carta__dentro">${CARTA_100K}</p>` : '<p class="carta__aviso" aria-live="polite"></p>'}
+  // 4 · el laurel: un vídeo bloqueado hasta los 100.000
+  function videoHTML() {
+    const subs = subsActuales(), abierto = subs >= 100000, pct = Math.min(100, subs / 1000);
+    const dentro = `<img src="video-100k.webp" alt="" width="960" height="540">
+      <span class="v100__rec" aria-hidden="true"><i></i>rec</span>
+      <span class="v100__lacre" aria-hidden="true">${abierto ? '▶' : 'k.'}</span>
+      <span class="v100__barra" aria-hidden="true"><i style="width:${pct.toFixed(2)}%"></i></span>`;
+    const pantalla = abierto && VIDEO_100K
+      ? `<a class="v100__pantalla" href="https://youtu.be/${VIDEO_100K}" target="_blank" rel="noopener" aria-label="Ver el vídeo en YouTube">${dentro}</a>`
+      : `<button class="v100__pantalla" type="button" aria-label="Vídeo bloqueado hasta los 100.000 suscriptores">${dentro}</button>`;
+    return `<div class="v100${abierto ? ' abierto' : ''}">
+      <p class="v100__mano">para la Claudia de los 100.000.</p>
+      ${pantalla}
+      <p class="v100__cifra"><b>${subs ? miles(subs) : '…'}</b> / 100.000</p>
+      <p class="v100__aviso" aria-live="polite">${abierto ? (VIDEO_100K ? 'lo hemos conseguido. dale al play.' : 'lo hemos conseguido. el vídeo está al caer.') : 'se desbloquea cuando lleguemos.'}</p>
     </div>`;
   }
   document.addEventListener('click', e => {
@@ -509,12 +508,12 @@ haz cosas difíciles.
     setTimeout(() => abrirSecreto('laurel', l), quieto ? 0 : 300);
   });
   document.addEventListener('click', e => {
-    const c = e.target.closest('.carta'); if (!c || c.classList.contains('abierta')) return;
+    const b = e.target.closest('button.v100__pantalla'); if (!b) return;
+    const c = b.closest('.v100'); if (c.classList.contains('abierto')) return;
     c.classList.remove('tiembla'); void c.offsetWidth; c.classList.add('tiembla'); sonar('clic');
     const subs = subsActuales();
-    c.querySelector('.carta__aviso').textContent = `todavía no. vamos por ${subs ? miles(subs) : '…'}.`;
+    c.querySelector('.v100__aviso').textContent = subs ? `todavía no. faltan ${miles(100000 - subs)}.` : 'todavía no.';
   });
-  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.carta')) { e.preventDefault(); e.target.click(); } });
   // 5 · la firma: mantener pulsada la «k.» de la última página (2 s), se rellena de tinta
   let firmando = null;
   function empezarFirma(k) {
@@ -858,7 +857,8 @@ haz cosas difíciles.
     const n = Number(p.dataset.n), subs = subsActuales();
     sonar('clic');
     p.classList.remove('late'); void p.getBoundingClientRect(); p.classList.add('late');
-    if (subs >= n) avisar(`${p.dataset.t} · desbloqueada ✓`);
+    if (n === 5000 && subs >= n) mostrar({ et: 'mi proyecto · parada 5k', fig: fig('camino-5k.webp', 'Claudia señalando los 5.058 suscriptores en su pantalla', '5.058', 'sec-fig--polaroid'), titulo: 'desbloqueada ✓', nota: 'El día que pasé de 5.000.' });
+    else if (subs >= n) avisar(`${p.dataset.t} · desbloqueada ✓`);
     else avisar(n === 100000 ? `la placa. faltan ${miles(n - subs)}` : `${p.dataset.t} · faltan ${miles(n - subs)}`);
   });
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.parada')) { e.preventDefault(); e.target.closest('.parada').dispatchEvent(new MouseEvent('click', { bubbles: true })); } });

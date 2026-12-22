@@ -902,17 +902,30 @@ mark.subraya { transition: none; background-size: 0% 58%; white-space: nowrap; }
 @keyframes letra { from { transform: scale(.4) rotate(-12deg); opacity: 0; } }
 .examen--final .examen__t { font: italic 600 3.6rem/1 var(--serif); letter-spacing: .06em; color: #F1D88A; }
 .examen--final .examen__nota { white-space: pre-line; font-size: 1.15rem; }
-/* la carta del laurel */
-.carta { display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: .4rem 0 .2rem; cursor: pointer; outline: none; }
-.carta__mano { margin: 0; font: 400 1.55rem/1.05 var(--mano); color: #F3E7DA; transform: rotate(-2deg); }
-.carta__sobre { position: relative; width: min(78%, 15rem); aspect-ratio: 1.55; background: #F6EFE2; border-radius: 3px; box-shadow: 0 16px 28px -12px rgba(0, 0, 0, .7); overflow: hidden; }
-.carta__solapa { position: absolute; inset: 0 0 auto; height: 58%; background: #EADFCB; clip-path: polygon(0 0, 100% 0, 50% 100%); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .1); }
-.carta__lacre { position: absolute; left: 50%; top: 58%; width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem; border-radius: 50%; display: grid; place-items: center;
-  background: radial-gradient(circle at 35% 30%, #A8343D, #6E1A22 70%); color: #F3D9C0; font: italic 600 1.1rem/1 var(--serif); box-shadow: 0 2px 4px rgba(0, 0, 0, .4); }
-.carta__aviso { min-height: 1.4em; margin: .2rem 0 0; font: 400 1.5rem/1 var(--mano); color: #F1D88A; }
-.carta.tiembla .carta__sobre { animation: tiembla .45s ease; }
+/* v3.14: el vídeo bloqueado del laurel */
+.examen__fig:has(.v100), .examen__fig:has(.sec-duo) { width: 100%; }
+.v100 { display: flex; flex-direction: column; align-items: center; gap: .7rem; padding: .3rem 0 .2rem; }
+.v100 p { margin: 0; }
+.v100__mano { font: 400 1.6rem/1.05 var(--mano); color: #F3E7DA; transform: rotate(-2deg); }
+.v100__pantalla { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 1px solid rgba(241, 216, 138, .35); border-radius: 6px; overflow: hidden; background: #0B0A09; cursor: pointer; box-shadow: 0 18px 34px -14px rgba(0, 0, 0, .85); }
+.examen__fig .v100__pantalla img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.6) saturate(.8); transform: scale(1.12); box-shadow: none; animation: v100-respira 9s ease-in-out infinite alternate; }
+.v100__pantalla::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, transparent 30%, rgba(11, 10, 9, .75)); }
+.v100__rec { position: absolute; z-index: 1; left: .8rem; top: .7rem; display: flex; align-items: center; gap: .4rem; font: 600 .68rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #F3E7DA; }
+.v100__rec i { width: .5rem; height: .5rem; border-radius: 50%; background: #C8323D; animation: v100-rec 1.6s steps(2, jump-none) infinite; }
+.v100__lacre { position: absolute; z-index: 1; left: 50%; top: 50%; width: 3.6rem; height: 3.6rem; margin: -1.8rem 0 0 -1.8rem; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #A8343D, #6E1A22 70%); color: #F3D9C0; font: italic 600 1.5rem/1 var(--serif); box-shadow: 0 4px 14px rgba(0, 0, 0, .55); }
+.v100__barra { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(243, 231, 218, .22); }
+.v100__barra i { display: block; height: 100%; background: #F1D88A; }
+.v100__cifra { font: 500 .85rem/1 var(--sans); color: rgba(243, 231, 218, .85); }
+.v100__cifra b { font: italic 600 1.5rem/1 var(--serif); color: #F1D88A; }
+.v100__aviso { min-height: 1.2em; font: 400 1.5rem/1.1 var(--mano); color: #F1D88A; }
+.v100.tiembla .v100__pantalla { animation: tiembla .45s ease; }
 @keyframes tiembla { 20% { transform: translateX(-6px) rotate(-2deg); } 40% { transform: translateX(5px) rotate(2deg); } 60% { transform: translateX(-4px) rotate(-1deg); } 80% { transform: translateX(2px); } }
-.carta__dentro { margin: .4rem 0 0; font: 400 1.4rem/1.25 var(--mano); color: #F3E7DA; white-space: pre-line; }
+@keyframes v100-respira { to { transform: scale(1.22); } }
+@keyframes v100-rec { from { opacity: 1; } to { opacity: .15; } }
+/* verano de 2024: dos polaroids */
+.sec-duo { display: flex; justify-content: center; padding: .3rem 0 .6rem; }
+.sec-duo .sec-fig--polaroid { width: 50%; max-width: 13rem; margin: 0; }
+.sec-duo .sec-fig + .sec-fig { transform: rotate(3deg); margin: 1rem 0 0 -.2rem; }
 /* pistas */
 .examen__fig:has(.pistas) { width: 100%; }
 .pistas { list-style: none; margin: 0; padding: 0; text-align: left; display: grid; gap: .7rem; }
@@ -932,7 +945,7 @@ mark.subraya { transition: none; background-size: 0% 58%; white-space: nowrap; }
   .manzana-margen { top: 4.5rem; right: 1.3rem; width: 2.1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .libro [data-secreto], .manzana-margen.muerde, .firma-k.firmada, .carta.tiembla .carta__sobre, .examen__letra b { animation: none !important; }
+  .libro [data-secreto], .manzana-margen.muerde, .firma-k.firmada, .v100.tiembla .v100__pantalla, .examen__fig .v100__pantalla img, .v100__rec i, .examen__letra b { animation: none !important; }
   .luz-vela { display: none; }
   mark.subraya { animation: none !important; background-size: 100% 58%; }
 }
