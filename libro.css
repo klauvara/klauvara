@@ -902,26 +902,49 @@ mark.subraya { transition: none; background-size: 0% 58%; white-space: nowrap; }
 @keyframes letra { from { transform: scale(.4) rotate(-12deg); opacity: 0; } }
 .examen--final .examen__t { font: italic 600 3.6rem/1 var(--serif); letter-spacing: .06em; color: #F1D88A; }
 .examen--final .examen__nota { white-space: pre-line; font-size: 1.15rem; }
-/* v3.14: el vídeo bloqueado del laurel */
-.examen__fig:has(.v100), .examen__fig:has(.sec-duo) { width: 100%; }
-.v100 { display: flex; flex-direction: column; align-items: center; gap: .7rem; padding: .3rem 0 .2rem; }
-.v100 p { margin: 0; }
-.v100__mano { font: 400 1.6rem/1.05 var(--mano); color: #F3E7DA; transform: rotate(-2deg); }
-.v100__pantalla { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 1px solid rgba(241, 216, 138, .35); border-radius: 6px; overflow: hidden; background: #0B0A09; cursor: pointer; box-shadow: 0 18px 34px -14px rgba(0, 0, 0, .85); }
-.examen__fig .v100__pantalla img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.6) saturate(.8); transform: scale(1.12); box-shadow: none; animation: v100-respira 9s ease-in-out infinite alternate; }
-.v100__pantalla::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, transparent 30%, rgba(11, 10, 9, .75)); }
-.v100__rec { position: absolute; z-index: 1; left: .8rem; top: .7rem; display: flex; align-items: center; gap: .4rem; font: 600 .68rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #F3E7DA; }
-.v100__rec i { width: .5rem; height: .5rem; border-radius: 50%; background: #C8323D; animation: v100-rec 1.6s steps(2, jump-none) infinite; }
-.v100__lacre { position: absolute; z-index: 1; left: 50%; top: 50%; width: 3.6rem; height: 3.6rem; margin: -1.8rem 0 0 -1.8rem; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #A8343D, #6E1A22 70%); color: #F3D9C0; font: italic 600 1.5rem/1 var(--serif); box-shadow: 0 4px 14px rgba(0, 0, 0, .55); }
-.v100__barra { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(243, 231, 218, .22); }
-.v100__barra i { display: block; height: 100%; background: #F1D88A; }
-.v100__cifra { font: 500 .85rem/1 var(--sans); color: rgba(243, 231, 218, .85); }
-.v100__cifra b { font: italic 600 1.5rem/1 var(--serif); color: #F1D88A; }
-.v100__aviso { min-height: 1.2em; font: 400 1.5rem/1.1 var(--mano); color: #F1D88A; }
-.v100.tiembla .v100__pantalla { animation: tiembla .45s ease; }
+/* v3.15: el vídeo bloqueado del laurel, como un reproductor de verdad */
+.examen__fig:has(.v100), .examen__fig:has(.sec-duo), .examen__fig:has(.sec-peli) { width: 100%; }
+.examen__caja:has(.v100) { width: min(100%, 38rem); }
+.v100 { padding: .5rem 0 0; }
+.v100__pantalla { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #0B0A09; color: #F3E7DA; text-align: left; text-decoration: none; cursor: pointer; box-shadow: 0 0 0 1px rgba(241, 216, 138, .28), 0 22px 44px -16px rgba(0, 0, 0, .9), 0 0 60px -18px rgba(241, 216, 138, .35); }
+.examen__fig .v100__pantalla img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55) saturate(.85); transform: scale(1.12); box-shadow: none; border-radius: 0; animation: v100-respira 9s ease-in-out infinite alternate; }
+.v100__pantalla::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(11, 10, 9, .7), transparent 32%, transparent 62%, rgba(11, 10, 9, .85)); }
+.v100__nieve { position: absolute; inset: -20%; opacity: .1; mix-blend-mode: screen; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); animation: v100-nieve .5s steps(4) infinite; }
+.v100__cab, .v100__centro, .v100__ctrl { position: absolute; z-index: 1; }
+.v100__cab { left: .8rem; right: .8rem; top: .7rem; display: flex; align-items: center; gap: .55rem; font: 500 .82rem/1.15 var(--sans); }
+.v100__cab b { flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: #0B0A09; color: #D8B27C; font: italic 600 1rem/1 var(--serif); }
+.v100__cab small { display: block; margin-top: .15rem; font-size: .68rem; opacity: .75; }
+.v100__centro { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem; padding-top: .6rem; }
+.v100__boton { position: relative; width: 3.6rem; height: 3.6rem; border-radius: 50%; display: grid; place-items: center; background: rgba(11, 10, 9, .62); font-size: 1.3rem; box-shadow: 0 0 0 1px rgba(241, 216, 138, .5); animation: v100-late 2.4s ease-out infinite; }
+.v100__boton svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: #F1D88A; stroke-width: 1.6; stroke-linecap: round; }
+.v100__estado { font: italic 600 1.15rem/1 var(--serif); text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.v100__ctrl { left: .8rem; right: .8rem; bottom: .6rem; }
+.v100__barra { display: block; height: 4px; border-radius: 4px; background: rgba(243, 231, 218, .28); }
+.v100__barra i { position: relative; display: block; height: 100%; border-radius: 4px; background: #F1D88A; }
+.v100__barra i::after { content: ""; position: absolute; right: -5px; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: #F1D88A; box-shadow: 0 0 10px #F1D88A; }
+.v100__fila { display: flex; justify-content: space-between; margin-top: .5rem; font: 500 .72rem/1 var(--sans); font-variant-numeric: tabular-nums; }
+.v100 .v100__aviso { min-height: 1.2em; margin: .9rem 0 0; font: 400 1.5rem/1.1 var(--mano); color: #F1D88A; text-align: center; }
+/* intenta arrancar… */
+.v100.cargando .v100__boton { animation: none; box-shadow: 0 0 0 2px rgba(243, 231, 218, .2); }
+.v100.cargando .v100__boton::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid transparent; border-top-color: #F1D88A; animation: v100-gira .7s linear infinite; }
+.v100.cargando .v100__pantalla img { filter: brightness(.95) saturate(1.05); transition: filter 1.3s ease-in; }
+/* …y se corta */
+.v100.falla .v100__pantalla { animation: tiembla .45s ease; }
+.v100.falla .v100__nieve { animation: v100-nieve .12s steps(4) 6, v100-corte .75s ease-out; }
+.v100.falla .v100__boton { animation: v100-golpe .5s cubic-bezier(.2, 1.6, .4, 1); }
 @keyframes tiembla { 20% { transform: translateX(-6px) rotate(-2deg); } 40% { transform: translateX(5px) rotate(2deg); } 60% { transform: translateX(-4px) rotate(-1deg); } 80% { transform: translateX(2px); } }
 @keyframes v100-respira { to { transform: scale(1.22); } }
-@keyframes v100-rec { from { opacity: 1; } to { opacity: .15; } }
+@keyframes v100-nieve { 0% { transform: translate(0, 0); } 25% { transform: translate(-6%, 4%); } 50% { transform: translate(5%, -7%); } 75% { transform: translate(-3%, -4%); } 100% { transform: translate(4%, 6%); } }
+@keyframes v100-corte { 0% { opacity: .85; } 60% { opacity: .5; } 100% { opacity: .1; } }
+@keyframes v100-late { 0% { box-shadow: 0 0 0 1px rgba(241, 216, 138, .5), 0 0 0 0 rgba(241, 216, 138, .4); } 100% { box-shadow: 0 0 0 1px rgba(241, 216, 138, .5), 0 0 0 1.3rem rgba(241, 216, 138, 0); } }
+@keyframes v100-gira { to { transform: rotate(1turn); } }
+@keyframes v100-golpe { from { transform: scale(1.6); } to { transform: scale(1); } }
+/* Shrek: el collage asoma por detrás del vídeo */
+.sec-peli { display: flex; flex-direction: column; align-items: center; }
+.examen__fig .sec-peli__fotos { width: min(74%, 17rem); height: auto; aspect-ratio: auto; object-fit: contain; box-shadow: none; margin-bottom: -1.1rem; }
+.sec-peli__v { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: #0B0A09; box-shadow: 0 18px 34px -14px rgba(0, 0, 0, .85); }
+.sec-peli__v::cue { font-size: .95em; background: rgba(11, 10, 9, .7); color: #F6EFE2; }
+.sec-peli__ensayo { display: inline-block; margin: .2rem 0 .3rem; font: 500 .82rem/1.3 var(--sans); color: rgba(243, 231, 218, .8); text-underline-offset: 3px; }
 /* verano de 2024: dos polaroids */
 .sec-duo { display: flex; justify-content: center; padding: .3rem 0 .6rem; }
 .sec-duo .sec-fig--polaroid { width: 50%; max-width: 13rem; margin: 0; }
@@ -945,7 +968,7 @@ mark.subraya { transition: none; background-size: 0% 58%; white-space: nowrap; }
   .manzana-margen { top: 4.5rem; right: 1.3rem; width: 2.1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .libro [data-secreto], .manzana-margen.muerde, .firma-k.firmada, .v100.tiembla .v100__pantalla, .examen__fig .v100__pantalla img, .v100__rec i, .examen__letra b { animation: none !important; }
+  .libro [data-secreto], .manzana-margen.muerde, .firma-k.firmada, .v100.falla .v100__pantalla, .examen__fig .v100__pantalla img, .v100 .v100__nieve, .v100 .v100__boton, .v100 .v100__boton::after, .examen__letra b { animation: none !important; }
   .luz-vela { display: none; }
   mark.subraya { animation: none !important; background-size: 100% 58%; }
 }
@@ -1057,3 +1080,4 @@ mark.subraya::after {
   .guarda--inicio .etiqueta, .guarda--inicio > *, .guarda--inicio .etiqueta__celo { opacity: 1 !important; animation: none !important; }
 }
 .libro .guarda--inicio.pegada .etiqueta, .libro .guarda--inicio.pegada > *, .libro .guarda--inicio.pegada .etiqueta__celo { animation: none !important; opacity: 1; }
+@media (max-width: 760px) { .v100__boton { width: 2.9rem; height: 2.9rem; } .v100__boton svg { width: 1.35rem; height: 1.35rem; } .v100__centro { gap: .35rem; padding-top: .3rem; } .v100__estado { font-size: 1.02rem; } }

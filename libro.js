@@ -353,13 +353,16 @@
   const SECRETOS_CFG = [
     { id: 'vela', letra: 'H', donde: 'la vela',
       pistas: ['algunas cosas solo se ven con luz.', 'enciende la vela de la primera página.'],
-      contenido: el => ({ et: 'secreto · la vela', fig: fig('secreto-playlist.webp', 'Portada de la playlist «enciende la vela»', 'mi playlist · 33 canciones', 'sec-fig--disco'), titulo: 'enciende la vela', nota: 'Mi lista de noche. Vela encendida, luz baja y pensar demasiado a las doce. Lana Del Rey, Amy Winehouse, Portishead… Todo lento y un poco triste, pero triste con elegancia. Cuando no me sale nada, me pongo esta.', href: el.dataset.href || '', boton: 'escucharla en Spotify ↗' }) },
+      contenido: el => ({ et: 'secreto · la vela', fig: fig('secreto-reels.webp', 'Un proyector de cine encendido: portada de la playlist', 'mi playlist · .mp3', 'sec-fig--disco'), titulo: 'mi banda sonora', nota: 'De aquí saco la música de mis reels, los que cuentan una historia. Pink Floyd, Ludwig Göransson, la banda sonora de Succession… Ponte los cascos y mira por la ventana: ya estás en una peli.', href: el.dataset.href || '', boton: 'escucharla en Spotify ↗' }) },
     { id: 'espiral', letra: 'A', donde: 'la espiral',
       pistas: ['cada decisión cambia la historia.', 'busca una espiral en el margen de «el camino».'],
       contenido: () => ({ et: 'secreto · la espiral', fig: `<div class="sec-duo">${fig('verano-mesa.webp', 'Claudia dormida sobre la mesa de clase', 'piloto automático', 'sec-fig--polaroid')}${fig('verano-campo.webp', 'Claudia sentada en el campo, verano de 2024', 'ese verano', 'sec-fig--polaroid')}</div>`, titulo: 'verano de 2024', nota: 'Verano de 2024. Mi vida iba en piloto automático. Me acordé de lo que quería de pequeña y me pregunté: ¿cuándo dejé de quererlo? Ese verano empecé. Cada decisión tiene consecuencias.' }) },
     { id: 'manzana', letra: 'Z', donde: 'la manzana',
       pistas: ['no todo lo que brilla por fuera es lo que importa.', 'hay una manzana mordida en «lo que no te cuentan».'],
-      contenido: () => ({ et: 'secreto · te recomiendo una peli', fig: fig('secreto-shrek.webp', 'Tres escenas de la película Shrek', '', 'sec-fig--collage'), titulo: 'Shrek. Sí, Shrek.', nota: 'Te voy a recomendar una película, y no es la típica. Antes de que te rías de mí: es más profunda de lo que parece. Todo te vende un molde: sé así, compra esto, encaja. Shrek no gana por volverse presentable: gana por seguir siendo un ogro y encontrar a quien le quiere así. Lo raro no es el problema. Lo que atrapa no es el envoltorio, es lo que hay debajo.', ir: 'muro', boton: 'déjame tu recomendación en el muro →' }) },
+      contenido: () => ({ et: 'secreto · te recomiendo una peli', fig: `<div class="sec-peli"><img class="sec-peli__fotos" src="secreto-shrek.webp" alt="Tres escenas de la película Shrek" width="900" height="560">
+        <video class="sec-peli__v" controls playsinline preload="none" poster="secreto-shrek-poster.webp" width="960" height="540"><source src="secreto-shrek.mp4" type="video/mp4"><track kind="captions" src="secreto-shrek.vtt" srclang="es" label="Español" default></video></div>`,
+        titulo: 'Shrek. Sí, Shrek.', nota: 'Mi película favorita desde pequeña. Antes de que te rías, dale al play: te lo explico yo en 30 segundos.',
+        extra: '<a class="sec-peli__ensayo" href="https://www.youtube.com/watch?v=Mjz6vOegSdE" target="_blank" rel="noopener">es un trozo de este ensayo ↗</a>', ir: 'muro', boton: '¿y la tuya? déjamela en el muro →' }) },
     { id: 'laurel', letra: 'L', donde: 'el laurel',
       pistas: ['la victoria todavía no se puede ver.', 'busca un laurel entre mis cosas, en «mis esenciales».'],
       contenido: () => ({ et: 'secreto · un vídeo', fig: videoHTML(), titulo: '', nota: '' }) },
@@ -487,20 +490,18 @@
     setTimeout(() => abrirSecreto('manzana', m), quieto ? 0 : 650);
   });
   // 4 · el laurel: un vídeo bloqueado hasta los 100.000
+  const CANDADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="v100__arco" d="M7 11V7.5a5 5 0 0 1 10 0V11"/><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path class="v100__ojo" d="M12 14.6v2.6"/></svg>';
   function videoHTML() {
-    const subs = subsActuales(), abierto = subs >= 100000, pct = Math.min(100, subs / 1000);
-    const dentro = `<img src="video-100k.webp" alt="" width="960" height="540">
-      <span class="v100__rec" aria-hidden="true"><i></i>rec</span>
-      <span class="v100__lacre" aria-hidden="true">${abierto ? '▶' : 'k.'}</span>
-      <span class="v100__barra" aria-hidden="true"><i style="width:${pct.toFixed(2)}%"></i></span>`;
-    const pantalla = abierto && VIDEO_100K
+    const subs = subsActuales(), abierto = subs >= 100000, pct = Math.min(100, subs / 1000), listo = abierto && VIDEO_100K;
+    const dentro = `<img src="video-100k.webp" alt="" width="960" height="540"><span class="v100__nieve" aria-hidden="true"></span>
+      <span class="v100__cab" aria-hidden="true"><b>k.</b><span>para la Claudia de los 100.000<small>${abierto ? 'desbloqueado' : 'vídeo privado'}</small></span></span>
+      <span class="v100__centro" aria-hidden="true"><span class="v100__boton">${listo ? '▶' : CANDADO}</span><span class="v100__estado">${listo ? 'dale al play' : abierto ? 'está al caer' : 'vídeo bloqueado'}</span></span>
+      <span class="v100__ctrl" aria-hidden="true"><span class="v100__barra"><i style="width:${pct.toFixed(2)}%"></i></span><span class="v100__fila"><span>▶&ensp;0:00 / ?:??</span><span>${subs ? miles(subs) : '…'} / 100.000</span></span></span>`;
+    const pantalla = listo
       ? `<a class="v100__pantalla" href="https://youtu.be/${VIDEO_100K}" target="_blank" rel="noopener" aria-label="Ver el vídeo en YouTube">${dentro}</a>`
       : `<button class="v100__pantalla" type="button" aria-label="Vídeo bloqueado hasta los 100.000 suscriptores">${dentro}</button>`;
-    return `<div class="v100${abierto ? ' abierto' : ''}">
-      <p class="v100__mano">para la Claudia de los 100.000.</p>
-      ${pantalla}
-      <p class="v100__cifra"><b>${subs ? miles(subs) : '…'}</b> / 100.000</p>
-      <p class="v100__aviso" aria-live="polite">${abierto ? (VIDEO_100K ? 'lo hemos conseguido. dale al play.' : 'lo hemos conseguido. el vídeo está al caer.') : 'se desbloquea cuando lleguemos.'}</p>
+    return `<div class="v100${abierto ? ' abierto' : ''}">${pantalla}
+      <p class="v100__aviso" aria-live="polite">${abierto ? 'lo hemos conseguido.' : 'se abre el día que seamos 100.000.'}</p>
     </div>`;
   }
   document.addEventListener('click', e => {
@@ -510,9 +511,14 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('button.v100__pantalla'); if (!b) return;
     const c = b.closest('.v100'); if (c.classList.contains('abierto')) return;
-    c.classList.remove('tiembla'); void c.offsetWidth; c.classList.add('tiembla'); sonar('clic');
-    const subs = subsActuales();
-    c.querySelector('.v100__aviso').textContent = subs ? `todavía no. faltan ${miles(100000 - subs)}.` : 'todavía no.';
+    if (c.classList.contains('cargando')) return;
+    // parece que va a arrancar… y se corta
+    const subs = subsActuales(), est = c.querySelector('.v100__estado'), av = c.querySelector('.v100__aviso');
+    c.classList.remove('falla'); c.classList.add('cargando'); est.textContent = 'abriendo…'; sonar('clic');
+    setTimeout(() => {
+      c.classList.remove('cargando'); void c.offsetWidth; c.classList.add('falla'); sonar('examinar');
+      est.textContent = 'todavía no'; av.textContent = subs ? `casi. solo faltan ${miles(100000 - subs)}.` : 'casi.';
+    }, quieto ? 200 : 1500);
   });
   // 5 · la firma: mantener pulsada la «k.» de la última página (2 s), se rellena de tinta
   let firmando = null;
@@ -651,9 +657,14 @@
   function abrirDialogo(d) { vuelta = document.activeElement; d.hidden = false; const f = d.querySelector('textarea, a, button'); if (f) f.focus({ preventScroll: true }); }
   function cerrarDialogos() {
     if (examen.hidden && dialogoNota.hidden) return;
+    $$('video', examen).forEach(v => v.pause());
     examen.hidden = true; dialogoNota.hidden = true;
     if (vuelta && vuelta.focus) vuelta.focus({ preventScroll: true });
   }
+  // al ver un vídeo del cuaderno, la música se calla y vuelve después
+  let musicaEnPausa = false;
+  examen.addEventListener('play', () => { if (sonando) { musicaEnPausa = true; sonido(false, false); } }, true);
+  ['pause', 'ended'].forEach(ev => examen.addEventListener(ev, () => { if (musicaEnPausa) { musicaEnPausa = false; sonido(true, false); } }, true));
   function mostrar(o) {
     examen.className = 'examen' + (o.clase ? ' ' + o.clase.split(' ').map(c => 'examen--' + c).join(' ') : '');
     const le = $('#examen-letra');
