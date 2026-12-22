@@ -430,9 +430,10 @@
     const nombre = f.elements.nombre.value.trim().replace(/^@+/, '');
     if (!/^[\p{L}\p{N}._]{2,30}$/u.test(nombre)) { msg.textContent = 'solo letras, números, puntos y guiones bajos (de 2 a 30).'; f.elements.nombre.focus(); return; }
     if (guardado('klv-firmado')) return;
-    fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ tipo: 'hazlo', nombre }) }).catch(() => {});
+    mandarFirma(nombre).catch(() => {});
     guardado('klv-firmado', nombre);
     f.outerHTML = firmadoHTML(nombre);
+    const bf = $('#firmas-firmar'); if (bf) bf.hidden = true;
     ponerFirmas([{ nombre, fecha: new Date().toISOString().slice(0, 10), propia: true }]);
     sonar('secreto');
     if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'hazlo-firma', event: true });
@@ -457,26 +458,40 @@
     const v = $('#firmas-vacio'); if (v) v.hidden = !!ol.children.length;
   }
   const MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  // Google a veces se queda colgado: si no contesta en unos segundos, se corta y se vuelve a pedir
+  function pedirGoogle(consulta, intentos = 4) {
+    const corte = new AbortController(), t = setTimeout(() => corte.abort(), 7000);
+    return fetch(`${SCRIPT_URL}?${consulta}&n=${Date.now()}`, { signal: corte.signal }).then(r => r.json())
+      .finally(() => clearTimeout(t))
+      .catch(e => { if (intentos <= 1) throw e; return new Promise(ok => setTimeout(ok, 800)).then(() => pedirGoogle(consulta, intentos - 1)); });
+  }
+  const mandarFirma = nombre => fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams({ tipo: 'hazlo', nombre }) });
   let firmasPedidas = false;
-  function cargarFirmas(intento = 1) {
-    if (!tieneHazlo() || (firmasPedidas && intento === 1)) return; firmasPedidas = true;
-    const mia = guardado('klv-firmado'), vacio = $('#firmas-vacio');
+  function cargarFirmas() {
+    if (firmasPedidas || !tieneHazlo()) return; firmasPedidas = true;
+    const mia = guardado('klv-firmado'), vacio = $('#firmas-vacio'), boton = $('#firmas-firmar');
+    if (boton) boton.hidden = !!mia;
     if (mia) ponerFirmas([{ nombre: mia, propia: true }]);
-    if (vacio && intento === 1) vacio.textContent = 'buscando las firmas…';
-    fetch(SCRIPT_URL + '?hazlo=1').then(r => r.json()).then(d => {
+    try { ponerFirmas(JSON.parse(guardado('klv-firmas') || '[]')); } catch (e) { /* sin copia */ }
+    if (vacio) vacio.textContent = 'buscando las firmas…';
+    pedirGoogle('hazlo=1').then(d => {
       if (!d || !Array.isArray(d.firmas)) throw new Error('sin lista');
+      guardado('klv-firmas', JSON.stringify(d.firmas));
+      const ol = $('#firmas-lista'), ahora = guardado('klv-firmado'); if (ol) ol.textContent = '';
+      if (ahora) ponerFirmas([{ ...(d.firmas.find(f => String(f.nombre).toLowerCase() === ahora.toLowerCase()) || { nombre: ahora }), propia: true }]);
       if (vacio) vacio.textContent = 'todavía no ha firmado nadie. puedes ser el primero.';
       ponerFirmas(d.firmas);
       if (!mia || guardado('klv-firma-ok')) return;
-      // si tu firma no llegó a guardarse, se manda otra vez (una sola)
-      const esta = d.firmas.some(f => String(f.nombre).toLowerCase() === mia.toLowerCase());
-      if (!esta) fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ tipo: 'hazlo', nombre: mia }) }).then(() => guardado('klv-firma-ok', '1')).catch(() => {});
-      else guardado('klv-firma-ok', '1');
+      // si tu firma no llegó a guardarse se manda otra vez (3 como mucho); cuando sale en la lista, no se vuelve a mandar
+      if (d.firmas.some(f => String(f.nombre).toLowerCase() === mia.toLowerCase())) { guardado('klv-firma-ok', '1'); return; }
+      const veces = Number(guardado('klv-firma-veces') || 0);
+      if (veces < 3) { guardado('klv-firma-veces', String(veces + 1)); mandarFirma(mia).catch(() => {}); }
     }).catch(() => {
-      if (intento < 3) setTimeout(() => cargarFirmas(intento + 1), intento * 2500);
-      else { firmasPedidas = false; if (vacio) vacio.textContent = 'ahora mismo no puedo enseñarte las firmas. vuelve en un rato.'; }
+      firmasPedidas = false;
+      if (vacio) vacio.textContent = 'ahora mismo no puedo enseñarte las firmas. vuelve en un rato.';
     });
   }
+  document.addEventListener('click', e => { if (e.target.closest('#firmas-firmar')) todosLosSecretos(); });
   const enCuaderno = e => !e.target.closest('.vuela') && !e.target.closest('#almacen');
 
   // 1 · la vela: la llama prende y una luz cálida se extiende por la página
@@ -744,7 +759,7 @@
   const mias = (() => { try { return JSON.parse(guardado('klv-notas') || '[]'); } catch (e) { return []; } })();
   const trasFijadas = () => muro.querySelector('.postit:not(.postit--fijada)');
   mias.slice(0, 2).forEach(n => muro.insertBefore(postit(n, true), trasFijadas()));
-  fetch(SCRIPT_URL + '?huellas=1').then(r => r.json()).then(d => {
+  pedirGoogle('huellas=1').then(d => {
     const lista = Array.isArray(d) ? d : (d && d.huellas) || [];
     lista.slice(0, 3).forEach(n => { if (n && n.nota) muro.insertBefore(postit({ nota: String(n.nota), nombre: String(n.nombre || n.usuario || ''), color: n.color }, false), hueco); });
   }).catch(() => {});

@@ -1134,3 +1134,8 @@ mark.subraya::after {
   .examen--confesion .examen__letra { position: static; animation: none; }
   .examen--confesion .examen__letra b { font-size: 3rem; }
 }
+.firmas__firmar { margin-top: 1.1rem; padding: .7rem 1.2rem; border: 0; border-radius: 99px; background: var(--tinta); color: var(--papel); font: 500 .85rem/1 var(--sans); cursor: pointer; }
+.firmas__firmar[hidden] { display: none; }
+.firmas__t { line-height: 1.12; margin-bottom: .55rem; }
+.firmas__lista { width: 100%; padding: .2rem .5rem .5rem .1rem; overflow: hidden auto; scrollbar-width: none; }
+.firmas__lista::-webkit-scrollbar { display: none; }
