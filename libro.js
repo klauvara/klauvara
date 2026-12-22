@@ -458,11 +458,24 @@
   }
   const MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   let firmasPedidas = false;
-  function cargarFirmas() {
-    if (firmasPedidas || !tieneHazlo()) return; firmasPedidas = true;
-    const mia = guardado('klv-firmado');
-    fetch(SCRIPT_URL + '?hazlo=1').then(r => r.json()).then(d => ponerFirmas((d && d.firmas) || [])).catch(() => {})
-      .finally(() => { if (mia) ponerFirmas([{ nombre: mia, propia: true }]); });
+  function cargarFirmas(intento = 1) {
+    if (!tieneHazlo() || (firmasPedidas && intento === 1)) return; firmasPedidas = true;
+    const mia = guardado('klv-firmado'), vacio = $('#firmas-vacio');
+    if (mia) ponerFirmas([{ nombre: mia, propia: true }]);
+    if (vacio && intento === 1) vacio.textContent = 'buscando las firmas…';
+    fetch(SCRIPT_URL + '?hazlo=1').then(r => r.json()).then(d => {
+      if (!d || !Array.isArray(d.firmas)) throw new Error('sin lista');
+      if (vacio) vacio.textContent = 'todavía no ha firmado nadie. puedes ser el primero.';
+      ponerFirmas(d.firmas);
+      if (!mia || guardado('klv-firma-ok')) return;
+      // si tu firma no llegó a guardarse, se manda otra vez (una sola)
+      const esta = d.firmas.some(f => String(f.nombre).toLowerCase() === mia.toLowerCase());
+      if (!esta) fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ tipo: 'hazlo', nombre: mia }) }).then(() => guardado('klv-firma-ok', '1')).catch(() => {});
+      else guardado('klv-firma-ok', '1');
+    }).catch(() => {
+      if (intento < 3) setTimeout(() => cargarFirmas(intento + 1), intento * 2500);
+      else { firmasPedidas = false; if (vacio) vacio.textContent = 'ahora mismo no puedo enseñarte las firmas. vuelve en un rato.'; }
+    });
   }
   const enCuaderno = e => !e.target.closest('.vuela') && !e.target.closest('#almacen');
 
