@@ -353,26 +353,26 @@
   const SECRETOS_CFG = [
     { id: 'vela', letra: 'H', donde: 'la vela',
       pistas: ['algunas cosas solo se ven con luz.', 'enciende la vela de la primera página.'],
-      contenido: el => ({ et: 'secreto · la vela', fig: fig('secreto-reels.webp', 'Un proyector de cine encendido: portada de la playlist', 'mi playlist · .mp3', 'sec-fig--disco'), titulo: 'mi banda sonora', nota: 'De aquí saco la música de mis reels, los que cuentan una historia. Pink Floyd, Ludwig Göransson, la banda sonora de Succession… Ponte los cascos y mira por la ventana: ya estás en una peli.', href: el.dataset.href || '', boton: 'escucharla en Spotify ↗' }) },
+      contenido: el => ({ et: 'secreto · la vela', fig: fig('secreto-reels.webp', 'Un proyector de cine encendido: portada de la playlist', '', 'sec-fig--disco'), titulo: 'mi banda sonora', lineas: ['De aquí sale la música de mis vídeos.', 'Pink Floyd. Ludwig Göransson. Succession.', '*Ponte los cascos, mira por la ventana y ya estás en una peli.'], href: el.dataset.href || '', boton: 'escucharla en Spotify ↗' }) },
     { id: 'espiral', letra: 'A', donde: 'la espiral',
       pistas: ['cada decisión cambia la historia.', 'busca una espiral en el margen de «el camino».'],
-      contenido: () => ({ et: 'secreto · la espiral', fig: `<div class="sec-duo">${fig('verano-mesa.webp', 'Claudia dormida sobre la mesa de clase', 'piloto automático', 'sec-fig--polaroid')}${fig('verano-campo.webp', 'Claudia sentada en el campo, verano de 2024', 'ese verano', 'sec-fig--polaroid')}</div>`, titulo: 'verano de 2024', nota: 'Verano de 2024. Mi vida iba en piloto automático. Me acordé de lo que quería de pequeña y me pregunté: ¿cuándo dejé de quererlo? Ese verano empecé. Cada decisión tiene consecuencias.' }) },
+      contenido: el => ({ et: 'secreto · la espiral', fig: `<span class="sec-espiral" aria-hidden="true">${el.innerHTML || ''}</span><div class="sec-duo">${fig('verano-mesa.webp', 'Claudia dormida sobre la mesa de clase', '', 'sec-fig--polaroid')}${fig('verano-campo.webp', 'Claudia sentada en el campo, verano de 2024', '', 'sec-fig--polaroid')}</div>`, titulo: 'verano de 2024', clase: 'verano', ritmo: 1.5, lineas: ['Mi vida iba en piloto automático.', 'Un día me pregunté cuándo dejé de querer lo que quería de pequeña.', 'Ese verano empecé. Y me cambió la vida.', 'Ahí aprendí que', '*cada acción tiene consecuencias.', 'No lo olvides.'] }) },
     { id: 'manzana', letra: 'Z', donde: 'la manzana',
       pistas: ['no todo lo que brilla por fuera es lo que importa.', 'hay una manzana mordida en «lo que no te cuentan».'],
       contenido: () => ({ et: 'secreto · te recomiendo una peli', fig: `<div class="sec-peli"><img class="sec-peli__fotos" src="secreto-shrek.webp" alt="Tres escenas de la película Shrek" width="900" height="560">
         <video class="sec-peli__v" controls playsinline preload="none" poster="secreto-shrek-poster.webp" width="960" height="540"><source src="secreto-shrek.mp4" type="video/mp4"><track kind="captions" src="secreto-shrek.vtt" srclang="es" label="Español" default></video></div>`,
-        titulo: 'Shrek. Sí, Shrek.', nota: 'Mi película favorita desde pequeña. Antes de que te rías, dale al play: te lo explico yo en 30 segundos.',
-        extra: '<a class="sec-peli__ensayo" href="https://www.youtube.com/watch?v=Mjz6vOegSdE" target="_blank" rel="noopener">es un trozo de este ensayo ↗</a>', ir: 'muro', boton: '¿y la tuya? déjamela en el muro →' }) },
+        titulo: 'Shrek. Sí, Shrek.', lineas: ['Mi película favorita desde pequeña.', 'Me enseñó que lo bonito no siempre es lo verdadero.', '*Antes de que te rías, dale al play.'],
+        ir: 'muro', boton: '¿y la tuya? déjamela en el muro →' }) },
     { id: 'laurel', letra: 'L', donde: 'el laurel',
       pistas: ['la victoria todavía no se puede ver.', 'busca un laurel entre mis cosas, en «mis esenciales».'],
       contenido: () => ({ et: 'secreto · un vídeo', fig: videoHTML(), titulo: '', nota: '' }) },
     { id: 'firma', letra: 'O', donde: 'la firma',
       pistas: ['quien llega al final, firma.', 'mantén pulsada la «k.» de la última página.'],
-      contenido: () => ({ et: 'página escondida', fig: $('#pagina-escondida').innerHTML, titulo: 'a la Claudia que empezaba', nota: 'No pares. Aunque creas que te estás equivocando o que no es real: lo es, y puedes hacerlo. Da igual quién o cuántos te digan que no.' }) },
+      contenido: () => ({ et: 'página escondida', fig: $('#pagina-escondida').innerHTML, titulo: 'a la Claudia que empezaba', clase: 'consejo', ritmo: 1.4, lineas: ['Ese día no sabía si esto iba a salir bien.', 'Si pudiera darle un solo consejo, sería el mismo que te doy a ti:', '*No pares.', 'Aunque creas que te equivocas.', 'Aunque no parezca real.', 'Da igual cuántos te digan que no.', '*Sigue adelante.'] }) },
   ];
   // el vídeo para la Claudia de los 100.000: pega aquí SOLO el código del vídeo (lo que va detrás de youtu.be/).
   // Este archivo es público: déjalo en «Privado» en YouTube y pásalo a «Oculto» el día que llegues.
-  const VIDEO_100K = '';
+  const VIDEO_100K = 'KzMfzuw00aA';
   const SECRETOS = SECRETOS_CFG.map(x => x.id);
   const CLAVE_SECRETOS = 'klv-secretos3', CLAVE_PISTAS = 'klv-pistas3';
   const leer = k => { try { return JSON.parse(guardado(k) || '[]'); } catch (e) { return []; } };
@@ -400,8 +400,10 @@
   function abrirSecreto(id, el) {
     const k = SECRETOS.indexOf(id), cfg = SECRETOS_CFG[k];
     const nuevo = hallar(id);
-    mostrar({ clase: 'secreta', letra: `${cfg.letra}`, letraPos: `letra ${k + 1} de ${SECRETOS.length}`, ...cfg.contenido(el || {}) });
-    if (nuevo && hallados.length < SECRETOS.length) setTimeout(() => avisar(`${palabra()}`), 400);
+    // se abre como una confesión: todo se apaga, aparece la letra, se deshace, y solo queda lo que cuenta
+    const c = cfg.contenido(el || {});
+    examen.style.setProperty('--ini', nuevo ? '2.5s' : '.9s');
+    mostrar({ ...c, clase: `secreta confesion ${nuevo ? 'nueva ' : ''}${c.clase || ''}`.trim(), et: '', letra: cfg.letra, letraPos: palabra() });
   }
   function todosLosSecretos() {
     const firmado = guardado('klv-firmado');
@@ -494,14 +496,14 @@
   function videoHTML() {
     const subs = subsActuales(), abierto = subs >= 100000, pct = Math.min(100, subs / 1000), listo = abierto && VIDEO_100K;
     const dentro = `<img src="video-100k.webp" alt="" width="960" height="540"><span class="v100__nieve" aria-hidden="true"></span>
-      <span class="v100__cab" aria-hidden="true"><b>k.</b><span>para la Claudia de los 100.000<small>${abierto ? 'desbloqueado' : 'vídeo privado'}</small></span></span>
+      <span class="v100__cab" aria-hidden="true"><b>k.</b><span>para la Claudia de los 100.000<small>grabado el 17 de junio de 2026</small></span></span>
       <span class="v100__centro" aria-hidden="true"><span class="v100__boton">${listo ? '▶' : CANDADO}</span><span class="v100__estado">${listo ? 'dale al play' : abierto ? 'está al caer' : 'vídeo bloqueado'}</span></span>
       <span class="v100__ctrl" aria-hidden="true"><span class="v100__barra"><i style="width:${pct.toFixed(2)}%"></i></span><span class="v100__fila"><span>▶&ensp;0:00 / ?:??</span><span>${subs ? miles(subs) : '…'} / 100.000</span></span></span>`;
     const pantalla = listo
       ? `<a class="v100__pantalla" href="https://youtu.be/${VIDEO_100K}" target="_blank" rel="noopener" aria-label="Ver el vídeo en YouTube">${dentro}</a>`
       : `<button class="v100__pantalla" type="button" aria-label="Vídeo bloqueado hasta los 100.000 suscriptores">${dentro}</button>`;
     return `<div class="v100${abierto ? ' abierto' : ''}">${pantalla}
-      <p class="v100__aviso" aria-live="polite">${abierto ? 'lo hemos conseguido.' : 'se abre el día que seamos 100.000.'}</p>
+      <p class="v100__aviso" aria-live="polite">${abierto ? 'lo hemos conseguido.' : '«no es una manifestación. es un contrato conmigo misma.»'}</p>
     </div>`;
   }
   document.addEventListener('click', e => {
@@ -665,6 +667,7 @@
   let musicaEnPausa = false;
   examen.addEventListener('play', () => { if (sonando) { musicaEnPausa = true; sonido(false, false); } }, true);
   ['pause', 'ended'].forEach(ev => examen.addEventListener(ev, () => { if (musicaEnPausa) { musicaEnPausa = false; sonido(true, false); } }, true));
+  examen.addEventListener('click', e => { if (e.target.closest('.examen__caja') && !e.target.closest('a, button, video, input, form')) $('.examen__caja', examen).classList.add('todo'); });
   function mostrar(o) {
     examen.className = 'examen' + (o.clase ? ' ' + o.clase.split(' ').map(c => 'examen--' + c).join(' ') : '');
     const le = $('#examen-letra');
@@ -672,7 +675,10 @@
     $('#examen-et').textContent = o.et || '';
     $('#examen-fig').innerHTML = o.fig || '';
     $('#examen-t').textContent = o.titulo || '';
-    $('#examen-nota').textContent = o.nota || '';
+    const no = $('#examen-nota'); no.textContent = o.nota || '';
+    // textos de los secretos: una frase por línea, aparecen una a una (con * delante, en grande). Un toque las enseña todas
+    if (o.lineas) no.innerHTML = o.lineas.map((l, k) => `<span class="linea${l[0] === '*' ? ' linea--g' : ''}" style="--d:${(.7 + k * (o.ritmo || .5)).toFixed(2)}s">${l.replace(/^\*/, '')}</span>`).join(' ');
+    const caja = $('.examen__caja', examen); caja.classList.remove('todo'); caja.scrollTop = 0;
     $('#examen-extra').innerHTML = o.extra || '';
     const ir = $('#examen-ir');
     ir.hidden = !(o.href || o.ir || o.boton);

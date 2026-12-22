@@ -1081,3 +1081,56 @@ mark.subraya::after {
 }
 .libro .guarda--inicio.pegada .etiqueta, .libro .guarda--inicio.pegada > *, .libro .guarda--inicio.pegada .etiqueta__celo { animation: none !important; opacity: 1; }
 @media (max-width: 760px) { .v100__boton { width: 2.9rem; height: 2.9rem; } .v100__boton svg { width: 1.35rem; height: 1.35rem; } .v100__centro { gap: .35rem; padding-top: .3rem; } .v100__estado { font-size: 1.02rem; } }
+
+/* v3.17: los secretos se abren como una confesión: a oscuras, la letra, y luego solo lo que cuenta */
+.examen--confesion { padding: 0; backdrop-filter: none; background: #0E0807; animation: conf-noche .6s ease; }
+.examen--confesion::before { content: ""; position: absolute; left: 50%; top: 46%; width: 130vmax; height: 130vmax; margin: -65vmax 0 0 -65vmax; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(178, 98, 52, .34), rgba(110, 38, 32, .2) 26%, transparent 56%); animation: conf-luz var(--ini, 2.5s) cubic-bezier(.3, 0, .2, 1) both; }
+.examen--confesion .examen__caja { width: 100%; height: 100%; max-height: none; padding: 3.4rem 1.6rem 2.4rem; background: none; box-shadow: none; border-radius: 0; animation: none; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; }
+.examen--confesion .examen__caja::before, .examen--confesion .examen__caja::after { content: ""; flex: 1 0 0; }
+.examen--confesion .examen__caja > * { flex: none; }
+.examen--confesion .examen__et, .examen--confesion .examen__extra:empty, .examen--confesion .examen__t:empty, .examen--confesion .examen__nota:empty { display: none; }
+.examen--confesion .examen__x { position: fixed; top: .8rem; right: 1rem; z-index: 3; opacity: .7; }
+.examen--confesion .examen__letra { position: fixed; inset: 0; margin: 0; z-index: 2; display: grid; place-content: center; justify-items: center; pointer-events: none; animation: conf-letra var(--ini, 2.5s) ease both; }
+.examen--confesion .examen__letra b { font-size: clamp(9rem, 44vw, 15rem); text-shadow: 0 0 60px rgba(241, 216, 138, .5); animation: none; }
+.examen--confesion .examen__letra span { margin-top: 1.4rem; font-size: 1rem; letter-spacing: .3em; padding-left: .3em; }
+.examen--confesion .examen__fig { width: min(100%, 24rem); margin: 0 0 1.8rem; opacity: 0; animation: conf-entra 1.2s ease var(--ini) forwards; }
+.examen--confesion .examen__t { margin: 0 0 1.1rem; font-size: 1.15rem; color: rgba(243, 231, 218, .75); opacity: 0; animation: conf-entra 1.2s ease calc(var(--ini) + .3s) forwards; }
+.examen--confesion .examen__nota { margin: 0; }
+.examen--confesion .examen__ir { margin-top: 1.9rem; background: none; color: #F3E7DA; border: 1px solid rgba(243, 231, 218, .35); opacity: 0; animation: conf-entra 1.2s ease calc(var(--ini) + 2.4s) forwards; }
+.examen--confesion .examen__ir[hidden] { display: none; }
+.examen--confesion .examen__ir:hover { border-color: #F1D88A; }
+.examen__nota:has(.linea) { display: grid; gap: .85rem; }
+.linea { display: block; max-width: 25rem; margin: 0 auto; font: 400 1.05rem/1.5 var(--sans); color: rgba(243, 231, 218, .88); text-wrap: balance; opacity: 0; animation: conf-entra 1.3s ease calc(var(--ini, 0s) + var(--d)) forwards; }
+.linea--g { margin: .35rem auto; font: italic 500 1.6rem/1.2 var(--serif); color: #F1D88A; }
+.examen--verano .linea--g, .examen--consejo .linea--g { font-size: clamp(2rem, 8.6vw, 2.9rem); line-height: 1.06; }
+@keyframes conf-noche { from { opacity: 0; } }
+@keyframes conf-luz { from { transform: scale(.1); opacity: 0; } 45% { opacity: 1; } to { transform: scale(1); opacity: 1; } }
+@keyframes conf-letra { 0% { opacity: 0; transform: scale(.86); filter: blur(14px); } 32% { opacity: 1; transform: none; filter: none; } 68% { opacity: 1; transform: scale(1.02); filter: none; } 100% { opacity: 0; transform: scale(1.25); filter: blur(18px); } }
+@keyframes conf-entra { from { opacity: 0; filter: blur(7px); transform: translateY(.5rem); } to { opacity: 1; filter: none; transform: none; } }
+/* verano de 2024: la foto de clase se queda atrás y cae la del campo cuando «ese verano empecé» */
+.examen--verano .sec-duo { position: relative; padding: 0; }
+.examen--confesion .sec-duo .sec-fig--polaroid { width: 46%; max-width: 11rem; padding: .45rem .45rem 1.5rem; }
+.examen--verano .sec-duo .sec-fig + .sec-fig { opacity: 0; animation: foto-cae .9s cubic-bezier(.2, .9, .3, 1.1) calc(var(--ini) + 3.7s) forwards; }
+.examen--verano .sec-duo .sec-fig:first-child { animation: foto-apaga 1.4s ease calc(var(--ini) + 3.7s) forwards; }
+@keyframes foto-cae { 0% { opacity: 0; transform: translateY(-2rem) rotate(12deg) scale(1.25); } 65% { opacity: 1; transform: rotate(2deg) scale(.98); } 100% { opacity: 1; transform: rotate(3deg); } }
+@keyframes foto-apaga { to { filter: brightness(.5); } }
+.sec-espiral { position: absolute; left: 50%; top: 55%; width: 44rem; height: 44rem; margin: -22rem 0 0 -22rem; border-radius: 50%; overflow: hidden; opacity: .1; pointer-events: none; animation: espiral-atras 40s linear infinite; }
+.sec-espiral svg { width: 100%; height: 100%; transform: scale(1.9); }
+.sec-espiral svg path { stroke: #F1D88A; stroke-width: .5; }
+.sec-espiral svg path:not(:first-child) { display: none; }
+@keyframes espiral-atras { to { transform: rotate(-1turn); } }
+.examen--consejo .examen__fig .sec-fig { width: min(52%, 11rem); }
+.examen--consejo .sec-fig--polaroid figcaption { font-size: 1.1rem; white-space: nowrap; }
+.examen--confesion .sec-fig--disco { width: min(60%, 13rem); margin: 0 auto; }
+.examen--confesion:has(.v100) .examen__fig { width: min(100%, 44rem); margin: 0; }
+.examen--confesion:has(.sec-peli) .examen__fig { width: min(100%, 32rem); }
+@media (max-height: 700px) { .examen--confesion .examen__caja { padding: 2.4rem 1.4rem 1.4rem; } .examen__nota:has(.linea) { gap: .6rem; } .examen--confesion .examen__fig { margin-bottom: 1.1rem; } .examen--confesion .sec-duo .sec-fig--polaroid { max-width: 8rem; } }
+/* un toque lo enseña todo ya */
+.examen__caja.todo .examen__letra { display: none; }
+.examen__caja.todo .linea, .examen__caja.todo .examen__fig, .examen__caja.todo .examen__t, .examen__caja.todo .examen__ir, .examen__caja.todo .sec-duo .sec-fig + .sec-fig, .examen__caja.todo .sec-duo .sec-fig:first-child { animation-delay: 0s; animation-duration: .4s; }
+@media (prefers-reduced-motion: reduce) {
+  .examen--confesion, .examen--confesion::before, .examen--confesion .examen__fig, .examen--confesion .examen__t, .examen--confesion .examen__ir, .linea, .examen--verano .sec-duo .sec-fig + .sec-fig { opacity: 1; animation: none; }
+  .examen--verano .sec-duo .sec-fig:first-child, .sec-espiral { animation: none; }
+  .examen--confesion .examen__letra { position: static; animation: none; }
+  .examen--confesion .examen__letra b { font-size: 3rem; }
+}
