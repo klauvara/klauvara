@@ -300,6 +300,7 @@
   let ini = null, arrastrado = false;
   libro.addEventListener('pointerdown', e => { ini = { x: e.clientX, y: e.clientY }; arrastrado = false; });
   libro.addEventListener('pointermove', e => { if (ini && Math.hypot(e.clientX - ini.x, e.clientY - ini.y) > 12) arrastrado = true; });
+  libro.addEventListener('pointercancel', () => { ini = null; });
   libro.addEventListener('pointerup', e => {
     if (!ini) return;
     const dx = e.clientX - ini.x, dy = e.clientY - ini.y; ini = null;
@@ -757,12 +758,36 @@
     return a;
   }
   const mias = (() => { try { return JSON.parse(guardado('klv-notas') || '[]'); } catch (e) { return []; } })();
-  const trasFijadas = () => muro.querySelector('.postit:not(.postit--fijada)');
-  mias.slice(0, 2).forEach(n => muro.insertBefore(postit(n, true), trasFijadas()));
+  // se ven todas: la página se desliza hacia abajo; primero las fijadas, luego la tuya y después las más nuevas
+  const mas = $('#muro-mas');
+  let publicadas = [];
+  const igual = t => String(t || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  function verMas() {
+    const queda = muro.scrollHeight - muro.clientHeight - muro.scrollTop > 12;
+    muro.classList.toggle('hay-mas', queda); muro.classList.toggle('hay-antes', muro.scrollTop > 12);
+    mas.hidden = muro.scrollHeight <= muro.clientHeight + 12;
+    mas.textContent = queda ? `desliza · ${$$('.postit', muro).length} notas ↓` : 'volver arriba ↑';
+  }
+  function pintarMuro() {
+    $$('.postit:not(.postit--fijada)', muro).forEach(x => x.remove());
+    const fuera = new Set(publicadas.map(n => igual(n.nota)));
+    mias.filter(n => !fuera.has(igual(n.nota))).slice(0, 2).forEach(n => muro.appendChild(postit(n, true)));
+    const propias = new Set(mias.map(n => igual(n.nota)));
+    publicadas.forEach(n => muro.appendChild(postit(n, propias.has(igual(n.nota)))));
+    verMas();
+  }
+  pintarMuro();
   pedirGoogle('huellas=1').then(d => {
     const lista = Array.isArray(d) ? d : (d && d.huellas) || [];
-    lista.slice(0, 3).forEach(n => { if (n && n.nota) muro.insertBefore(postit({ nota: String(n.nota), nombre: String(n.nombre || n.usuario || ''), color: n.color }, false), hueco); });
+    publicadas = lista.filter(n => n && n.nota).map(n => ({ nota: String(n.nota), nombre: String(n.nombre || n.usuario || ''), color: n.color }));
+    pintarMuro();
   }).catch(() => {});
+  muro.addEventListener('scroll', verMas, { passive: true });
+  new ResizeObserver(verMas).observe(muro);
+  mas.addEventListener('click', () => {
+    const queda = muro.scrollHeight - muro.clientHeight - muro.scrollTop > 12;
+    muro.scrollTo({ top: queda ? muro.scrollTop + muro.clientHeight * .8 : 0, behavior: quieto ? 'auto' : 'smooth' });
+  });
   hueco.addEventListener('click', () => { sonar('clic'); abrirDialogo(dialogoNota); });
   cargarFirmas();
   const quedan = $('#quedan'), area = formNota.elements.nota;
@@ -779,14 +804,11 @@
     fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ tipo: 'huella', nota, nombre, usuario: '', color }) }).catch(() => {});
     const n = { nota, nombre, color };
     mias.unshift(n); guardado('klv-notas', JSON.stringify(mias.slice(0, 5)));
-    const nuevo = postit(n, true); nuevo.classList.add('pegando');
-    muro.insertBefore(nuevo, trasFijadas());
-    // si no cabe, se cae la nota más antigua (no la tuya)
-    const todasNotas = $$('.postit:not(.postit--vacio)', muro);
-    if (todasNotas.length > 5) todasNotas[todasNotas.length - 1].remove();
+    pintarMuro(); muro.scrollTop = 0;
+    const nuevo = $('.postit:not(.postit--fijada)', muro); if (nuevo) nuevo.classList.add('pegando');
     formNota.reset(); quedan.textContent = '180';
     cerrarDialogos(); sonar('secreto');
-    avisar('pegada. la verás publicada cuando la lea');
+    avisar('pegada en el muro');
     if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'muro-nota', event: true });
   });
 
