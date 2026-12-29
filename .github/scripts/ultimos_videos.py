@@ -5,8 +5,10 @@ Mantiene al día el cuaderno de klauvara.com sin que nadie toque nada:
      (bloque <!-- OP100K:INICIO --> ... <!-- OP100K:FIN -->).
   2. [02] último episodio de la lista "Operación 100k"
      (bloque <!-- EPISODIO:INICIO --> ... <!-- EPISODIO:FIN -->).
-  3. [04] los vídeos de la lista "Lo Que No Te Cuentan | Klauvara"
-     (bloque <!-- VIDEOS:INICIO --> ... <!-- VIDEOS:FIN -->).
+  3. [04] los 3 vídeo-ensayos más vistos del canal, de más a menos visitas
+     (bloque <!-- VIDEOS:INICIO --> ... <!-- VIDEOS:FIN -->), también en rapida.html.
+     Un título que empieza por MAYÚSCULA es un ensayo; si empieza por minúscula
+     es "building in public" y no sale.
   4. Guarda lo mismo en data/stats.json.
 
 No necesita clave de la API de YouTube: usa los feeds públicos de las listas
@@ -25,7 +27,6 @@ from PIL import Image
 
 CANAL = 'UCF8dxgPlekK9sWiIiDuDWKg'           # @klauvara
 LISTA_100K = 'PLbvkdogCOEXg'                 # Operación 100k
-LISTA_ENSAYOS = 'PLLB7JcTL0_6c'              # Lo Que No Te Cuentan | Klauvara
 MAX_ENSAYOS = 3
 META = 100_000
 NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
@@ -76,6 +77,66 @@ def lista(pid):
     feed = ET.fromstring(descargar(f'https://www.youtube.com/feeds/videos.xml?playlist_id={pid}', intentos=6))
     return [(e.find('yt:videoId', NS).text, e.find('a:title', NS).text.strip(), e.find('a:published', NS).text)
             for e in feed.findall('a:entry', NS)]
+
+
+def es_ensayo(titulo):
+    """La primera letra manda (se saltan ¿, ¡, comillas, números y emojis)."""
+    primera = next((c for c in titulo if c.isalpha()), '')
+    return primera.isupper()
+
+
+def visitas(txt):
+    # "740 K", "5,5 K", "1,2 M", "62 mil visualizaciones", "500"
+    m = re.match(r'\s*([\d.,]+)\s*(K|mil|M)?\b', (txt or '').replace('\xa0', ' '))
+    if not m:
+        return None
+    cifra, unidad = m.groups()
+    if unidad:
+        return round(float(cifra.replace(',', '.')) * (10**6 if unidad == 'M' else 1000))
+    return int(re.sub(r'\D', '', cifra) or 0)
+
+
+def videos_del_canal():
+    """Los últimos vídeos largos del canal (unos 30): [(id, título, visitas)]. Los Shorts van en otra pestaña."""
+    h = descargar(f'https://www.youtube.com/channel/{CANAL}/videos?hl=es&gl=ES', intentos=3).decode('utf-8', 'replace')
+    m = re.search(r'var ytInitialData = (\{.*?\});</script>', h, re.S)
+    if not m:
+        raise ValueError('no encuentro los vídeos en la página del canal')
+    fichas = []
+
+    def buscar(o):
+        if isinstance(o, dict):
+            if 'lockupViewModel' in o:
+                fichas.append(o['lockupViewModel'])
+            for v in o.values():
+                buscar(v)
+        elif isinstance(o, list):
+            for v in o:
+                buscar(v)
+
+    buscar(json.loads(m.group(1)))
+    out = []
+    for f in fichas:
+        try:
+            md = f['metadata']['lockupMetadataViewModel']
+            partes = [x.get('text', {}).get('content', '') for fila in md['metadata']['contentMetadataViewModel']['metadataRows']
+                      for x in fila.get('metadataParts', [])]
+            n = visitas(partes[0]) if partes else None
+            if n is not None and re.fullmatch(r'[\w-]{11}', f['contentId']):
+                out.append((f['contentId'], md['title']['content'].strip(), n))
+        except (KeyError, IndexError, TypeError):
+            continue
+    if not out:
+        raise ValueError('la página del canal no trae vídeos')
+    return out
+
+
+def ensayos_populares(guardados, del_canal, serie_100k):
+    """Los más vistos. Los que ya estaban puestos siguen compitiendo aunque salgan de los 30 últimos."""
+    todos = {v['id']: (v['id'], v['titulo'], v['visitas']) for v in guardados if v.get('visitas')}
+    todos.update({v[0]: v for v in del_canal})
+    ensayos = [v for v in todos.values() if es_ensayo(v[1]) and v[0] not in serie_100k]
+    return sorted(ensayos, key=lambda v: -v[2])[:MAX_ENSAYOS]
 
 
 def suscriptores():
@@ -132,7 +193,7 @@ def bloque_ensayos(videos):
     for i, (vid, titulo, _) in enumerate(videos):
         t = html.escape(titulo)
         out.append(
-            f'        <button class="recorte" type="button" style="--g:{giros[i % len(giros)]}" data-examinar data-titulo="{t}" data-nota="Vídeo-ensayo · Lo que no te cuentan" data-href="https://www.youtube.com/watch?v={vid}" data-boton="verlo en YouTube ↗" aria-label="Examinar el vídeo: {t}">\n'
+            f'        <button class="recorte" type="button" style="--g:{giros[i % len(giros)]}" data-examinar data-titulo="{t}" data-nota="Vídeo-ensayo" data-href="https://www.youtube.com/watch?v={vid}" data-boton="verlo en YouTube ↗" aria-label="Examinar el vídeo: {t}">\n'
             f'          <span class="recorte__celo" aria-hidden="true"></span>\n'
             f'          <span data-ex-fig><img src="{miniatura(vid)}" alt="" width="480" height="270" loading="lazy"></span>\n'
             f'          <span class="recorte__t">{t}</span>\n'
@@ -164,25 +225,40 @@ try:
 except Exception as e:
     print(f'No he podido leer los suscriptores ({e}); dejo los que hay.')
 
+del_canal = []
+try:
+    del_canal = videos_del_canal()
+except Exception as e:
+    print(f'No he podido leer los vídeos del canal ({e}); dejo los que hay.')
+
+eps = []
 try:
     eps = lista(LISTA_100K)
     if eps:
         ultimo = max(eps, key=lambda v: v[2])
+        # el feed de la lista tarda en enterarse si cambias un título: manda el de la página del canal
+        ultimo = (ultimo[0], next((t for v, t, _ in del_canal if v == ultimo[0]), ultimo[1]), ultimo[2])
         pag = poner(pag, 'EPISODIO', bloque_episodio(ultimo))
         stats['ultimo_episodio'] = {'id': ultimo[0], 'titulo': ultimo[1]}
         print('Último episodio:', ultimo[0])
 except Exception as e:
     print(f'No he podido leer la lista Operación 100k ({e}); dejo lo que hay.')
 
-usados = set()
+ruta_rapida = os.path.join(carpeta, 'rapida.html')
 try:
-    ensayos = lista(LISTA_ENSAYOS)[:MAX_ENSAYOS]
-    if ensayos:
+    ensayos = ensayos_populares(stats.get('ensayos', []), del_canal, {v[0] for v in eps})
+    if del_canal and len(ensayos) == MAX_ENSAYOS:
         pag = poner(pag, 'VIDEOS', bloque_ensayos(ensayos))
-        stats['ensayos'] = [{'id': v, 'titulo': t} for v, t, _ in ensayos]
-        print('Vídeo-ensayos:', ', '.join(v for v, _, _ in ensayos))
+        stats['ensayos'] = [{'id': v, 'titulo': t, 'visitas': n} for v, t, n in ensayos]
+        print('Ensayos más vistos:', ', '.join(f'{v} ({n})' for v, _, n in ensayos))
+        if os.path.exists(ruta_rapida):
+            rap = open(ruta_rapida, encoding='utf-8').read()
+            filas = ''.join(f'\n        <li><a href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener">{html.escape(t)} ↗</a></li>' for v, t, _ in ensayos)
+            nueva = poner(rap, 'VIDEOS', filas + '\n        ')
+            if nueva != rap:
+                open(ruta_rapida, 'w', encoding='utf-8', newline='').write(nueva)
 except Exception as e:
-    print(f'No he podido leer la lista Lo Que No Te Cuentan ({e}); dejo lo que hay.')
+    print(f'No he podido elegir los ensayos más vistos ({e}); dejo lo que hay.')
 
 if pag != original:
     open(pagina, 'w', encoding='utf-8', newline='').write(pag)

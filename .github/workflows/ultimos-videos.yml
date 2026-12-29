@@ -1,4 +1,4 @@
-# Cada 6 horas mira el canal de YouTube y pone los 3 últimos vídeos en la web.
+# Cada 6 horas mira el canal de YouTube y pone en la web los 3 ensayos más vistos.
 # También se puede lanzar a mano: pestaña Actions → "Últimos vídeos" → Run workflow.
 name: Últimos vídeos
 

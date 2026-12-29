@@ -1,5 +1,5 @@
 {
-  "suscriptores": 7900,
+  "suscriptores": 7970,
   "meta": 100000,
   "actualizado": "2026-12-29",
   "ultimo_episodio": {
@@ -9,15 +9,18 @@
   "ensayos": [
     {
       "id": "me-VSRYuJYA",
-      "titulo": "Por qué todas las marcas parecen una secta hoy en día"
+      "titulo": "Por qué todas las marcas parecen una secta hoy en día",
+      "visitas": 740000
+    },
+    {
+      "id": "XFW9gK8JJ_s",
+      "titulo": "Por qué ahora nadie quiere un Labubu",
+      "visitas": 134000
     },
     {
       "id": "Xg23v5hyKBw",
-      "titulo": "La verdad detrás del precio del lujo (y por qué pagas tanto)"
-    },
-    {
-      "id": "U79sUEmxNso",
-      "titulo": "Por qué todo parece una copia barata hoy en día"
+      "titulo": "La verdad detrás del precio del lujo (y por qué pagas tanto)",
+      "visitas": 70000
     }
   ]
 }
