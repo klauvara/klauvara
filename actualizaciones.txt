@@ -2,4 +2,6 @@
 # Una entrada por línea:  fecha | texto | foto (la foto es opcional: nombre de una imagen .webp de la web)
 # La más nueva, ARRIBA. Las líneas que empiezan por # no se ven.
 # Se ven las 6 más recientes, como sobres que se abren al tocarlos.
+31 dic 2026 | Llevaba un tiempo con malos resultados. Seguí publicando igual. Y ahora han despegado dos vídeos. Vamos por 8.390.
+30 dic 2026 | Lanzo el tráiler de mi nueva serie: 6 meses para vivir de YouTube. No sé si lo voy a conseguir, pero si fallo, será dando la cara. | yt-EdeeSydw_hE.webp
 17 dic 2026 | Abro este cuaderno. Ahora vamos por aquí: 6.550 de 100.000.

@@ -3,7 +3,7 @@ Mantiene al día el cuaderno de klauvara.com sin que nadie toque nada:
 
   1. [02] operación 100k: lee los suscriptores del canal y rehace la barra
      (bloque <!-- OP100K:INICIO --> ... <!-- OP100K:FIN -->).
-  2. [02] último episodio de la lista "Operación 100k"
+  2. [02] los capítulos de la serie, desde su lista de YouTube (ver serie.py)
      (bloque <!-- EPISODIO:INICIO --> ... <!-- EPISODIO:FIN -->).
   3. [04] los 3 vídeo-ensayos más vistos del canal, de más a menos visitas
      (bloque <!-- VIDEOS:INICIO --> ... <!-- VIDEOS:FIN -->), también en rapida.html.
@@ -21,12 +21,16 @@ Lo ejecuta GitHub Actions cada 6 horas (.github/workflows/ultimos-videos.yml).
 Si lo ejecutas en tu ordenador, pásale la carpeta web/.
 Si YouTube falla, cada bloque se queda con el último dato bueno.
 """
-import datetime, html, io, json, os, re, sys, time, urllib.error, urllib.request
+import datetime, html, importlib.util, io, json, os, re, sys, time, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 from PIL import Image
 
+_e = importlib.util.spec_from_file_location('serie', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'serie.py'))
+serie = importlib.util.module_from_spec(_e)
+_e.loader.exec_module(serie)
+
 CANAL = 'UCF8dxgPlekK9sWiIiDuDWKg'           # @klauvara
-LISTA_100K = 'PLbvkdogCOEXg'                 # Operación 100k
+LISTA_100K = 'PLbvkdogCOEXg'                 # la serie: 6 Meses Para Vivir de YouTube
 MAX_ENSAYOS = 3
 META = 100_000
 NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
@@ -175,18 +179,6 @@ def bloque_op100k(n, hoy):
         f'\n      ')
 
 
-def bloque_episodio(v):
-    vid, titulo, _ = v
-    t = html.escape(titulo)
-    return (
-        f'\n      <button class="episodio" type="button" data-examinar data-titulo="{t}" data-nota="Último episodio de la serie Operación 100k" data-href="https://www.youtube.com/watch?v={vid}" data-boton="verlo en YouTube ↗" aria-label="Examinar el último episodio">'
-        f'\n        <span class="episodio__et">último episodio</span>'
-        f'\n        <span data-ex-fig><img id="op-ep-img" src="{miniatura(vid)}" alt="" width="480" height="270" loading="lazy"></span>'
-        f'\n        <span class="episodio__t" id="op-ep-t">{t}</span>'
-        f'\n      </button>'
-        f'\n      ')
-
-
 def bloque_ensayos(videos):
     giros = ['-2deg', '1.8deg', '-1deg']
     out = []
@@ -204,7 +196,7 @@ def bloque_ensayos(videos):
 def poner(texto, marca, contenido):
     patron = re.compile(rf'(<!-- {marca}:INICIO -->).*?(<!-- {marca}:FIN -->)', re.S)
     if not patron.search(texto):
-        print(f'No encuentro el bloque {marca} en index.html.')
+        print(f'No encuentro el bloque {marca}.')
         return texto
     return patron.sub(lambda m: m.group(1) + contenido + m.group(2), texto, count=1)
 
@@ -231,22 +223,30 @@ try:
 except Exception as e:
     print(f'No he podido leer los vídeos del canal ({e}); dejo los que hay.')
 
-eps = []
+caps = stats.get('serie', [])
 try:
-    eps = lista(LISTA_100K)
+    eps = sorted(lista(LISTA_100K), key=lambda v: v[2])
     if eps:
-        ultimo = max(eps, key=lambda v: v[2])
-        # el feed de la lista tarda en enterarse si cambias un título: manda el de la página del canal
-        ultimo = (ultimo[0], next((t for v, t, _ in del_canal if v == ultimo[0]), ultimo[1]), ultimo[2])
-        pag = poner(pag, 'EPISODIO', bloque_episodio(ultimo))
-        stats['ultimo_episodio'] = {'id': ultimo[0], 'titulo': ultimo[1]}
-        print('Último episodio:', ultimo[0])
+        antes = {c['id']: c for c in caps}
+        titulos = {v: t for v, t, _ in del_canal}  # la lista tarda en enterarse si cambias un título
+        # al aparecer un capítulo se apunta por cuántos suscriptores íbamos, y ya no se toca
+        caps = [{'id': v, 'titulo': titulos.get(v, t), 'fecha': f[:10], 'subs': antes.get(v, {}).get('subs') or stats.get('suscriptores')} for v, t, f in eps]
 except Exception as e:
-    print(f'No he podido leer la lista Operación 100k ({e}); dejo lo que hay.')
+    print(f'No he podido leer la lista de la serie ({e}); dejo los capítulos que hay.')
+if caps:
+    try:
+        for c in caps:
+            miniatura(c['id'])
+        pag = poner(pag, 'EPISODIO', serie.bloque_serie(caps, hoy))
+        stats['serie'] = caps
+        stats.pop('ultimo_episodio', None)
+        print('Serie:', ', '.join(f'cap {n:02d} {c["id"]}' for n, c in enumerate(caps)))
+    except Exception as e:
+        print(f'No he podido poner los capítulos ({e}); dejo los que hay.')
 
 ruta_rapida = os.path.join(carpeta, 'rapida.html')
 try:
-    ensayos = ensayos_populares(stats.get('ensayos', []), del_canal, {v[0] for v in eps})
+    ensayos = ensayos_populares(stats.get('ensayos', []), del_canal, {c['id'] for c in caps})
     if del_canal and len(ensayos) == MAX_ENSAYOS:
         pag = poner(pag, 'VIDEOS', bloque_ensayos(ensayos))
         stats['ensayos'] = [{'id': v, 'titulo': t, 'visitas': n} for v, t, n in ensayos]
@@ -255,6 +255,8 @@ try:
             rap = open(ruta_rapida, encoding='utf-8').read()
             filas = ''.join(f'\n        <li><a href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener">{html.escape(t)} ↗</a></li>' for v, t, _ in ensayos)
             nueva = poner(rap, 'VIDEOS', filas + '\n        ')
+            if caps:
+                nueva = poner(nueva, 'SERIE', serie.filas_rapida(caps))
             if nueva != rap:
                 open(ruta_rapida, 'w', encoding='utf-8', newline='').write(nueva)
 except Exception as e:

@@ -672,12 +672,6 @@
     $$('#op-subs').forEach(x => x.textContent = miles(d.suscriptores));
     $$('#op-pct').forEach(x => x.textContent = pct.toFixed(1).replace('.', ',') + ' %');
     if (d.actualizado) { const [y, m, dd] = d.actualizado.split('-').map(Number); $$('#op-fecha').forEach(x => x.textContent = `${dd} de ${MESES[m - 1]} de ${y}`); }
-    const ep = d.ultimo_episodio;
-    if (ep && ep.id) {
-      $$('.episodio').forEach(b => { b.dataset.titulo = ep.titulo; b.dataset.href = 'https://www.youtube.com/watch?v=' + ep.id; });
-      $$('#op-ep-t').forEach(x => x.textContent = ep.titulo);
-      $$('#op-ep-img').forEach(x => x.src = 'yt-' + ep.id + '.webp');
-    }
   }).catch(() => {});
 
   /* =====================================================
@@ -724,6 +718,12 @@
       if (a.dataset.ir === 'muro') setTimeout(() => { abrirDialogo(dialogoNota); const t = formNota.elements.nota; if (!t.value) { t.value = 'mi recomendación: '; t.dispatchEvent(new Event('input')); } t.focus(); t.setSelectionRange(t.value.length, t.value.length); }, quieto ? 50 : 1000);
     }
     else if (a.getAttribute('aria-disabled')) e.preventDefault();
+  });
+  // la serie: las cintas de los próximos meses están precintadas
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-cinta]');
+    if (!c || c.closest('.vuela') || c.closest('#almacen')) return;
+    mostrar({ clase: 'cinta', et: 'cap ' + c.dataset.cinta, fig: '<span class="cinta-g">' + $('svg', c).outerHTML + '<b>precintada</b></span>', titulo: 'próximamente', nota: c.dataset.frase });
   });
   document.addEventListener('click', e => {
     const o = e.target.closest('[data-examinar]');

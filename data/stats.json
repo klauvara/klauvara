@@ -1,11 +1,7 @@
 {
   "suscriptores": 8390,
   "meta": 100000,
-  "actualizado": "2026-12-30",
-  "ultimo_episodio": {
-    "id": "EdeeSydw_hE",
-    "titulo": "Tengo 6 Meses Para Vivir de YouTube"
-  },
+  "actualizado": "2026-12-31",
   "ensayos": [
     {
       "id": "me-VSRYuJYA",
@@ -21,6 +17,14 @@
       "id": "Mjz6vOegSdE",
       "titulo": "Ser buena persona te está saliendo caro",
       "visitas": 82000
+    }
+  ],
+  "serie": [
+    {
+      "id": "EdeeSydw_hE",
+      "titulo": "Tengo 6 Meses Para Vivir de YouTube",
+      "fecha": "2026-12-30",
+      "subs": 8390
     }
   ]
 }
