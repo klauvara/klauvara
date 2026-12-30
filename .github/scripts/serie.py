@@ -21,6 +21,10 @@ FRASES = {
 }
 FRASE = 'todavía no. ni yo sé qué pasa aquí.'
 
+CANDADO = '<svg viewBox="0 0 24 24"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="9.5" rx="2" fill="currentColor"/></svg>'
+DESVIOS = ['1%', '4%', '0%', '3%', '1%', '4%', '2%']                              # cuánto se descoloca cada cinta en la pila
+COLORES = ['#B08A5B', '#8C2F2A', '#C9A24B', '#6E7B5A', '#A65F45', '#5E5A73', '#B08A5B']  # la raya de cada etiqueta
+
 CINTA = ('<svg viewBox="0 0 96 60" aria-hidden="true"><rect x="1" y="1" width="94" height="58" rx="4" fill="#1B1614"/>'
          '<rect x="1.8" y="1.8" width="92.4" height="56.4" rx="3.4" fill="none" stroke="#4A3F38"/>'
          '<rect x="14" y="9" width="68" height="16" rx="1.5" fill="#EADFCB"/><path d="M14 21h68" stroke="#B08A5B" stroke-width="1.6"/>'
@@ -53,16 +57,22 @@ def bloque_serie(caps, hoy):
            f'        <span class="cap__txt"><b>cap {k:02d}</b><span>{e(u["titulo"])}</span>{"<i>nuevo</i>" if nuevo else ""}</span>',
            '      </button>',
            '      <div class="cintas">']
+    # la pila: las demás cintas, vistas de canto (el capítulo destacado no se repite)
     for n in range(max(CAPITULOS + 1, len(caps))):
+        if n == k:
+            continue
+        forma = f'style="--x:{DESVIOS[n % len(DESVIOS)]};--c:{COLORES[n % len(COLORES)]}"'
         if n < len(caps):
             c = caps[n]
-            out.append(f'        <button class="cinta vista" type="button" {datos(n, c)} aria-label="Capítulo {n:02d}, ya disponible">'
-                       f'<span class="cinta__f" data-ex-fig><img src="yt-{c["id"]}.webp" alt="" width="480" height="270" loading="lazy"></span><span class="cinta__n">{n:02d}</span></button>')
+            out.append(f'        <button class="cinta vista" type="button" {forma} {datos(n, c)} aria-label="Capítulo {n:02d}, ya disponible: {e(c["titulo"])}">'
+                       f'<span data-ex-fig hidden><img src="yt-{c["id"]}.webp" alt="" width="480" height="270" loading="lazy"></span>'
+                       f'<span class="cinta__et"><b>{n:02d}</b><span>{"el tráiler" if n == 0 else e(c["titulo"])}</span></span><span class="cinta__i" aria-hidden="true">▶</span></button>')
         else:
             sig = n == len(caps)
-            out.append(f'        <button class="cinta{" siguiente" if sig else ""}" type="button" data-cinta="{n:02d}" data-frase="{e(FRASES.get(n, FRASE))}" aria-label="Capítulo {n:02d}, todavía bloqueado">'
-                       f'<span class="cinta__f">{CINTA.format(n=f"{n:02d}")}</span><span class="cinta__n">{"próximamente" if sig else f"mes {n}"}</span></button>')
-    out.append('        <span class="cintas__fin" aria-hidden="true">¿100k?</span>')
+            texto = 'próximamente' if sig else f'mes {n}' + (' · ¿100k?' if n == CAPITULOS else '')
+            out.append(f'        <button class="cinta{" siguiente" if sig else ""}" type="button" {forma} data-cinta="{n:02d}" data-frase="{e(FRASES.get(n, FRASE))}" aria-label="Capítulo {n:02d}, todavía bloqueado">'
+                       f'<span hidden>{CINTA.format(n=f"{n:02d}")}</span>'
+                       f'<span class="cinta__et"><b>{n:02d}</b><span>{texto}</span></span><span class="cinta__i" aria-hidden="true">{CANDADO}</span></button>')
     out.append('      </div>\n      ')
     return '\n'.join(out)
 

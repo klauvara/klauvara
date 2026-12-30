@@ -1164,29 +1164,32 @@ mark.subraya::after {
 .cap__txt b { display: block; font: 400 1.5rem/1 var(--mano); color: var(--oro-osc); }
 .cap__txt span { display: block; margin-top: .3rem; font: italic 500 .88rem/1.25 var(--serif); }
 .cap__txt i { display: inline-block; margin-top: .4rem; padding: .12rem .45rem; border: 1.5px solid currentColor; border-radius: 3px; font: 600 .62rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #8C2F2A; transform: rotate(-4deg); }
-.cintas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem .55rem; margin-top: 1rem; }
-.cinta { border: 0; padding: 0; background: none; color: var(--tinta-2); cursor: pointer; text-align: center; transition: transform .2s ease; }
-.cinta:hover, .cinta:focus-visible { transform: translateY(-3px) rotate(-1.5deg); }
-.cinta__f { display: block; }
-.cinta__f svg, .cinta__f img { display: block; width: 100%; height: auto; aspect-ratio: 96/60; object-fit: cover; border-radius: 3px; }
-.cinta:not(.vista):not(.siguiente) .cinta__f { opacity: .42; }
-.cinta.siguiente .cinta__f { border-radius: 4px; animation: cinta-late 2.6s ease-in-out infinite; }
-.cinta__n { display: block; margin-top: .2rem; font: 400 1.12rem/1 var(--mano); white-space: nowrap; }
-.cinta.siguiente .cinta__n { color: var(--oro-osc); }
-.cintas__fin { align-self: center; text-align: center; font: 400 1.7rem/1 var(--mano); color: var(--oro-osc); transform: rotate(-6deg); }
+.cintas { display: flex; flex-direction: column; margin-top: 1.1rem; padding-bottom: .3rem; border-bottom: 1.5px solid rgba(35, 29, 25, .35); }
+.cinta { position: relative; display: flex; align-items: center; gap: .6rem; width: 94%; height: 2.45rem; margin: 0 0 1px var(--x); padding: 0 .7rem 0 .55rem; border: 0; border-radius: 3px; cursor: pointer; text-align: left; color: #EADFCB;
+  background: linear-gradient(#3A312B, #1B1614 16%, #1B1614 82%, #0F0C0B); box-shadow: 0 4px 7px -4px rgba(35, 29, 25, .7), inset 0 0 0 1px rgba(234, 223, 203, .07); transition: transform .25s ease; }
+.cinta:hover, .cinta:focus-visible { transform: translateX(2.2%); }
+.cinta__et { flex: 1; min-width: 0; display: flex; align-items: center; gap: .6rem; height: 1.75rem; padding: 0 .6rem; border-radius: 1.5px; background: linear-gradient(var(--c), var(--c)) 0 100% / 100% 3px no-repeat #EADFCB; color: #231D19; }
+.cinta__et b { font: 600 .8rem/1 var(--sans); letter-spacing: .04em; }
+.cinta__et span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 1.4rem/1.15 var(--mano); }
+.cinta__i { flex: none; width: 1rem; font-size: .75rem; line-height: 1; text-align: center; }
+.cinta__i svg { display: block; width: 100%; height: auto; }
+.cinta:not(.vista):not(.siguiente) .cinta__et { background-color: #B9AD9A; }
+.cinta:not(.vista):not(.siguiente) .cinta__i { opacity: .55; }
+.cinta.siguiente { z-index: 1; margin-left: 6%; animation: cinta-late 2.6s ease-in-out infinite; }
+.cinta.siguiente .cinta__i { color: #F1D88A; }
 .cinta-g { position: relative; display: block; width: min(100%, 17rem); margin: 0 auto; animation: tiembla .45s ease .15s; }
 .cinta-g svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 16px rgba(35, 29, 25, .4)); }
 .cinta-g b { position: absolute; left: -4%; right: -4%; top: 46%; padding: .3rem 0; background: #E9C34F; color: #231D19; font: 600 .72rem/1.2 var(--sans); letter-spacing: .28em; text-transform: uppercase; text-align: center; transform: rotate(-7deg); box-shadow: 0 3px 8px -3px rgba(35, 29, 25, .6); }
 @keyframes cinta-late { 0%, 100% { box-shadow: 0 0 0 0 rgba(176, 138, 91, 0); } 50% { box-shadow: 0 0 0 4px rgba(176, 138, 91, .45); } }
-@media (prefers-reduced-motion: reduce) { .cinta.siguiente .cinta__f, .cinta-g { animation: none; } .cap, .cinta { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cinta.siguiente, .cinta-g { animation: none; } .cap, .cinta { transition: none; } }
 /* pantallas bajas (navegador de Instagram, portátiles pequeños) */
-@media (max-height: 740px) {
+@media (max-height: 770px), (min-width: 761px) and (max-height: 880px) {
   .op__cifra { margin: 0 0 .2rem; font-size: 2.2rem; }
   .op__barra { height: 2.1rem; margin-bottom: 1.1rem; } .op__barra svg { height: 1.8rem; }
   .op__pct { margin-bottom: .3rem; font-size: .72rem; }
   .serie__t { margin: .2rem 0 .45rem; font-size: 0; } .serie__t em { font-size: .95rem; }
   .cap { grid-template-columns: 43% 1fr; padding: .4rem; }
   .cap__txt b { font-size: 1.25rem; } .cap__txt span { margin-top: .1rem; font-size: .8rem; } .cap__txt i { margin-top: .25rem; font-size: .55rem; }
-  .cintas { gap: .35rem .7rem; margin-top: .7rem; }
-  .cinta__f { width: 82%; margin: 0 auto; } .cinta__n { margin-top: .1rem; font-size: 1rem; }
+  .cintas { margin-top: .75rem; }
+  .cinta { height: 1.95rem; } .cinta__et { height: 1.4rem; } .cinta__et span { font-size: 1.2rem; }
 }
