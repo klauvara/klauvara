@@ -719,11 +719,16 @@
     }
     else if (a.getAttribute('aria-disabled')) e.preventDefault();
   });
-  // la serie: las cintas de los próximos meses están precintadas
+  // la serie: al tocar una cinta de la caja, sale y se ve en grande; la que estaba fuera se vuelve a meter
   document.addEventListener('click', e => {
-    const c = e.target.closest('[data-cinta]');
-    if (!c || c.closest('.vuela') || c.closest('#almacen')) return;
-    mostrar({ clase: 'cinta', et: 'cap ' + c.dataset.cinta, fig: '<span class="cinta-g">' + $('svg', c).outerHTML + '<b>precintada</b></span>', titulo: 'próximamente', nota: c.dataset.frase });
+    const l = e.target.closest('[data-saca]'), p = e.target.closest('[data-cinta]');
+    if ((!l && !p) || e.target.closest('.vuela, #almacen')) return;
+    if (p) { p.classList.remove('niega'); void p.offsetWidth; p.classList.add('niega'); sonar('clic'); return; }
+    if (l.getAttribute('aria-pressed') === 'true') return;
+    const s = l.closest('.serie');
+    $$('.lomo', s).forEach(x => x.setAttribute('aria-pressed', x === l));
+    $$('.cap', s).forEach(x => { x.classList.remove('niega'); x.classList.toggle('guardado', x.dataset.n !== l.dataset.saca); });
+    sonar('examinar');
   });
   document.addEventListener('click', e => {
     const o = e.target.closest('[data-examinar]');

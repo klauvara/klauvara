@@ -14,15 +14,14 @@ CAPITULOS = 6          # del 01 al 06, uno por mes
 DIAS_NUEVO = 21        # cuánto tiempo lleva puesto "nuevo" el último capítulo
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 
-# Lo que dice cada cinta precintada al tocarla. Se pueden cambiar cuando quieras.
+# Lo que dice cada cinta precintada al sacarla de la caja. Se pueden cambiar cuando quieras.
 FRASES = {
-    1: 'todavía no. este mes lo estoy viviendo ahora.',
-    6: 'la última cinta. aquí se sabe si lo consigo.',
+    1: 'este mes lo estoy viviendo ahora.',
+    6: '¿100k? aquí se sabe si lo consigo.',
 }
-FRASE = 'todavía no. ni yo sé qué pasa aquí.'
+FRASE = 'ni yo sé qué pasa aquí.'
 
 CANDADO = '<svg viewBox="0 0 24 24"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="9.5" rx="2" fill="currentColor"/></svg>'
-DESVIOS = ['1%', '4%', '0%', '3%', '1%', '4%', '2%']                              # cuánto se descoloca cada cinta en la pila
 COLORES = ['#B08A5B', '#8C2F2A', '#C9A24B', '#6E7B5A', '#A65F45', '#5E5A73', '#B08A5B']  # la raya de cada etiqueta
 
 CINTA = ('<svg viewBox="0 0 96 60" aria-hidden="true"><rect x="1" y="1" width="94" height="58" rx="4" fill="#1B1614"/>'
@@ -51,29 +50,27 @@ def bloque_serie(caps, hoy):
     k = len(caps) - 1
     u = caps[k]
     nuevo = (hoy - datetime.date.fromisoformat(u['fecha'])).days <= DIAS_NUEVO
-    out = [f'\n      <p class="serie__t">la serie: <em>{NOMBRE}</em></p>',
-           f'      <button class="cap" type="button" {datos(k, u)} aria-label="Abrir el capítulo {k:02d}: {e(u["titulo"])}">',
-           f'        <span class="cap__img" data-ex-fig><img src="yt-{u["id"]}.webp" alt="" width="480" height="270" loading="lazy"></span>',
-           f'        <span class="cap__txt"><b>cap {k:02d}</b><span>{e(u["titulo"])}</span>{"<i>nuevo</i>" if nuevo else ""}</span>',
-           '      </button>',
-           '      <div class="cintas">']
-    # la pila: las demás cintas, vistas de canto (el capítulo destacado no se repite)
+    cartas, lomos = [], []
     for n in range(max(CAPITULOS + 1, len(caps))):
-        if n == k:
-            continue
-        forma = f'style="--x:{DESVIOS[n % len(DESVIOS)]};--c:{COLORES[n % len(COLORES)]}"'
+        fuera = n == k      # al abrir la página, el último capítulo ya está fuera de la caja
+        clase = 'cap' + ('' if fuera else ' guardado')
         if n < len(caps):
             c = caps[n]
-            out.append(f'        <button class="cinta vista" type="button" {forma} {datos(n, c)} aria-label="Capítulo {n:02d}, ya disponible: {e(c["titulo"])}">'
-                       f'<span data-ex-fig hidden><img src="yt-{c["id"]}.webp" alt="" width="480" height="270" loading="lazy"></span>'
-                       f'<span class="cinta__et"><b>{n:02d}</b><span>{"el tráiler" if n == 0 else e(c["titulo"])}</span></span><span class="cinta__i" aria-hidden="true">▶</span></button>')
+            sello = '<i>nuevo</i>' if n == k and nuevo else ''
+            cartas.append(f'        <button class="{clase}" type="button" data-n="{n}" {datos(n, c)} aria-label="Abrir el capítulo {n:02d}: {e(c["titulo"])}">'
+                          f'<span class="cap__img" data-ex-fig><img src="yt-{c["id"]}.webp" alt="" width="480" height="270" loading="lazy"></span>'
+                          f'<span class="cap__txt"><b>cap {n:02d}</b><span>{e(c["titulo"])}</span>{sello}</span></button>')
+            estado, lomo, icono, aria = 'vista', 'tráiler' if n == 0 else f'mes {n}', '▶', 'ya disponible'
         else:
             sig = n == len(caps)
-            texto = 'próximamente' if sig else f'mes {n}' + (' · ¿100k?' if n == CAPITULOS else '')
-            out.append(f'        <button class="cinta{" siguiente" if sig else ""}" type="button" {forma} data-cinta="{n:02d}" data-frase="{e(FRASES.get(n, FRASE))}" aria-label="Capítulo {n:02d}, todavía bloqueado">'
-                       f'<span hidden>{CINTA.format(n=f"{n:02d}")}</span>'
-                       f'<span class="cinta__et"><b>{n:02d}</b><span>{texto}</span></span><span class="cinta__i" aria-hidden="true">{CANDADO}</span></button>')
-    out.append('      </div>\n      ')
+            cartas.append(f'        <button class="{clase} precintado" type="button" data-n="{n}" data-cinta aria-label="Capítulo {n:02d}, todavía precintado">'
+                          f'<span class="cap__img"><span class="cinta-g">{CINTA.format(n=f"{n:02d}")}<b>precintada</b></span></span>'
+                          f'<span class="cap__txt"><b>cap {n:02d}</b><span>{"próximamente" if sig else f"mes {n}"}</span><em>{e(FRASES.get(n, FRASE))}</em></span></button>')
+            estado, lomo, icono, aria = 'siguiente' if sig else 'cerrada', f'mes {n}', CANDADO, 'todavía bloqueado'
+        lomos.append(f'        <button class="lomo {estado}" type="button" data-saca="{n}" aria-pressed="{"true" if fuera else "false"}" style="--c:{COLORES[n % len(COLORES)]}" aria-label="Sacar la cinta {n:02d}, {aria}">'
+                     f'<span class="lomo__et"><b>{n:02d}</b><span>{lomo}</span></span><span class="lomo__i" aria-hidden="true">{icono}</span></button>')
+    out = [f'\n      <p class="serie__t">la serie: <em>{NOMBRE}</em></p>', '      <div class="serie">', '       <div class="caps">', *cartas, '       </div>',
+           '       <div class="caja"><div class="caja__cintas">', *lomos, '       </div><p class="caja__frente" aria-hidden="true">saca una cinta</p></div>', '      </div>\n      ']
     return '\n'.join(out)
 
 
